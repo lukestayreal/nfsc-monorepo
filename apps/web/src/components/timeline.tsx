@@ -4,8 +4,8 @@ import type {
   CATEGORIES_QUERYResult,
 } from '@nfsc/content'
 import { LocaleEnum } from '@nfsc/content'
-import bannerEnImage from '@/images/banner-en.png'
-import bannerZhImage from '@/images/banner-zh.png'
+import bannerEnImage from '@/images/banner-en.webp'
+import bannerZhImage from '@/images/banner-zh.webp'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate, siteDate } from '@/lib/date'
 import { Card } from './Card'

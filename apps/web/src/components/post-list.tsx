@@ -2,7 +2,7 @@ import { ChevronRightIcon } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import type { CATEGORY_POSTResult, LocaleEnum } from '@nfsc/content'
 import { LocaleLink } from '@/i18n/LocaleLink'
-import { urlFor } from '@/lib/image'
+import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
 export const PostList = ({
@@ -28,7 +28,8 @@ export const PostList = ({
             <div className="mt-2.5 flex items-center gap-3">
               {post?.author?.image && (
                 <img
-                  src={urlFor(post?.author?.image).url()}
+                  src={imageUrl(post?.author?.image, 100)}
+                  loading="lazy"
                   alt="authorImage"
                   width={50}
                   height={50}

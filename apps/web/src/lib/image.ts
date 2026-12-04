@@ -9,3 +9,8 @@ const builder = createImageUrlBuilder({
 })
 
 export const urlFor = (source: SanityImageSource) => builder.image(source)
+
+// Resized, format-negotiated Sanity image URL. `w` should be ~2x the CSS
+// display width. og:image keeps the plain urlFor(...).url() form (see seo.ts).
+export const imageUrl = (source: SanityImageSource, w: number) =>
+  urlFor(source).width(w).fit('max').auto('format').url()

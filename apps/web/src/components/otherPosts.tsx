@@ -1,7 +1,7 @@
 import { useTranslations } from 'use-intl'
 import type { GET_OTHERS_POSTS_QUERYResult, LocaleEnum } from '@nfsc/content'
 import { LocaleLink } from '@/i18n/LocaleLink'
-import { urlFor } from '@/lib/image'
+import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
 export default function OtherPosts({
@@ -24,7 +24,8 @@ export default function OtherPosts({
             <div className="overflow-hidden rounded-tl-2xl rounded-tr-2xl">
               {post?.mainImage && (
                 <img
-                  src={urlFor(post?.mainImage).url()}
+                  src={imageUrl(post?.mainImage, 1000)}
+                  loading="lazy"
                   width={500}
                   height={500}
                   alt="mainImage"
@@ -49,7 +50,8 @@ export default function OtherPosts({
                   <div className="flex items-center gap-3">
                     {post?.author?.image && (
                       <img
-                        src={urlFor(post?.author?.image).url()}
+                        src={imageUrl(post?.author?.image, 100)}
+                        loading="lazy"
                         alt="authorImage"
                         width={50}
                         height={50}

@@ -3,10 +3,11 @@ import { defaultLocale, isLocale } from '@nfsc/content'
 import { ArticleLayout } from '@/components/ArticleLayout'
 import Markdown from '@/components/markdown'
 import OtherPosts from '@/components/otherPosts'
+import { messages } from '@/i18n/messages'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { getPostPage } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
-import { urlFor } from '@/lib/image'
+import { imageUrl } from '@/lib/image'
 import { postHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/$locale/post/$slug')({
@@ -20,13 +21,20 @@ export const Route = createFileRoute('/$locale/post/$slug')({
     if (!page) throw notFound()
     return page
   },
-  head: ({ params, loaderData }) =>
-    loaderData
-      ? postHead(
-          loaderData.post,
-          isLocale(params.locale) ? params.locale : defaultLocale,
-        )
-      : {},
+  head: ({ params, loaderData }) => {
+    const locale = isLocale(params.locale) ? params.locale : defaultLocale
+    return loaderData
+      ? postHead(loaderData.post, locale)
+      : {
+          meta: [
+            { title: 'Post not found' },
+            {
+              name: 'description',
+              content: messages[locale].metadata.description,
+            },
+          ],
+        }
+  },
   headers: pageHeaders,
   component: PostPage,
 })
@@ -44,7 +52,7 @@ function PostPage() {
             <div className="mt-6 flex items-center gap-3">
               {post?.author?.image && (
                 <img
-                  src={urlFor(post?.author?.image).url()}
+                  src={imageUrl(post?.author?.image, 100)}
                   alt="authorImage"
                   width={50}
                   height={50}
@@ -74,7 +82,7 @@ function PostPage() {
             <div className="max-w-2xl xl:mx-auto">
               {post?.mainImage && (
                 <img
-                  src={urlFor(post?.mainImage).url()}
+                  src={imageUrl(post?.mainImage, 2480)}
                   width={1240}
                   height={780}
                   className="mb-10 aspect-auto rounded-2xl object-cover shadow-xl"

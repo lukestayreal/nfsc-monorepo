@@ -7,6 +7,7 @@ vi.mock('@/lib/content.functions', () => ({
 }))
 vi.mock('@/lib/image', () => ({
   urlFor: () => ({ url: () => 'https://cdn.example/x.jpg' }),
+  imageUrl: () => 'https://cdn.example/x.jpg',
 }))
 
 import { Route } from './post.$slug'
@@ -24,6 +25,15 @@ describe('post route loader', () => {
     expect(getPostPage).toHaveBeenCalledWith({
       data: { locale: 'zh', slug: 'missing' },
     })
+  })
+
+  it('head falls back to a not-found title with the locale description', () => {
+    const head = (
+      Route.options.head as (ctx: unknown) => { meta: Record<string, string>[] }
+    )({ params: { locale: 'en', slug: 'x' }, loaderData: undefined })
+    expect(head.meta[0]).toEqual({ title: 'Post not found' })
+    expect(head.meta[1].name).toBe('description')
+    expect(head.meta[1].content).toBeTruthy()
   })
 
   it('returns the page data when found', async () => {

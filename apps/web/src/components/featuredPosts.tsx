@@ -1,6 +1,6 @@
 import type { FEATURED_POSTS_QUERYResult, LocaleEnum } from '@nfsc/content'
 import { LocaleLink } from '@/i18n/LocaleLink'
-import { urlFor } from '@/lib/image'
+import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
 export default function FeaturedPosts({
@@ -26,7 +26,8 @@ export default function FeaturedPosts({
               {post?.mainImage && (
                 <img
                   alt={post?.mainImage?.alt || ''}
-                  src={urlFor(post?.mainImage).url()}
+                  src={imageUrl(post?.mainImage, 1600)}
+                  loading="lazy"
                   width={800}
                   height={800}
                   className="aspect-auto w-full rounded-2xl object-cover duration-500 group-hover:scale-110"
@@ -53,7 +54,8 @@ export default function FeaturedPosts({
                 <div className="mt-6 flex items-center gap-3">
                   {post?.author?.image && (
                     <img
-                      src={urlFor(post?.author?.image).url()}
+                      src={imageUrl(post?.author?.image, 100)}
+                      loading="lazy"
                       alt="authorImage"
                       width={50}
                       height={50}
