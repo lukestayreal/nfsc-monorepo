@@ -20,6 +20,11 @@ export const Route = createRootRoute({
       { name: 'apple-mobile-web-app-title', content: 'WiMG' },
     ],
     links: [
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+      { rel: 'icon', href: '/icon0.svg', type: 'image/svg+xml' },
+      { rel: 'icon', href: '/icon1.png', type: 'image/png' },
+      { rel: 'apple-touch-icon', href: '/apple-icon.png' },
+      { rel: 'manifest', href: '/manifest.json' },
       { rel: 'stylesheet', href: appCss },
       {
         rel: 'stylesheet',
