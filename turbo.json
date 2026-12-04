@@ -3,26 +3,67 @@
   "ui": "tui",
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", ".output/**", ".next/**", "!.next/cache/**"],
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        "dist/**",
+        ".output/**",
+        ".next/**",
+        "!.next/cache/**"
+      ],
       "env": [
-        "SANITY_API_TOKEN",
         "AUTH_SECRET",
+        "SANITY_API_TOKEN",
+        "SANITY_STUDIO_DATASET",
         "SANITY_STUDIO_PROJECT_ID",
-        "SANITY_STUDIO_DATASET"
+        "SITE_URL",
+        "STUDIO_URL",
+        "VITE_SANITY_API_VERSION",
+        "VITE_SANITY_DATASET",
+        "VITE_SANITY_PROJECT_ID"
       ]
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": [
+        "^lint"
+      ]
     },
     "check-types": {
-      "dependsOn": ["^check-types"],
-      "env": ["SANITY_STUDIO_PROJECT_ID", "SANITY_STUDIO_DATASET"]
+      "dependsOn": [
+        "^check-types"
+      ],
+      "env": [
+        "SANITY_STUDIO_DATASET",
+        "SANITY_STUDIO_PROJECT_ID",
+        "VITE_SANITY_API_VERSION",
+        "VITE_SANITY_DATASET",
+        "VITE_SANITY_PROJECT_ID"
+      ]
     },
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "typegen": {
+      "cache": false
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "env": [
+        "VITE_SANITY_PROJECT_ID",
+        "VITE_SANITY_DATASET",
+        "VITE_SANITY_API_VERSION",
+        "SITE_URL",
+        "STUDIO_URL",
+        "TZ"
+      ]
     }
   }
 }

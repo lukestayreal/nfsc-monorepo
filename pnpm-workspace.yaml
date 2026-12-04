@@ -7,3 +7,9 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - '@vercel/speed-insights'
   - sharp
+packageExtensions:
+  # @sanity/vision v3 imports `sanity` without declaring it; without this it
+  # resolves to the hoisted Studio v6 copy and breaks the legacy app.
+  '@sanity/vision@3':
+    peerDependencies:
+      sanity: ^3.99.0
