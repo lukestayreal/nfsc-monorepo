@@ -11,6 +11,8 @@ Switches production from the legacy Next.js app (`apps/who-is-miles-guo`, Vercel
 5. `sanity deploy` the new Studio.
 6. Point the old `/studio` route at `STUDIO_URL`.
 
+**Status 2026-12-04: steps 1–6 done.** Compare exited 0; both domains moved to `whoismilesguo-web` (Cloudflare DNS unchanged); backups in `~/Projects/nfsc-backups/`; rehearsal on `production-copy` (created by import, since the free plan has no `dataset copy`); `production` migrated with `apps/studio/migrations/migrateToLanguageField` (25 documents, 50 items); Studio at https://whoismilesguo.sanity.studio, `STUDIO_URL` set. The old Studio must no longer be used. Remaining: the "Afterwards" section.
+
 Editors must NOT use the new Studio on the `production` dataset before step 4. Studio 6 writes the new `language`-field format with random `_key`s; use a dataset copy for any trial.
 
 ## 1. New Vercel project
