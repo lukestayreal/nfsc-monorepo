@@ -7,3 +7,6 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - '@vercel/speed-insights'
   - sharp
+overrides:
+  # next bundles postcss 8.4.x, which has known advisories; force the patched line
+  postcss: ^8.5.34
