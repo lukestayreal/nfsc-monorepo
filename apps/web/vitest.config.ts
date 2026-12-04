@@ -9,6 +9,7 @@ export default defineConfig({
       VITE_SANITY_PROJECT_ID: 'test-project',
       VITE_SANITY_DATASET: 'test',
       VITE_SANITY_API_VERSION: '2025-02-19',
+      VITE_SITE_URL: 'https://www.example.test',
     },
   },
 })

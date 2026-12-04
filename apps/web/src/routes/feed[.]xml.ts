@@ -13,7 +13,7 @@ export const Route = createFileRoute('/feed.xml')({
         const lang = url.searchParams.get('lang')
         const locale = isLocale(lang) ? lang : defaultLocale
         const siteUrl =
-          process.env.SITE_URL || 'https://whoismilesguo.info'
+          process.env.SITE_URL || 'https://www.whoismilesguo.info'
         const posts = await getFeedPosts({ data: { locale } })
         return new Response(buildFeed(posts, { siteUrl, locale }), {
           headers: {

@@ -11,6 +11,11 @@ const builder = createImageUrlBuilder({
 export const urlFor = (source: SanityImageSource) => builder.image(source)
 
 // Resized, format-negotiated Sanity image URL. `w` should be ~2x the CSS
-// display width. og:image keeps the plain urlFor(...).url() form (see seo.ts).
+// display width. Share images use shareImageUrl instead.
 export const imageUrl = (source: SanityImageSource, w: number) =>
   urlFor(source).width(w).fit('max').auto('format').url()
+
+// og:image / twitter:image: fixed 1200x630 JPG, cropped around the editor's
+// hotspot. No auto('format'): crawlers must get the JPG we declare.
+export const shareImageUrl = (source: SanityImageSource) =>
+  urlFor(source).width(1200).height(630).fit('crop').format('jpg').quality(80).url()

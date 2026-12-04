@@ -23,7 +23,8 @@ The old `nfsc-web` project was deleted, so create a fresh one (e.g. `whoismilesg
   - `VITE_SANITY_DATASET=production`
   - `VITE_SANITY_API_VERSION=2025-02-19`
   - `SANITY_API_TOKEN` (optional, server-only)
-  - `SITE_URL=https://whoismilesguo.info` (server-only)
+  - `SITE_URL=https://www.whoismilesguo.info` (server-only; the apex 308-redirects to www)
+  - `VITE_SITE_URL` (public, baked in at build time; used for `og:url` and share images): Production `https://www.whoismilesguo.info`; Preview the project's stable branch preview domain (not the per-deployment URL)
   - `STUDIO_URL` (server-only; set after step 3 below)
 - Enable Web Analytics and Speed Insights.
 - Do not attach `whoismilesguo.info` yet.
