@@ -22,21 +22,21 @@ const WriteComment = ({ _id }: { _id: string }) => {
     handleSubmit,
     formState: { errors },
   } = useForm<FormInput>();
-  const onSubmit: SubmitHandler<FormInput> = (data) => {
-    const userImage = session?.user?.image || "";
-
+  const onSubmit: SubmitHandler<FormInput> = async (data) => {
     try {
-      fetch("/api/create-comment", {
+      const res = await fetch("/api/create-comment", {
         method: "POST",
-        body: JSON.stringify({
-          ...data,
-          imageUrl: userImage,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
+      const result = await res.json();
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        console.error("Create comment failed", result.message);
+      }
     } catch (error) {
       console.error("Create comment error", error);
-    } finally {
-      setSubmitted(true);
     }
   };
   return (
