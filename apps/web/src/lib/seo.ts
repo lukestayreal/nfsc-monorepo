@@ -1,4 +1,6 @@
-import { LocaleEnum } from '@nfsc/content'
+import { LocaleEnum, type POST_QUERYResult } from '@nfsc/content'
+import { messages } from '@/i18n/messages'
+import { urlFor } from './image'
 
 export type MetaTag = Record<string, string>
 
@@ -33,6 +35,39 @@ export function siteHead(locale: LocaleEnum): { meta: MetaTag[] } {
       { property: 'og:description', content: description },
       { property: 'og:image', content: image },
       { property: 'og:image:alt', content: alt },
+    ],
+  }
+}
+
+export function postHead(
+  post: NonNullable<POST_QUERYResult>,
+  locale: LocaleEnum,
+): { meta: MetaTag[] } {
+  const title = post.title ? post.title : 'Post not found'
+  const description = post.excerpt
+    ? post.excerpt
+    : messages[locale].metadata.description
+  const keywords = post.categories?.map((c) => c?.title).join(', ')
+  const image = post.mainImage ? urlFor(post.mainImage).url() : undefined
+
+  return {
+    meta: [
+      { title },
+      { name: 'description', content: description },
+      ...(keywords ? [{ name: 'keywords', content: keywords }] : []),
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      ...(image
+        ? [
+            { name: 'twitter:image', content: image },
+            { name: 'twitter:image:alt', content: 'Your alt text' },
+            { property: 'og:image', content: image },
+            { property: 'og:image:alt', content: 'Your alt text' },
+          ]
+        : []),
     ],
   }
 }

@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
+import { Route as LocaleAboutMilesRouteImport } from './routes/$locale/about-miles'
+import { Route as LocaleCategorySlugRouteImport } from './routes/$locale/category.$slug'
+import { Route as LocalePostSlugRouteImport } from './routes/$locale/post.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,28 +31,70 @@ const LocaleIndexRoute = LocaleIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LocaleRoute,
 } as any)
+const LocaleAboutMilesRoute = LocaleAboutMilesRouteImport.update({
+  id: '/about-miles',
+  path: '/about-miles',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleCategorySlugRoute = LocaleCategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocalePostSlugRoute = LocalePostSlugRouteImport.update({
+  id: '/post/$slug',
+  path: '/post/$slug',
+  getParentRoute: () => LocaleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
+  '/$locale/about-miles': typeof LocaleAboutMilesRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/$locale/category/$slug': typeof LocaleCategorySlugRoute
+  '/$locale/post/$slug': typeof LocalePostSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale/about-miles': typeof LocaleAboutMilesRoute
   '/$locale': typeof LocaleIndexRoute
+  '/$locale/category/$slug': typeof LocaleCategorySlugRoute
+  '/$locale/post/$slug': typeof LocalePostSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
+  '/$locale/about-miles': typeof LocaleAboutMilesRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/$locale/category/$slug': typeof LocaleCategorySlugRoute
+  '/$locale/post/$slug': typeof LocalePostSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$locale' | '/$locale/'
+  fullPaths:
+    | '/'
+    | '/$locale'
+    | '/$locale/about-miles'
+    | '/$locale/'
+    | '/$locale/category/$slug'
+    | '/$locale/post/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$locale'
-  id: '__root__' | '/' | '/$locale' | '/$locale/'
+  to:
+    | '/'
+    | '/$locale/about-miles'
+    | '/$locale'
+    | '/$locale/category/$slug'
+    | '/$locale/post/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/$locale'
+    | '/$locale/about-miles'
+    | '/$locale/'
+    | '/$locale/category/$slug'
+    | '/$locale/post/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -80,15 +125,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleIndexRouteImport
       parentRoute: typeof LocaleRoute
     }
+    '/$locale/about-miles': {
+      id: '/$locale/about-miles'
+      path: '/about-miles'
+      fullPath: '/$locale/about-miles'
+      preLoaderRoute: typeof LocaleAboutMilesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/category/$slug': {
+      id: '/$locale/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/$locale/category/$slug'
+      preLoaderRoute: typeof LocaleCategorySlugRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/post/$slug': {
+      id: '/$locale/post/$slug'
+      path: '/post/$slug'
+      fullPath: '/$locale/post/$slug'
+      preLoaderRoute: typeof LocalePostSlugRouteImport
+      parentRoute: typeof LocaleRoute
+    }
   }
 }
 
 interface LocaleRouteChildren {
+  LocaleAboutMilesRoute: typeof LocaleAboutMilesRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
+  LocaleCategorySlugRoute: typeof LocaleCategorySlugRoute
+  LocalePostSlugRoute: typeof LocalePostSlugRoute
 }
 
 const LocaleRouteChildren: LocaleRouteChildren = {
+  LocaleAboutMilesRoute: LocaleAboutMilesRoute,
   LocaleIndexRoute: LocaleIndexRoute,
+  LocaleCategorySlugRoute: LocaleCategorySlugRoute,
+  LocalePostSlugRoute: LocalePostSlugRoute,
 }
 
 const LocaleRouteWithChildren =
