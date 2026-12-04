@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { LocaleLink } from '@/i18n/LocaleLink'
@@ -25,8 +26,38 @@ function LocaleToggle() {
   )
 }
 
+/**
+ * Hide the header while scrolling down, show it again on any scroll up, so a
+ * page's own sticky bar (the timeline filters) can take the top of the screen.
+ * State lives on <html data-header>, read by `in-data-[header=hidden]:`.
+ */
+function useAutoHideHeader() {
+  useEffect(() => {
+    const root = document.documentElement
+    let lastY = window.scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      if (Math.abs(y - lastY) < 8) return
+      root.dataset.header = y > lastY && y > 120 ? 'hidden' : 'shown'
+      lastY = y
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+      delete root.dataset.header
+    }
+  }, [])
+}
+
 export function Header() {
   const t = useTranslations('header')
+  useAutoHideHeader()
 
   const navigation: { name: string; to: LinkProps['to'] }[] = [
     { name: t('home'), to: '/$locale' },
@@ -34,7 +65,7 @@ export function Header() {
   ]
 
   return (
-    <header className="sticky inset-x-0 top-0 z-50 border-b border-zinc-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full border-b border-zinc-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
       <nav
         aria-label="Global"
         className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-8"

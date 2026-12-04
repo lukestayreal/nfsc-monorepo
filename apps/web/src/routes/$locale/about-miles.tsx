@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { defaultLocale, isLocale } from '@nfsc/content'
 import Banner from '@/components/banner'
-import { CategoryNavigationMenu } from '@/components/category-navigation-menu'
+import { useTranslations } from 'use-intl'
+import { Button } from '@/components/button'
 import Container from '@/components/container'
 import FeaturedPosts from '@/components/featuredPosts'
 import { PostList } from '@/components/post-list'
@@ -24,7 +25,8 @@ export const Route = createFileRoute('/$locale/about-miles')({
 
 function AboutMilesPage() {
   const { locale } = Route.useParams()
-  const { featuredPosts, posts, categories } = Route.useLoaderData()
+  const t = useTranslations('about')
+  const { featuredPosts, posts } = Route.useLoaderData()
   const loc = isLocale(locale) ? locale : defaultLocale
 
   return (
@@ -32,17 +34,11 @@ function AboutMilesPage() {
       <Container>
         <Banner />
         <FeaturedPosts featuredPosts={featuredPosts} locale={loc} />
-        <div className="mt-16 pb-24">
-          <CategoryNavigationMenu categories={categories} />
-          <div>
-            {posts?.length === 0 ? (
-              <div>No Post Available</div>
-            ) : (
-              <div className="mt-6">
-                <PostList posts={posts} locale={loc} />
-              </div>
-            )}
-          </div>
+        <div className="mt-12 pb-16">
+          {posts?.length > 0 && <PostList posts={posts} locale={loc} />}
+          <Button to="/$locale" className="mt-8 w-full sm:w-auto">
+            {t('viewTimeline')}
+          </Button>
         </div>
       </Container>
     </div>

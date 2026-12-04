@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import { useLocation } from '@tanstack/react-router'
+import clsx from 'clsx'
 import { useTranslations } from 'use-intl'
 import type {
   ALL_POSTS_QUERYResult,
@@ -6,36 +9,44 @@ import type {
 import { LocaleEnum } from '@nfsc/content'
 import bannerEnImage from '@/images/banner-en.webp'
 import bannerZhImage from '@/images/banner-zh.webp'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate, siteDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
 import { Card } from './Card'
 import Container from './container'
-import { Section } from './Section'
+import { CategoryBar } from './category-bar'
 
 function Appearance({
   title,
   description,
   event,
   slug,
+  highlighted,
 }: {
   title: string
   description: string
   event: string
   slug: string
+  highlighted: boolean
 }) {
   // Many excerpts just repeat the title; show them only when they add something.
   const showDescription = !repeatsTitle(title, description)
 
   return (
-    <Card as="article" className="py-3">
+    <Card
+      as="article"
+      id={slug}
+      className={clsx(
+        '-mx-3 scroll-mt-32 rounded-xl px-3 py-3 transition-colors duration-700',
+        highlighted && 'bg-amber-100/70 ring-1 ring-amber-300',
+      )}
+    >
       <Card.Title
         as="h3"
         link={{ to: '/$locale/post/$slug', params: { slug } }}
       >
         {title}
       </Card.Title>
-      <Card.Eyebrow decorate>{event}</Card.Eyebrow>
+      <Card.Eyebrow>{event}</Card.Eyebrow>
       {showDescription && <Card.Description>{description}</Card.Description>}
     </Card>
   )
@@ -46,15 +57,22 @@ export default function Timeline({
   locale,
   order,
   categories,
+  category,
 }: {
   posts: ALL_POSTS_QUERYResult
   locale: LocaleEnum
   order: 'asc' | 'desc'
   categories: CATEGORIES_QUERYResult
+  category: string | undefined
 }) {
   const t = useTranslations()
+  // Highlight the event linked from an article ("view in timeline"). Set after
+  // hydration: the server never sees the URL hash.
+  const hash = useLocation({ select: (l) => l.hash })
+  const [highlight, setHighlight] = useState<string>()
+  useEffect(() => setHighlight(hash || undefined), [hash])
   const title = t('homePage.title')
-  const categoryLabel = t('category.allCategories')
+  const empty = t('category.noPostsDescription')
 
   const postsGroupByYear: { year: number; posts: typeof posts }[] = []
 
@@ -89,45 +107,55 @@ export default function Timeline({
           className="h-36 w-full object-cover sm:h-auto"
         />
       </div>
-      <Container className="mt-4 sm:mt-8">
-        <nav
-          aria-label={categoryLabel}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
-        >
-          {categories.map((category) => {
-            if (!category.slug) return null
-            const slug = category.slug
-            return (
-              <LocaleLink
-                key={slug}
-                to="/$locale"
-                search={(prev: { order?: 'asc' | 'desc' }) => ({
-                  ...prev,
-                  category: slug,
-                })}
-                className="inline-flex h-11 flex-none items-center rounded-full bg-zinc-100 px-4 text-sm font-medium whitespace-nowrap text-zinc-700 transition hover:bg-zinc-200"
+      <Container className="mt-2 sm:mt-6">
+        <CategoryBar categories={categories} active={category} order={order} />
+        {postsGroupByYear.length === 0 ? (
+          <p className="py-16 text-center text-sm text-zinc-500">{empty}</p>
+        ) : (
+          <div className="relative mt-4 max-w-3xl">
+            {/* The rail: one line behind every year and event dot. */}
+            <span
+              aria-hidden="true"
+              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-zinc-300"
+            />
+            {postsGroupByYear.map((item) => (
+              <section
+                key={item.year}
+                aria-labelledby={`year-${item.year}`}
+                className="relative pb-4"
               >
-                {category.title}
-              </LocaleLink>
-            )
-          })}
-        </nav>
-      </Container>
-      {postsGroupByYear.map((item) => (
-        <Container key={item.year} className="mt-8 sm:mt-12">
-          <Section title={String(item.year)}>
-            {item.posts.map((post) => (
-              <Appearance
-                key={post.slug}
-                slug={post.slug ?? ''}
-                title={post.title ?? ''}
-                description={post.excerpt ?? ''}
-                event={displayDate(locale, post.publishedAt)}
-              />
+                <h2
+                  id={`year-${item.year}`}
+                  className="flex items-center gap-4 pt-4 pb-1 text-xl font-bold tracking-tight text-zinc-900"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="relative size-3.5 flex-none rounded-full bg-zinc-900 ring-4 ring-white"
+                  />
+                  {item.year}
+                </h2>
+                <ol className="pl-7">
+                  {item.posts.map((post) => (
+                    <li key={post.slug} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-[1.15rem] -left-[25px] size-2 rounded-full bg-zinc-400 ring-4 ring-white"
+                      />
+                      <Appearance
+                        slug={post.slug ?? ''}
+                        title={post.title ?? ''}
+                        description={post.excerpt ?? ''}
+                        event={displayDate(locale, post.publishedAt)}
+                        highlighted={!!post.slug && post.slug === highlight}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </section>
             ))}
-          </Section>
-        </Container>
-      ))}
+          </div>
+        )}
+      </Container>
     </div>
   )
 }

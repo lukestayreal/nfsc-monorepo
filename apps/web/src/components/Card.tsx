@@ -23,6 +23,7 @@ export function Card<T extends React.ElementType = 'div'>({
   as,
   className,
   children,
+  ...props
 }: Omit<React.ComponentPropsWithoutRef<T>, 'as' | 'className'> & {
   as?: T
   className?: string
@@ -31,6 +32,7 @@ export function Card<T extends React.ElementType = 'div'>({
 
   return (
     <Component
+      {...props}
       className={clsx(className, 'group relative flex flex-col items-start')}
     >
       {children}

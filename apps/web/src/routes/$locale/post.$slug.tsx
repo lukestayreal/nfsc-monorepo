@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { defaultLocale, isLocale } from '@nfsc/content'
 import { ArticleLayout } from '@/components/ArticleLayout'
 import Markdown from '@/components/markdown'
-import OtherPosts from '@/components/otherPosts'
+import { PostNavigation } from '@/components/post-navigation'
 import { messages } from '@/i18n/messages'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { getPostPage } from '@/lib/content.functions'
@@ -41,8 +41,9 @@ export const Route = createFileRoute('/$locale/post/$slug')({
 })
 
 function PostPage() {
-  const { locale } = Route.useParams()
-  const { post, otherPosts } = Route.useLoaderData()
+  const { locale, slug } = Route.useParams()
+  const { post, previous, next, related, relatedCategory } =
+    Route.useLoaderData()
   const loc = isLocale(locale) ? locale : defaultLocale
 
   const mainImageSize = imageDimensions(post?.mainImage)
@@ -70,8 +71,8 @@ function PostPage() {
           {post?.categories?.map((category) => (
             <LocaleLink
               key={category?.slug}
-              to="/$locale/category/$slug"
-              params={{ slug: category?.slug ?? '' }}
+              to="/$locale"
+              search={{ category: category?.slug ?? undefined }}
               className="inline-flex h-9 items-center rounded-full bg-zinc-100 px-3 text-sm font-medium text-zinc-700 no-underline transition hover:bg-zinc-200"
             >
               {category?.title}
@@ -91,7 +92,14 @@ function PostPage() {
         />
       )}
       {showBody && <Markdown>{post.body ?? undefined}</Markdown>}
-      <OtherPosts otherPosts={otherPosts} locale={loc} />
+      <PostNavigation
+        slug={slug}
+        previous={previous}
+        next={next}
+        related={related}
+        relatedCategory={relatedCategory}
+        locale={loc}
+      />
     </ArticleLayout>
   )
 }
