@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# who-is-miles-guo (WiMG)
 
-## Getting Started
+Bilingual (English / 中文) site about Miles Guo, built around a timeline of events. Content lives in Sanity; the Studio is embedded in the app at `/studio`.
 
-First, run the development server:
+## Getting started
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+From the repo root:
+
+```sh
+pnpm install
+cp apps/who-is-miles-guo/.env.example apps/who-is-miles-guo/.env.local  # then fill in values
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 (redirects to `/en`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project |
+| `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (RSS links; falls back to the request origin) |
+| `SANITY_API_TOKEN` | Server-side token (needed to write comments) |
+| `AUTH_SECRET` | NextAuth secret |
+| `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google sign-in |
+| `AUTH_TRUST_HOST` | Set to `true` for local `next start` (Vercel trusts its host automatically) |
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/[locale]/` — localized routes (`en`, `zh`) via next-intl; translations in `messages/`
+- `src/app/studio/` — embedded Sanity Studio
+- `src/app/api/` — NextAuth handlers and the comment endpoint
+- `src/app/feed.xml/` — RSS feed (`/feed.xml`, `/feed.xml?lang=zh`)
+- `src/sanity/` — schema types, GROQ queries, client
+- `src/constant.ts` — feature flags (comments, dark theme, unfinished UI)
+- `src/middleware.ts` — NextAuth session + next-intl locale routing (must stay in `src/`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `pnpm dev` — dev server (Turbopack)
+- `pnpm build` / `pnpm start`
+- `pnpm lint`
+- `pnpm typegen` — regenerate Sanity types into `src/sanity/types.ts`
