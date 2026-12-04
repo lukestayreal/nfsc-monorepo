@@ -73,13 +73,13 @@ function parse(status: number, html: string): Snapshot {
 }
 
 async function snap(base: string, path: string): Promise<Snapshot> {
-  const res = await fetch(base + path, { redirect: 'follow' })
+  const res = await fetch(base + path, { redirect: 'follow', signal: AbortSignal.timeout(30_000) })
   return parse(res.status, await res.text())
 }
 
 /** Resolve apex -> www style host redirects once, so paths compare cleanly. */
 async function resolveBase(base: string) {
-  const res = await fetch(base, { redirect: 'manual' })
+  const res = await fetch(base, { redirect: 'manual', signal: AbortSignal.timeout(30_000) })
   const loc = res.headers.get('location')
   if (res.status >= 300 && res.status < 400 && loc) {
     const u = new URL(loc, base)

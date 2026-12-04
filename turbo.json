@@ -3,67 +3,44 @@
   "ui": "tui",
   "tasks": {
     "build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "outputs": [
-        "dist/**",
-        ".output/**",
-        ".next/**",
-        "!.next/cache/**"
-      ],
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".output/**", ".next/**", "!.next/cache/**"],
       "env": [
-        "AUTH_SECRET",
         "SANITY_API_TOKEN",
-        "SANITY_STUDIO_DATASET",
+        "AUTH_SECRET",
         "SANITY_STUDIO_PROJECT_ID",
-        "SITE_URL",
-        "STUDIO_URL",
-        "VITE_SANITY_API_VERSION",
+        "SANITY_STUDIO_DATASET",
+        "VITE_SANITY_PROJECT_ID",
         "VITE_SANITY_DATASET",
-        "VITE_SANITY_PROJECT_ID"
+        "VITE_SANITY_API_VERSION",
+        "SITE_URL",
+        "STUDIO_URL"
       ]
     },
     "lint": {
-      "dependsOn": [
-        "^lint"
-      ]
+      "dependsOn": ["^lint"]
     },
     "check-types": {
-      "dependsOn": [
-        "^check-types"
-      ],
+      "dependsOn": ["^check-types"],
       "env": [
-        "SANITY_STUDIO_DATASET",
         "SANITY_STUDIO_PROJECT_ID",
-        "VITE_SANITY_API_VERSION",
+        "SANITY_STUDIO_DATASET",
+        "VITE_SANITY_PROJECT_ID",
         "VITE_SANITY_DATASET",
-        "VITE_SANITY_PROJECT_ID"
+        "VITE_SANITY_API_VERSION"
       ]
-    },
-    "dev": {
-      "cache": false,
-      "persistent": true
     },
     "typegen": {
       "cache": false
     },
     "test": {
-      "dependsOn": [
-        "^build"
-      ],
-      "env": [
-        "VITE_SANITY_PROJECT_ID",
-        "VITE_SANITY_DATASET",
-        "VITE_SANITY_API_VERSION",
-        "SITE_URL",
-        "STUDIO_URL",
-        "TZ"
-      ]
+      "dependsOn": ["^build"],
+      "env": ["VITE_SANITY_PROJECT_ID", "VITE_SANITY_DATASET", "VITE_SANITY_API_VERSION", "SITE_URL", "STUDIO_URL", "TZ"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
     }
   }
 }
