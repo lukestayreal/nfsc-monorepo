@@ -1,6 +1,7 @@
 import { LocaleEnum, type POST_QUERYResult } from '@nfsc/content'
 import { messages } from '@/i18n/messages'
-import { urlFor } from './image'
+import { shareImageUrl } from './image'
+import { absoluteUrl, SITE_URL } from './site'
 
 export type MetaTag = Record<string, string>
 
@@ -12,29 +13,70 @@ const keywords = [
   '新中国联邦',
 ]
 
-export function siteHead(locale: LocaleEnum): { meta: MetaTag[] } {
+const SITE_NAME = 'WiMG'
+
+const OG_LOCALE: Record<LocaleEnum, string> = {
+  [LocaleEnum.en]: 'en_US',
+  [LocaleEnum.zh]: 'zh_CN',
+}
+
+const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
+  [LocaleEnum.en]: 'Who is Miles Guo?',
+  [LocaleEnum.zh]: '郭文贵是谁？',
+}
+
+/** Tags every page shares. `path` has no origin and no query string. */
+function baseMeta(
+  locale: LocaleEnum,
+  path: string,
+  type: 'website' | 'article',
+): MetaTag[] {
+  return [
+    { property: 'og:url', content: absoluteUrl(path) },
+    { property: 'og:site_name', content: SITE_NAME },
+    { property: 'og:locale', content: OG_LOCALE[locale] },
+    ...Object.values(LocaleEnum)
+      .filter((l) => l !== locale)
+      .map((l) => ({ property: 'og:locale:alternate', content: OG_LOCALE[l] })),
+    { property: 'og:type', content: type },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ]
+}
+
+/** 1200x630 JPG share image; twitter:* mirrors og:*. */
+function imageMeta(url: string, alt: string): MetaTag[] {
+  return [
+    { property: 'og:image', content: url },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:type', content: 'image/jpeg' },
+    { property: 'og:image:alt', content: alt },
+    { name: 'twitter:image', content: url },
+    { name: 'twitter:image:alt', content: alt },
+  ]
+}
+
+export function siteHead(
+  locale: LocaleEnum,
+  path: string,
+): { meta: MetaTag[] } {
   const isEn = locale === LocaleEnum.en
   const title = isEn
     ? 'Miles Guo - the founder of NFSC, also the No.1 enemy of CCP | WiMG'
     : '郭文贵 - 新中国联邦创始人, 共产党头号敌人 |  WiMG'
-  const description = isEn ? 'Click to know more about Miles Guo' : '点击了解更多'
-  const image = `https://whoismilesguo.info/banner-${isEn ? 'en' : 'zh'}.png`
-  const alt = 'Who is Miles Guo?'
+  const description = messages[locale].metadata.description
 
   return {
     meta: [
       { title },
       { name: 'description', content: description },
       { name: 'keywords', content: keywords.join(', ') },
-      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: image },
-      { name: 'twitter:image:alt', content: alt },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      { property: 'og:image', content: image },
-      { property: 'og:image:alt', content: alt },
+      ...baseMeta(locale, path, 'website'),
+      ...imageMeta(`${SITE_URL}/og-${locale}.jpg`, SITE_IMAGE_ALT[locale]),
     ],
   }
 }
@@ -42,31 +84,30 @@ export function siteHead(locale: LocaleEnum): { meta: MetaTag[] } {
 export function postHead(
   post: NonNullable<POST_QUERYResult>,
   locale: LocaleEnum,
+  path: string,
 ): { meta: MetaTag[] } {
   const title = post.title ? post.title : 'Post not found'
   const description = post.excerpt
     ? post.excerpt
     : messages[locale].metadata.description
   const keywords = post.categories?.map((c) => c?.title).join(', ')
-  const image = post.mainImage ? urlFor(post.mainImage).url() : undefined
 
   return {
     meta: [
       { title },
       { name: 'description', content: description },
       ...(keywords ? [{ name: 'keywords', content: keywords }] : []),
-      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      ...(image
-        ? [
-            { name: 'twitter:image', content: image },
-            { name: 'twitter:image:alt', content: 'Your alt text' },
-            { property: 'og:image', content: image },
-            { property: 'og:image:alt', content: 'Your alt text' },
-          ]
+      ...baseMeta(locale, path, 'article'),
+      ...(post.publishedAt
+        ? [{ property: 'article:published_time', content: post.publishedAt }]
+        : []),
+      // No mainImage: emit nothing, so the parent route's site image applies.
+      ...(post.mainImage
+        ? imageMeta(shareImageUrl(post.mainImage), post.mainImage.alt || title)
         : []),
     ],
   }
