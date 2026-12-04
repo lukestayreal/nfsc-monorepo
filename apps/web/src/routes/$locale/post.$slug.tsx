@@ -24,7 +24,7 @@ export const Route = createFileRoute('/$locale/post/$slug')({
   head: ({ params, loaderData }) => {
     const locale = isLocale(params.locale) ? params.locale : defaultLocale
     return loaderData
-      ? postHead(loaderData.post, locale)
+      ? postHead(loaderData.post, locale, `/${locale}/post/${encodeURIComponent(params.slug)}`)
       : {
           meta: [
             { title: 'Post not found' },

@@ -32,6 +32,33 @@ const KNOWN_DIFFS: Record<string, Field[] | '*'> = {
   '/en/projects': '*',
   '/en/uses': '*',
   '/en/login': '*',
+  // Share-preview spec (2026-12-04): new share image + site description
+  ...Object.fromEntries(
+    [
+      '/en',
+      '/zh',
+      '/en?category=himalaya-exchange-coin',
+      '/zh?category=new-federal-state-of-china',
+      '/en/about-miles',
+      '/zh/about-miles',
+      '/en/category/himalaya-exchange-coin',
+      '/en/category/new-federal-state-of-china',
+      '/zh/category/himalaya-exchange-coin',
+      '/zh/category/new-federal-state-of-china',
+      // Real 404s render under the $locale head on both sites
+      '/en/post/this-post-does-not-exist',
+    ].map((p) => [p, ['description', 'og:description', 'og:image'] as Field[]]),
+  ),
+  ...Object.fromEntries(
+    [
+      '/en/post/covid-19-virus-is-originated-from-wuhan-lab-its-biological-weapon',
+      '/en/post/miles-guo-revealed-that-the-financial-and-monetary-war-launched-by-the-ccp-against-the-west-will-begin-in-full-swing',
+      '/en/post/xi-jinping-asked-president-trump-to-deport-miles-guo-back-to-china-at-mar-a-lago',
+      '/zh/post/miles-guo-was-arrested-by-the-ccp-for-supporting-the-1989-64-student-movement',
+      '/zh/post/hydroxychloroquine-sulfate-is-effective-in-preventing-and-treating-covid-19-miles-guo',
+      '/zh/post/miles-guo-was-publicly-slandered-by-the-wall-street-journal-to-be-a-double-agent',
+    ].map((p) => [p, ['og:image'] as Field[]]),
+  ),
 }
 
 function attr(tag: string, name: string): string | null {

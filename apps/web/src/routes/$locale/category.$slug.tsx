@@ -7,6 +7,7 @@ import Container from '@/components/container'
 import { PostList } from '@/components/post-list'
 import { getCategoryPage } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
+import { siteHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/$locale/category/$slug')({
   loader: ({ params }) =>
@@ -16,6 +17,10 @@ export const Route = createFileRoute('/$locale/category/$slug')({
         slug: params.slug,
       },
     }),
+  head: ({ params }) =>
+    isLocale(params.locale)
+      ? siteHead(params.locale, `/${params.locale}/category/${encodeURIComponent(params.slug)}`)
+      : {},
   headers: pageHeaders,
   component: CategoryPage,
 })
