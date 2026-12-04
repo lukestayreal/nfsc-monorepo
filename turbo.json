@@ -5,14 +5,38 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
-      "env": ["SANITY_API_TOKEN", "AUTH_SECRET"]
+      "outputs": ["dist/**", ".output/**", ".next/**", "!.next/cache/**"],
+      "env": [
+        "SANITY_API_TOKEN",
+        "AUTH_SECRET",
+        "SANITY_STUDIO_PROJECT_ID",
+        "SANITY_STUDIO_DATASET",
+        "VITE_SANITY_PROJECT_ID",
+        "VITE_SANITY_DATASET",
+        "VITE_SANITY_API_VERSION",
+        "SITE_URL",
+        "STUDIO_URL"
+      ]
     },
     "lint": {
       "dependsOn": ["^lint"]
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": ["^check-types"],
+      "env": [
+        "SANITY_STUDIO_PROJECT_ID",
+        "SANITY_STUDIO_DATASET",
+        "VITE_SANITY_PROJECT_ID",
+        "VITE_SANITY_DATASET",
+        "VITE_SANITY_API_VERSION"
+      ]
+    },
+    "typegen": {
+      "cache": false
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "env": ["VITE_SANITY_PROJECT_ID", "VITE_SANITY_DATASET", "VITE_SANITY_API_VERSION", "SITE_URL", "STUDIO_URL", "TZ"]
     },
     "dev": {
       "cache": false,

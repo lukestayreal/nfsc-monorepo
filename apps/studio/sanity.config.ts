@@ -1,0 +1,37 @@
+import { LocaleEnum } from '@nfsc/content'
+import { documentInternationalization } from '@sanity/document-internationalization'
+import { visionTool } from '@sanity/vision'
+import { defineConfig } from 'sanity'
+import { structureTool } from 'sanity/structure'
+import { internationalizedArray } from 'sanity-plugin-internationalized-array'
+import { markdownSchema } from 'sanity-plugin-markdown'
+
+import { apiVersion, dataset, projectId } from './env'
+import { schema } from './schemaTypes'
+import { structure } from './structure'
+
+export default defineConfig({
+  projectId,
+  dataset,
+  schema,
+  plugins: [
+    structureTool({ structure }),
+    visionTool({ defaultApiVersion: apiVersion }),
+    markdownSchema(),
+    documentInternationalization({
+      supportedLanguages: [
+        { id: LocaleEnum.en, title: 'English' },
+        { id: LocaleEnum.zh, title: '中文' },
+      ],
+      schemaTypes: ['post'],
+    }),
+    internationalizedArray({
+      languages: [
+        { id: LocaleEnum.en, title: 'English' },
+        { id: LocaleEnum.zh, title: '中文' },
+      ],
+      defaultLanguages: ['en'],
+      fieldTypes: ['string'],
+    }),
+  ],
+})

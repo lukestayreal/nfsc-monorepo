@@ -17,6 +17,9 @@ jobs:
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}  
       NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}    
       NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}    
+      VITE_SANITY_PROJECT_ID: qspqk0tl
+      VITE_SANITY_DATASET: production
+      VITE_SANITY_API_VERSION: '2025-02-19'
 
     steps:
       - name: Check out code
@@ -52,5 +55,5 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # - name: Test
-      #   run: pnpm test
+      - name: Test
+        run: pnpm test
