@@ -37,10 +37,9 @@ export function Header() {
     setMobileMenuOpen(false)
   }, [pathname])
 
-  // '/$locale/about-miles' is added by a later task; cast until the route exists.
   const navigation: { name: string; to: LinkProps['to'] }[] = [
     { name: t('home'), to: '/$locale' },
-    { name: t('aboutMilesGuo'), to: '/$locale/about-miles' as LinkProps['to'] },
+    { name: t('aboutMilesGuo'), to: '/$locale/about-miles' },
   ]
 
   return (

@@ -15,11 +15,7 @@ function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-// Loose `to` on purpose: card links point at routes added in later tasks
-// (e.g. /$locale/post/$slug); tighten once they exist.
-type CardLinkProps = {
-  to: string
-  params?: Record<string, string>
+type CardLinkProps = Pick<ComponentProps<typeof LocaleLink>, 'to' | 'params'> & {
   children?: React.ReactNode
 }
 
@@ -46,7 +42,7 @@ Card.Link = function CardLink({ children, ...props }: CardLinkProps) {
   return (
     <>
       <div className="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl dark:bg-zinc-800/50" />
-      <LocaleLink {...(props as ComponentProps<typeof LocaleLink>)}>
+      <LocaleLink {...props}>
         <span className="absolute -inset-x-4 -inset-y-6 z-20 sm:-inset-x-6 sm:rounded-2xl" />
         <span className="relative z-10">{children}</span>
       </LocaleLink>

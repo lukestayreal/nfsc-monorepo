@@ -10,5 +10,5 @@ type LocaleLinkProps = Omit<LinkProps, 'params'> &
 /** Router Link that fills in the current `locale` path param. */
 export function LocaleLink({ params, ...props }: LocaleLinkProps) {
   const locale = useLocale()
-  return <Link {...(props as LinkProps)} params={{ locale, ...params }} />
+  return <Link {...props} params={{ locale, ...params }} />
 }
