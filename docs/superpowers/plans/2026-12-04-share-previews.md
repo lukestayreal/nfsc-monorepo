@@ -248,7 +248,7 @@ Expected: 每张都是 `pixelWidth: 1200`、`pixelHeight: 630`，大小 ≤ 2048
 在现有条目之后加上：
 - 站点级路径 `['description', 'og:description', 'og:image']`：`/en`、`/zh`、`/en?category=himalaya-exchange-coin`、`/zh?category=new-federal-state-of-china`、`/en/about-miles`、`/zh/about-miles`、`/en/category/himalaya-exchange-coin`、`/en/category/new-federal-state-of-china`、`/zh/category/himalaya-exchange-coin`、`/zh/category/new-federal-state-of-china`
 - `compare-paths.txt` 里的 6 篇文章路径：`['og:image']`
-- `/en/post/this-post-does-not-exist` 不登记（两边都没有图）
+- `/en/post/this-post-does-not-exist` 也按站点级路径登记：真正的 404 在两边都只渲染 `$locale` 布局的标签，所以描述和分享图同样会变（执行时 review 发现的修正）
 
 上面加一行注释：`// Share-preview spec (2026-12-04): new share image + site description`。
 

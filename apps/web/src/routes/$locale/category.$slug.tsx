@@ -19,7 +19,7 @@ export const Route = createFileRoute('/$locale/category/$slug')({
     }),
   head: ({ params }) =>
     isLocale(params.locale)
-      ? siteHead(params.locale, `/${params.locale}/category/${params.slug}`)
+      ? siteHead(params.locale, `/${params.locale}/category/${encodeURIComponent(params.slug)}`)
       : {},
   headers: pageHeaders,
   component: CategoryPage,

@@ -45,6 +45,8 @@ const KNOWN_DIFFS: Record<string, Field[] | '*'> = {
       '/en/category/new-federal-state-of-china',
       '/zh/category/himalaya-exchange-coin',
       '/zh/category/new-federal-state-of-china',
+      // Real 404s render under the $locale head on both sites
+      '/en/post/this-post-does-not-exist',
     ].map((p) => [p, ['description', 'og:description', 'og:image'] as Field[]]),
   ),
   ...Object.fromEntries(
