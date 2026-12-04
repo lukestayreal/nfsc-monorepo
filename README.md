@@ -38,3 +38,5 @@ Create a new Vercel project with root directory `apps/web` and framework preset 
 
 - `VITE_SANITY_PROJECT_ID`, `VITE_SANITY_DATASET`, `VITE_SANITY_API_VERSION` (public)
 - `SANITY_API_TOKEN`, `SITE_URL`, `STUDIO_URL` (server only)
+
+Full owner checklist (cutover order, data migration, rollback): [docs/superpowers/runbooks/2026-12-04-chunk3-cutover.md](docs/superpowers/runbooks/2026-12-04-chunk3-cutover.md).

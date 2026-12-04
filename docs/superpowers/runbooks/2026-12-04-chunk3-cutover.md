@@ -1,0 +1,66 @@
+# Chunk 3 cutover runbook (owner-only)
+
+Switches production from the legacy Next.js app (`apps/who-is-miles-guo`, Vercel project `nfsc-monorepo-who-is-miles-guo`) to the new TanStack Start app (`apps/web`), and moves the Studio to Sanity 6 (`apps/studio`). Nothing here has been executed by the migration branch. Every step needs the owner's Vercel / Sanity credentials.
+
+## Safe order
+
+1. Tolerant GROQ queries merged (done in this branch: queries accept both `_key` and `language`).
+2. Preview deploy + `compare` run (below), expect exit 0.
+3. Switch the production domain to the new Vercel project.
+4. Migrate data (`_key` -> `language`) after backup and rehearsal on a copy.
+5. `sanity deploy` the new Studio.
+6. Point the old `/studio` route at `STUDIO_URL`.
+
+Editors must NOT use the new Studio on the `production` dataset before step 4. Studio 6 writes the new `language`-field format with random `_key`s; use a dataset copy for any trial.
+
+## 1. New Vercel project
+
+The old `nfsc-web` project was deleted, so create a fresh one (e.g. `whoismilesguo-web`):
+
+- Root directory `apps/web`, framework preset TanStack Start (`apps/web/vercel.json` sets Ignored Build Step to `npx turbo-ignore`).
+- Environment variables:
+  - `VITE_SANITY_PROJECT_ID=qspqk0tl`
+  - `VITE_SANITY_DATASET=production`
+  - `VITE_SANITY_API_VERSION=2025-02-19`
+  - `SANITY_API_TOKEN` (optional, server-only)
+  - `SITE_URL=https://whoismilesguo.info` (server-only)
+  - `STUDIO_URL` (server-only; set after step 3 below)
+- Enable Web Analytics and Speed Insights.
+- Do not attach `whoismilesguo.info` yet.
+
+## 2. Preview comparison
+
+Against the new project's preview URL:
+
+```sh
+pnpm --filter @nfsc/web compare https://whoismilesguo.info https://<preview-url>
+```
+
+Expect exit code 0 (known, intentional differences are listed in `apps/web/scripts/compare-sites.ts`).
+
+## 3. Studio
+
+```sh
+cp apps/studio/.env.example apps/studio/.env
+pnpm --filter @nfsc/studio exec sanity deploy
+```
+
+Choose a hostname (`*.sanity.studio`), then set `STUDIO_URL` on the new web project and redeploy. Do not let editors write to `production` from it yet (see order above); deploy it only for the dataset-copy rehearsal until step 4 is done.
+
+## 4. Data migration (`_key` -> `language`)
+
+`sanity-plugin-internationalized-array` v6 and `@sanity/document-internationalization` v7 store the language id in a `language` field. Production items still have `_key: "en"|"zh"` and `language: null` (see `.superpowers/sdd/2026-12-03-tanstack-frontend-split/task-3-report.md`, "Plugin migration notes"). The new queries read both forms, so old and new data render identically.
+
+1. Backup: `pnpm --filter @nfsc/studio exec sanity dataset export production ./production-backup.tar.gz`
+2. Rehearse on a copy: `pnpm --filter @nfsc/studio exec sanity dataset copy production production-copy`
+3. Run the plugins' migration (`migrateToLanguageField` or equivalent, via `sanity migration run`) for `category` titles and `translation.metadata` against the copy (types: `['category', 'translation.metadata']`).
+4. Verify both the old site and the new site against the copy (point a preview deploy's `VITE_SANITY_DATASET` at `production-copy`): category names and translation links render in en and zh.
+5. Repeat the migration on `production` once the copy is verified.
+
+## Rollback
+
+Switch `whoismilesguo.info` back to the `nfsc-monorepo-who-is-miles-guo` project. If the data migration already ran, the old site's queries read `_key` and will not see migrated items: restore from the step 4 backup, or keep the old app on a branch with the tolerant GROQ.
+
+## Afterwards
+
+Once stable, delete `apps/who-is-miles-guo` (and its Vercel project).
