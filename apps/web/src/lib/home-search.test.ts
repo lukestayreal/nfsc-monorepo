@@ -26,7 +26,7 @@ describe('validateHomeSearch', () => {
   it('does not add order when the URL had none', () => {
     expect(validateHomeSearch({})).toEqual({})
     expect('order' in validateHomeSearch({})).toBe(false)
-    expect('category' in validateHomeSearch({ category: 'x' })).toBe(true)
+    expect(validateHomeSearch({ category: 'x' })).toEqual({ category: 'x' })
   })
   it('keeps and normalises supplied values', () => {
     expect(validateHomeSearch({ order: 'desc', category: 'x' })).toEqual({
@@ -34,6 +34,18 @@ describe('validateHomeSearch', () => {
       category: 'x',
     })
     expect(validateHomeSearch({ order: 'DESC' })).toEqual({ order: 'asc' })
-    expect('category' in validateHomeSearch({ category: '' })).toBe(false)
+    expect(validateHomeSearch({ category: '' })).toEqual({})
+  })
+})
+
+describe('non-string category (router JSON-parses search values)', () => {
+  it('coerces numbers and booleans to strings', () => {
+    expect(homeSearchSchema.parse({ category: 2024 })).toEqual({
+      category: '2024',
+      order: 'asc',
+    })
+    expect(validateHomeSearch({ category: 2024 })).toEqual({ category: '2024' })
+    expect(validateHomeSearch({ category: true })).toEqual({ category: 'true' })
+    expect(validateHomeSearch({ category: null })).toEqual({})
   })
 })

@@ -2,11 +2,12 @@ import { z } from 'zod'
 
 // Input keys stay optional so <Link>/redirect callers need not pass them.
 export const homeSearchSchema = z.object({
-  // Empty `category` counts as absent.
-  category: z
-    .string()
-    .optional()
-    .transform((v) => v || undefined),
+  // Empty/null counts as absent. The router JSON-parses search values, so
+  // `?category=2024` arrives as a number; coerce instead of throwing.
+  category: z.preprocess(
+    (v) => (v == null || v === '' ? undefined : String(v)),
+    z.string().optional(),
+  ),
   // Anything other than 'asc' | 'desc' falls back to 'asc' (no redirect).
   order: z.enum(['asc', 'desc']).catch('asc').default('asc'),
 })
