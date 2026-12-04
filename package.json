@@ -6,7 +6,8 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "check-types": "turbo run check-types",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "typegen": "pnpm --filter @nfsc/studio exec sanity schema extract --path ../../packages/content/schema.json --force && pnpm --filter @nfsc/content run typegen"
   },
   "devDependencies": {
     "prettier": "^3.10.2",
