@@ -6,13 +6,19 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**", ".output/**", ".next/**", "!.next/cache/**"],
-      "env": ["SANITY_API_TOKEN", "AUTH_SECRET"]
+      "env": [
+        "SANITY_API_TOKEN",
+        "AUTH_SECRET",
+        "SANITY_STUDIO_PROJECT_ID",
+        "SANITY_STUDIO_DATASET"
+      ]
     },
     "lint": {
       "dependsOn": ["^lint"]
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": ["^check-types"],
+      "env": ["SANITY_STUDIO_PROJECT_ID", "SANITY_STUDIO_DATASET"]
     },
     "dev": {
       "cache": false,
