@@ -6,5 +6,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [tanstackStart(), nitro(), viteReact(), tailwindcss()],
+  plugins: [tanstackStart({ router: { routeFileIgnorePattern: '\\.test\\.' } }), nitro(), viteReact(), tailwindcss()],
 })
