@@ -10,7 +10,7 @@ import dayjs from 'dayjs'
 import { ALL_POSTS_QUERYResult, CATEGORIES_QUERYResult } from '@/sanity/types'
 import { useTranslations } from 'next-intl'
 import { LocaleEnum } from '../../../constants/app.constants'
-import { displayDate } from '@/utils/dayjs.util'
+import { displayDate, siteDate } from '@/utils/dayjs.util'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/i18n/navigation'
 
@@ -72,7 +72,7 @@ export default function Timeline({
         : -dayjs(p1.publishedAt).diff(p2.publishedAt)
     })
     .forEach((post) => {
-      const year = dayjs(post.publishedAt).get('year')
+      const year = siteDate(post.publishedAt).year()
 
       const lastItem = postsGroupByYear[postsGroupByYear.length - 1]
       if (lastItem && year === lastItem.year) {
