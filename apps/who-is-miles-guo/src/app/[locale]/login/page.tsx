@@ -1,12 +1,16 @@
 import { auth, signIn } from '../../../../auth';
 import { Button } from '@/components/button';
-import { Checkbox, Field, Input, Label } from '@headlessui/react';
 import clsx from 'clsx';
-import { CheckIcon } from 'lucide-react';
 import Logo from '@/components/logo';
 import { redirect } from 'next/navigation';
 import { GradientBackground } from '@/components/gradient';
 import { Link } from '@/i18n/navigation';
+
+const inputClassName = clsx(
+  'block w-full rounded-lg border border-transparent shadow-sm ring-1 ring-black/10',
+  'px-[calc(--spacing(2)-1px)] py-[calc(--spacing(1.5)-1px)] text-base/6 sm:text-sm/6',
+  'focus:outline-2 focus:-outline-offset-1 focus:outline-black',
+);
 
 export default async function LoginPage() {
   const session = await auth();
@@ -25,47 +29,43 @@ export default async function LoginPage() {
             <p className="mt-1 text-sm/5 text-gray-600">
               Sign in to your account to continue.
             </p>
-            <Field className="my-3 mt-4">
-              <Label className="text-sm/5 font-medium">Email</Label>
-              <Input
+            <div className="my-3 mt-4">
+              <label htmlFor="email" className="text-sm/5 font-medium">
+                Email
+              </label>
+              <input
+                id="email"
                 required
                 autoFocus
                 type="email"
                 name="email"
-                className={clsx(
-                  'block w-full rounded-lg border border-transparent shadow-sm ring-1 ring-black/10',
-                  'px-[calc(--spacing(2)-1px)] py-[calc(--spacing(1.5)-1px)] text-base/6 sm:text-sm/6',
-                  'data-focus:outline data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black',
-                )}
+                className={inputClassName}
               />
-            </Field>
-            <Field className="my-3 mt-4">
-              <Label className="text-sm/5 font-medium">Password</Label>
-              <Input
+            </div>
+            <div className="my-3 mt-4">
+              <label htmlFor="password" className="text-sm/5 font-medium">
+                Password
+              </label>
+              <input
+                id="password"
                 required
                 type="password"
                 name="password"
-                className={clsx(
-                  'block w-full rounded-lg border border-transparent shadow-sm ring-1 ring-black/10',
-                  'px-[calc(--spacing(2)-1px)] py-[calc(--spacing(1.5)-1px)] text-base/6 sm:text-sm/6',
-                  'data-focus:outline data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black',
-                )}
+                className={inputClassName}
               />
-            </Field>
+            </div>
             <div className="mt-4 flex items-center justify-between text-sm/5">
-              <Field className="flex items-center gap-3">
-                <Checkbox
+              <label className="flex items-center gap-3">
+                <input
+                  type="checkbox"
                   name="remember-me"
                   className={clsx(
-                    'group block size-4 rounded-sm border border-transparent shadow-sm ring-1 ring-black/10 focus:outline-hidden',
-                    'data-checked:bg-black data-checked:ring-black',
-                    'data-focus:outline data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-black',
+                    'size-4 rounded-sm accent-black shadow-sm',
+                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black',
                   )}
-                >
-                  <CheckIcon className="fill-white opacity-0 group-data-checked:opacity-100" />
-                </Checkbox>
-                <Label>Remember me</Label>
-              </Field>
+                />
+                Remember me
+              </label>
               <Link href="#" className="font-medium hover:text-gray-600">
                 Forgot password?
               </Link>

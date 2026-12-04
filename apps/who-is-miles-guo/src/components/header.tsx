@@ -2,13 +2,17 @@
 
 import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
-import { Dialog, DialogPanel } from '@headlessui/react'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+} from '@/components/ui/sheet'
 
 import { FeatureFlags } from '@/constant'
 import { Link, redirect, usePathname } from '@/i18n/navigation'
-import { Languages } from 'lucide-react'
+import { Languages, Menu } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Bars3Icon } from '@heroicons/react/24/outline'
 
 function SunIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -118,7 +122,7 @@ export function Header() {
               className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
             >
               <span className="sr-only">Open main menu</span>
-              <Bars3Icon aria-hidden="true" className="size-6" />
+              <Menu aria-hidden="true" className="size-6" />
             </button>
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
@@ -137,13 +141,13 @@ export function Header() {
             <LocaleToggle />
           </div>
         </nav>
-        <Dialog
-          open={mobileMenuOpen}
-          onClose={setMobileMenuOpen}
-          className="lg:hidden"
-        >
-          <div className="fixed inset-0 z-50" />
-          <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+          <SheetContent
+            side="right"
+            aria-describedby={undefined}
+            className="w-full gap-0 overflow-y-auto border-l-0 bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 lg:hidden"
+          >
+            <SheetTitle className="sr-only">Menu</SheetTitle>
             <div className="mt-6 flow-root">
               <div className="-my-6 divide-y divide-gray-500/10">
                 <div className="my-2 py-2">
@@ -158,19 +162,14 @@ export function Header() {
                   ))}
                 </div>
                 <div className="py-2">
-                  <span
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
-                    onClick={() => {
-                      setMobileMenuOpen(false)
-                    }}
-                  >
+                  <SheetClose className="-mx-3 block w-full rounded-lg px-3 py-2 text-left text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
                     Close
-                  </span>
+                  </SheetClose>
                 </div>
               </div>
             </div>
-          </DialogPanel>
-        </Dialog>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   )
