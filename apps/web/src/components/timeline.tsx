@@ -1,4 +1,3 @@
-import dayjs from 'dayjs'
 import { useTranslations } from 'use-intl'
 import type {
   ALL_POSTS_QUERYResult,
@@ -8,7 +7,7 @@ import { LocaleEnum } from '@nfsc/content'
 import bannerEnImage from '@/images/banner-en.png'
 import bannerZhImage from '@/images/banner-zh.png'
 import { LocaleLink } from '@/i18n/LocaleLink'
-import { displayDate } from '@/lib/date'
+import { displayDate, siteDate } from '@/lib/date'
 import { Card } from './Card'
 import Container from './container'
 import { Section } from './Section'
@@ -59,11 +58,11 @@ export default function Timeline({
   ;[...posts]
     .sort((p1, p2) =>
       order === 'asc'
-        ? dayjs(p1.publishedAt).diff(p2.publishedAt)
-        : -dayjs(p1.publishedAt).diff(p2.publishedAt),
+        ? siteDate(p1.publishedAt).diff(p2.publishedAt)
+        : -siteDate(p1.publishedAt).diff(p2.publishedAt),
     )
     .forEach((post) => {
-      const year = dayjs(post.publishedAt).get('year')
+      const year = siteDate(post.publishedAt).year()
 
       const lastItem = postsGroupByYear[postsGroupByYear.length - 1]
       if (lastItem && year === lastItem.year) {
