@@ -38,7 +38,7 @@ const navigation = [
   // },
   {
     name: 'GitHub',
-    href: 'https://github.com/lukestayreal/nfsc-monorepo/tree/main/apps/who-is-miles-guo',
+    href: 'https://github.com/lukestayreal/nfsc-monorepo/tree/main/apps/web',
     icon: (props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>) => (
       <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
         <path
