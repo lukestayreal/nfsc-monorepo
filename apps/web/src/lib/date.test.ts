@@ -18,3 +18,9 @@ describe('displayDate (UTC)', () => {
     expect(displayDate(LocaleEnum.en, null)).toBe('Invalid date')
   })
 })
+
+describe('test environment', () => {
+  it('runs in a non-UTC time zone', () => {
+    expect(new Date('2024-03-01T02:00:00Z').getDate()).toBe(29)
+  })
+})
