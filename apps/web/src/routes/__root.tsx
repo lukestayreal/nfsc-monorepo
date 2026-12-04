@@ -4,7 +4,11 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  useParams,
 } from '@tanstack/react-router'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
+import { defaultLocale, isLocale } from '@nfsc/content'
 import type { ReactNode } from 'react'
 import appCss from '../styles.css?url'
 
@@ -13,9 +17,15 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Who is Miles Guo' },
+      { name: 'apple-mobile-web-app-title', content: 'WiMG' },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      {
+        rel: 'stylesheet',
+        href: 'https://api.fontshare.com/css?f%5B%5D=switzer@400,500,600,700&display=swap',
+      },
+    ],
   }),
   component: () => (
     <RootDocument>
@@ -25,13 +35,19 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const { locale } = useParams({ strict: false })
   return (
-    <html lang="en">
+    <html
+      lang={isLocale(locale) ? locale : defaultLocale}
+      className="h-full antialiased"
+    >
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="flex h-full overflow-x-hidden bg-zinc-50 antialiased">
         {children}
+        <Analytics />
+        <SpeedInsights />
         <Scripts />
       </body>
     </html>
