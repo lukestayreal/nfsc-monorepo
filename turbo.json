@@ -5,10 +5,9 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", ".output/**", ".next/**", "!.next/cache/**"],
+      "outputs": ["dist/**", ".output/**"],
       "env": [
         "SANITY_API_TOKEN",
-        "AUTH_SECRET",
         "SANITY_STUDIO_PROJECT_ID",
         "SANITY_STUDIO_DATASET",
         "VITE_SANITY_PROJECT_ID",

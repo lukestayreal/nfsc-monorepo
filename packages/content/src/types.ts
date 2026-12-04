@@ -399,7 +399,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/queries/category.queries.ts
 // Variable: CATEGORY_QUERY
-// Query: *[_type=='category' && slug.current == $slug][0]{    "title": title[_key == $language || language == $language][0].value,    "slug":slug.current  }
+// Query: *[_type=='category' && slug.current == $slug][0]{    "title": title[language == $language][0].value,    "slug":slug.current  }
 export type CATEGORY_QUERY_RESULT = {
   title: string | null;
   slug: string | null;
@@ -407,7 +407,7 @@ export type CATEGORY_QUERY_RESULT = {
 
 // Source: src/queries/category.queries.ts
 // Variable: CATEGORIES_QUERY
-// Query: *[_type=='category']|order(title asc){    "title": title[_key == $language || language == $language][0].value,    "slug":slug.current  }
+// Query: *[_type=='category']|order(title asc){    "title": title[language == $language][0].value,    "slug":slug.current  }
 export type CATEGORIES_QUERY_RESULT = Array<{
   title: string | null;
   slug: string | null;
@@ -465,7 +465,7 @@ export type ALL_POSTS_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: POST_QUERY
-// Query: *[_type=='post' && slug.current == $slug && language == $language][0]{  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": title[_key == $language || language == $language][0].value,    "slug": slug.current,  }}
+// Query: *[_type=='post' && slug.current == $slug && language == $language][0]{  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": title[language == $language][0].value,    "slug": slug.current,  }}
 export type POST_QUERY_RESULT = {
   publishedAt: string | null;
   title: string | null;
@@ -520,7 +520,7 @@ export type CATEGORY_POST_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: GET_OTHERS_POSTS_QUERY
-// Query: *[  _type == "post"  && defined(slug.current)  && slug.current != $currentSlug  && language == $language]|order(publishedAt desc)[0...$quantity]{  publishedAt,  title,  mainImage,  excerpt,  body,  slug,  author->{    name,    image,  },  categories[]->{    "title": title[_key == $language || language == $language][0].value,    "slug": slug.current,  }}
+// Query: *[  _type == "post"  && defined(slug.current)  && slug.current != $currentSlug  && language == $language]|order(publishedAt desc)[0...$quantity]{  publishedAt,  title,  mainImage,  excerpt,  body,  slug,  author->{    name,    image,  },  categories[]->{    "title": title[language == $language][0].value,    "slug": slug.current,  }}
 export type GET_OTHERS_POSTS_QUERY_RESULT = Array<{
   publishedAt: string | null;
   title: string | null;

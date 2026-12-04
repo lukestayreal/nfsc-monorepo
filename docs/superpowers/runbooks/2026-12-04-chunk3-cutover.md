@@ -68,3 +68,5 @@ Switch `whoismilesguo.info` back to the `nfsc-monorepo-who-is-miles-guo` project
 ## Afterwards
 
 Once stable, delete `apps/who-is-miles-guo` (and its Vercel project).
+
+**Code side done (2026-12-04):** `apps/who-is-miles-guo` and its workspace, turbo and CI references are deleted, and the GROQ queries in `packages/content` read only `language` again (the `_key` fallback is gone). The legacy app stays in git history (last on `main` at `48db893`); a rollback now means restoring it from there. Still the owner's call: delete the Vercel project `nfsc-monorepo-who-is-miles-guo` and the Sanity dataset `production-copy`.

@@ -4,10 +4,9 @@ Monorepo for NFSC web properties. Powered by [Turborepo](https://turbo.build/rep
 
 ## Apps
 
-- `apps/web` — TanStack Start site (`@nfsc/web`), the replacement for the legacy site
+- `apps/web` — TanStack Start site (`@nfsc/web`), serving www.whoismilesguo.info
 - `apps/studio` — Sanity Studio (`@nfsc/studio`), deployed to `*.sanity.studio`
 - `packages/content` — shared Sanity schema types and GROQ queries (`@nfsc/content`)
-- `apps/who-is-miles-guo` — legacy Next.js 15 site backed by Sanity CMS (production until cutover)
 
 ## Getting started
 
@@ -18,7 +17,7 @@ pnpm dev
 
 ## Stack
 
-- [Next.js 15](https://nextjs.org/) with Turbopack
+- [TanStack Start](https://tanstack.com/start) on Vite
 - [Sanity CMS](https://www.sanity.io/)
 - [Tailwind CSS v4](https://tailwindcss.com/)
 - [TypeScript](https://www.typescriptlang.org/)
