@@ -8,6 +8,7 @@ vi.mock('@/lib/content.functions', () => ({
 vi.mock('@/lib/image', () => ({
   urlFor: () => ({ url: () => 'https://cdn.example/x.jpg' }),
   imageUrl: () => 'https://cdn.example/x.jpg',
+  shareImageUrl: () => 'https://cdn.example/share.jpg',
 }))
 
 import { Route } from './post.$slug'
@@ -34,6 +35,29 @@ describe('post route loader', () => {
     expect(head.meta[0]).toEqual({ title: 'Post not found' })
     expect(head.meta[1].name).toBe('description')
     expect(head.meta[1].content).toBeTruthy()
+  })
+
+  it('head sets og:url to the post path', () => {
+    const post = {
+      _id: '1',
+      title: 'Foo',
+      publishedAt: '2024-03-01T00:00:00Z',
+      mainImage: null,
+      excerpt: 'e',
+      body: null,
+      markdown: null,
+      author: null,
+      categories: null,
+    }
+    const head = (
+      Route.options.head as (ctx: unknown) => { meta: Record<string, string>[] }
+    )({
+      params: { locale: 'zh', slug: 'foo' },
+      loaderData: { post, otherPosts: [] },
+    })
+    expect(head.meta.find((m) => m.property === 'og:url')?.content).toBe(
+      'https://www.example.test/zh/post/foo',
+    )
   })
 
   it('returns the page data when found', async () => {

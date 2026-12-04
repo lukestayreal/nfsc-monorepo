@@ -13,8 +13,12 @@ export const Route = createFileRoute('/$locale')({
       throw redirect({ to: '/$locale', params: { locale: 'en' } })
     }
   },
+  // Also the home page's tags: `/$locale/` has no head(), so og:url stays
+  // `/{locale}` even with ?category=.
   head: ({ params }) =>
-    isLocale(params.locale) ? siteHead(params.locale) : {},
+    isLocale(params.locale)
+      ? siteHead(params.locale, `/${params.locale}`)
+      : {},
   headers: pageHeaders,
   component: LocaleLayout,
   notFoundComponent: NotFound,

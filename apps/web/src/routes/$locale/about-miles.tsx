@@ -7,12 +7,17 @@ import FeaturedPosts from '@/components/featuredPosts'
 import { PostList } from '@/components/post-list'
 import { getAboutMilesData } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
+import { siteHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/$locale/about-miles')({
   loader: ({ params }) =>
     getAboutMilesData({
       data: { locale: isLocale(params.locale) ? params.locale : defaultLocale },
     }),
+  head: ({ params }) =>
+    isLocale(params.locale)
+      ? siteHead(params.locale, `/${params.locale}/about-miles`)
+      : {},
   headers: pageHeaders,
   component: AboutMilesPage,
 })
