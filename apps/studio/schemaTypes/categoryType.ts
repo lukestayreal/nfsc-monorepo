@@ -31,7 +31,7 @@ export const categoryType = defineType({
     },
     prepare(selection) {
       const { title } = selection
-      const displayTitle = `${title[0].value} ${title[1].value} `
+      const displayTitle = `${title?.[0]?.value ?? ''} ${title?.[1]?.value ?? ''} `
 
       return {
         title: displayTitle,

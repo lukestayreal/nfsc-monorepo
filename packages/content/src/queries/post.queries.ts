@@ -41,7 +41,7 @@ export const POST_QUERY =
     image,
   },
   categories[]->{
-    "title": title[_key == $language][0].value,
+    "title": title[_key == $language || language == $language][0].value,
     "slug": slug.current,
   }
 }`)
@@ -79,7 +79,7 @@ export const GET_OTHERS_POSTS_QUERY = defineQuery(`*[
     image,
   },
   categories[]->{
-    "title": title[_key == $language][0].value,
+    "title": title[_key == $language || language == $language][0].value,
     "slug": slug.current,
   }
 }`)
