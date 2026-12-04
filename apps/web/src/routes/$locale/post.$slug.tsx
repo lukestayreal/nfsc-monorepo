@@ -7,8 +7,9 @@ import { messages } from '@/i18n/messages'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { getPostPage } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
-import { imageUrl } from '@/lib/image'
+import { imageDimensions, imageSrcSet, imageUrl } from '@/lib/image'
 import { postHead } from '@/lib/seo'
+import { repeatsTitle } from '@/lib/redundant'
 
 export const Route = createFileRoute('/$locale/post/$slug')({
   loader: async ({ params }) => {
@@ -44,56 +45,52 @@ function PostPage() {
   const { post, otherPosts } = Route.useLoaderData()
   const loc = isLocale(locale) ? locale : defaultLocale
 
+  const mainImageSize = imageDimensions(post?.mainImage)
+  // Many posts have a one-line body identical to the title; don't repeat it.
+  const showBody = !repeatsTitle(post.title, post.body)
+
   return (
     <ArticleLayout post={post} locale={loc}>
-      <div className="overflow-hidden py-1">
-        <div className="flex flex-wrap items-center gap-5 max-lg:justify-between lg:flex-col lg:items-start">
+      {(post?.author || (post?.categories?.length ?? 0) > 0) && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {post?.author && (
-            <div className="mt-6 flex items-center gap-3">
+            <div className="flex items-center gap-2 text-sm text-zinc-700">
               {post?.author?.image && (
                 <img
-                  src={imageUrl(post?.author?.image, 100)}
-                  alt="authorImage"
-                  width={50}
-                  height={50}
-                  className="aspect-square size-6 rounded-full object-cover"
+                  src={imageUrl(post?.author?.image, 64)}
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="size-6 rounded-full object-cover"
                 />
               )}
-              <p className="text-gray-700">{post?.author?.name}</p>
+              {post?.author?.name}
             </div>
           )}
-          {Array.isArray(post?.categories) && (
-            <div className="my-2 flex flex-wrap gap-2 py-1">
-              {post?.categories?.map((category) => (
-                <LocaleLink
-                  key={category?.slug}
-                  to="/$locale/category/$slug"
-                  params={{ slug: category?.slug ?? '' }}
-                  className="rounded-full border border-dotted border-gray-300 bg-gray-50 px-2 text-sm/6 font-medium text-gray-500"
-                >
-                  {category?.title}
-                </LocaleLink>
-              ))}
-            </div>
-          )}
+          {post?.categories?.map((category) => (
+            <LocaleLink
+              key={category?.slug}
+              to="/$locale/category/$slug"
+              params={{ slug: category?.slug ?? '' }}
+              className="inline-flex h-9 items-center rounded-full bg-zinc-100 px-3 text-sm font-medium text-zinc-700 no-underline transition hover:bg-zinc-200"
+            >
+              {category?.title}
+            </LocaleLink>
+          ))}
         </div>
-        <div className="flex flex-col">
-          <div className="text-gray-700">
-            <div className="max-w-2xl xl:mx-auto">
-              {post?.mainImage && (
-                <img
-                  src={imageUrl(post?.mainImage, 2480)}
-                  width={1240}
-                  height={780}
-                  className="mb-10 aspect-auto rounded-2xl object-cover shadow-xl"
-                  alt="postMainImage"
-                />
-              )}
-              {post.body && <Markdown>{post.body}</Markdown>}
-            </div>
-          </div>
-        </div>
-      </div>
+      )}
+      {post?.mainImage && (
+        <img
+          src={imageUrl(post.mainImage, 1280)}
+          srcSet={imageSrcSet(post.mainImage, [640, 960, 1280])}
+          sizes="(min-width: 768px) 672px, calc(100vw - 2rem)"
+          width={mainImageSize?.width ?? 1280}
+          height={mainImageSize?.height ?? 720}
+          alt={post.excerpt || post.title || ''}
+          className="w-full rounded-2xl bg-zinc-100 object-cover shadow-lg"
+        />
+      )}
+      {showBody && <Markdown>{post.body ?? undefined}</Markdown>}
       <OtherPosts otherPosts={otherPosts} locale={loc} />
     </ArticleLayout>
   )

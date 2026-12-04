@@ -8,17 +8,29 @@
     "description": "Miles Guo is a prominent Chinese businessman and political activist known for exposing corruption and human rights abuses within the Chinese government."
   },
   "header": {
-    "home": "Home",
+    "home": "Timeline",
     "aboutMilesGuo": "About Miles",
     "aboutUs": "About us",
     "menu": "Menu",
-    "navigation": "Navigation"
+    "navigation": "Navigation",
+    "switchLanguage": "切换到中文"
   },
   "category": {
-    "allCategories": "All catetories"
+    "allCategories": "All categories",
+    "noPosts": "No posts found",
+    "noPostsDescription": "There are no posts in this category yet."
   },
   "post": {
     "readMore": "Read more",
-    "youMayAlsoLike": "You may also like"
+    "youMayAlsoLike": "You may also like",
+    "back": "Back",
+    "backToTimeline": "Back to timeline"
+  },
+  "footer": {
+    "openSource": "whoismilesguo.info is open source"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to timeline"
   }
 }

@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { useTranslations } from 'use-intl'
 import { isLocale } from '@nfsc/content'
 import { Button } from '@/components/button'
 import Layout from '@/components/layout'
@@ -48,13 +49,22 @@ function LocaleLayout() {
 function NotFound() {
   return (
     <Shell>
+      <NotFoundContent />
+    </Shell>
+  )
+}
+
+function NotFoundContent() {
+  const t = useTranslations('notFound')
+  return (
+    <>
       <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
         <h1 className="text-4xl font-bold tracking-tight text-zinc-800">404</h1>
-        <p className="mt-4 text-base text-zinc-600">Page not found</p>
+        <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
         <Button to="/$locale" className="mt-8">
-          Back to Home
+          {t('backHome')}
         </Button>
       </div>
-    </Shell>
+    </>
   )
 }

@@ -4,6 +4,7 @@ import type { CATEGORY_POSTResult, LocaleEnum } from '@nfsc/content'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
+import { repeatsTitle } from '@/lib/redundant'
 
 export const PostList = ({
   posts,
@@ -30,7 +31,7 @@ export const PostList = ({
                 <img
                   src={imageUrl(post?.author?.image, 100)}
                   loading="lazy"
-                  alt="authorImage"
+                  alt=""
                   width={50}
                   height={50}
                   className="aspect-square size-6 rounded-full object-cover"
@@ -42,7 +43,9 @@ export const PostList = ({
         </div>
         <div className="sm:col-span-2 sm:max-w-2xl">
           <h2 className="text-sm/5 font-medium">{post?.title}</h2>
-          <p className="mt-3 text-sm/6 text-gray-500">{post?.excerpt}</p>
+          {!repeatsTitle(post?.title, post?.excerpt) && (
+            <p className="mt-3 text-sm/6 text-zinc-600">{post?.excerpt}</p>
+          )}
           <div className="mt-4">
             <LocaleLink
               to="/$locale/post/$slug"
@@ -51,7 +54,7 @@ export const PostList = ({
             >
               <span className="absolute inset-4" />
               {t('readMore')}
-              <ChevronRightIcon className="size-4 text-gray-400" />
+              <ChevronRightIcon className="size-4 text-zinc-500" />
             </LocaleLink>
           </div>
         </div>

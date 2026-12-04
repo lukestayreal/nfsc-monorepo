@@ -1,7 +1,7 @@
 import { useTranslations } from 'use-intl'
 import type { GET_OTHERS_POSTS_QUERYResult, LocaleEnum } from '@nfsc/content'
 import { LocaleLink } from '@/i18n/LocaleLink'
-import { imageUrl } from '@/lib/image'
+import { imageDimensions, imageSrcSet, imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
 export default function OtherPosts({
@@ -13,62 +13,55 @@ export default function OtherPosts({
 }) {
   const t = useTranslations('post')
 
+  if (!otherPosts?.length) return null
+
   return (
-    <>
-      <p className="my-3 mb-5 py-2 text-xl font-semibold">
+    <section className="border-t border-zinc-100 pt-10">
+      <h2 className="mb-5 text-lg font-semibold text-zinc-900">
         {t('youMayAlsoLike')}
-      </p>
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
-        {otherPosts?.map((post, index) => (
-          <div key={index} className="group relative">
-            <div className="overflow-hidden rounded-tl-2xl rounded-tr-2xl">
+      </h2>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {otherPosts.map((post, index) => {
+          const size = imageDimensions(post?.mainImage)
+          return (
+            <article
+              key={post?.slug?.current ?? index}
+              className="group relative overflow-hidden rounded-2xl bg-white ring-1 ring-zinc-900/5"
+            >
               {post?.mainImage && (
-                <img
-                  src={imageUrl(post?.mainImage, 1000)}
-                  loading="lazy"
-                  width={500}
-                  height={500}
-                  alt="mainImage"
-                  className="aspect-auto w-full rounded-tl-2xl rounded-tr-2xl object-cover shadow-xl duration-300 group-hover:scale-105"
-                />
+                <div className="overflow-hidden bg-zinc-100">
+                  <img
+                    src={imageUrl(post.mainImage, 640)}
+                    srcSet={imageSrcSet(post.mainImage, [400, 640, 960])}
+                    sizes="(min-width: 640px) 336px, calc(100vw - 2rem)"
+                    loading="lazy"
+                    width={size?.width ?? 1280}
+                    height={size?.height ?? 720}
+                    alt={post?.title ?? ''}
+                    className="w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
               )}
-            </div>
-            <div className="rounded-br-2xl rounded-bl-2xl bg-gray-100 p-5">
-              {post?.slug && (
-                <LocaleLink
-                  to="/$locale/post/$slug"
-                  params={{ slug: post.slug.current ?? '' }}
-                >
-                  <span className="absolute inset-0" />
-                  <p className="mb-2 line-clamp-1 text-sm font-semibold">
-                    {post?.title}
-                  </p>
-                </LocaleLink>
-              )}
-              <div className="flex flex-wrap items-center justify-between">
-                {post?.author && (
-                  <div className="flex items-center gap-3">
-                    {post?.author?.image && (
-                      <img
-                        src={imageUrl(post?.author?.image, 100)}
-                        loading="lazy"
-                        alt="authorImage"
-                        width={50}
-                        height={50}
-                        className="aspect-square size-6 rounded-full object-cover"
-                      />
-                    )}
-                    <p className="text-gray-700">{post?.author?.name}</p>
-                  </div>
-                )}
-                <p className="font-mono text-xs/5 font-semibold tracking-widest text-gray-500 uppercase">
+              <div className="p-4">
+                <p className="text-xs text-zinc-500">
                   {displayDate(locale, post?.publishedAt)}
                 </p>
+                {post?.slug && (
+                  <h3 className="mt-1 line-clamp-2 text-[0.9375rem]/6 font-semibold text-zinc-900">
+                    <LocaleLink
+                      to="/$locale/post/$slug"
+                      params={{ slug: post.slug.current ?? '' }}
+                    >
+                      <span className="absolute inset-0" />
+                      {post?.title}
+                    </LocaleLink>
+                  </h3>
+                )}
               </div>
-            </div>
-          </div>
-        ))}
+            </article>
+          )
+        })}
       </div>
-    </>
+    </section>
   )
 }
