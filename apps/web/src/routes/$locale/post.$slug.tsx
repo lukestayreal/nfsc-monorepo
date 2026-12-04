@@ -5,7 +5,7 @@ import Markdown from '@/components/markdown'
 import OtherPosts from '@/components/otherPosts'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { getPostPage } from '@/lib/content.functions'
-import { PAGE_CACHE_CONTROL } from '@/lib/cache'
+import { pageHeaders } from '@/lib/cache'
 import { urlFor } from '@/lib/image'
 import { postHead } from '@/lib/seo'
 
@@ -27,7 +27,7 @@ export const Route = createFileRoute('/$locale/post/$slug')({
           isLocale(params.locale) ? params.locale : defaultLocale,
         )
       : {},
-  headers: () => ({ 'cache-control': PAGE_CACHE_CONTROL }),
+  headers: pageHeaders,
   component: PostPage,
 })
 

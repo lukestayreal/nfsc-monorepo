@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { isLocale, defaultLocale } from '@nfsc/content'
 import Timeline from '@/components/timeline'
 import { getTimelineData } from '@/lib/content.functions'
-import { PAGE_CACHE_CONTROL } from '@/lib/cache'
+import { pageHeaders } from '@/lib/cache'
 import { validateHomeSearch } from '@/lib/home-search'
 
 export const Route = createFileRoute('/$locale/')({
@@ -18,7 +18,7 @@ export const Route = createFileRoute('/$locale/')({
         category: deps.category,
       },
     }),
-  headers: () => ({ 'cache-control': PAGE_CACHE_CONTROL }),
+  headers: pageHeaders,
   component: HomePage,
 })
 

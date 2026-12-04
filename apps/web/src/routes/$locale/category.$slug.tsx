@@ -6,7 +6,7 @@ import { CategoryNavigationMenu } from '@/components/category-navigation-menu'
 import Container from '@/components/container'
 import { PostList } from '@/components/post-list'
 import { getCategoryPage } from '@/lib/content.functions'
-import { PAGE_CACHE_CONTROL } from '@/lib/cache'
+import { pageHeaders } from '@/lib/cache'
 
 export const Route = createFileRoute('/$locale/category/$slug')({
   loader: ({ params }) =>
@@ -16,7 +16,7 @@ export const Route = createFileRoute('/$locale/category/$slug')({
         slug: params.slug,
       },
     }),
-  headers: () => ({ 'cache-control': PAGE_CACHE_CONTROL }),
+  headers: pageHeaders,
   component: CategoryPage,
 })
 

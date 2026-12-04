@@ -6,14 +6,14 @@ import Container from '@/components/container'
 import FeaturedPosts from '@/components/featuredPosts'
 import { PostList } from '@/components/post-list'
 import { getAboutMilesData } from '@/lib/content.functions'
-import { PAGE_CACHE_CONTROL } from '@/lib/cache'
+import { pageHeaders } from '@/lib/cache'
 
 export const Route = createFileRoute('/$locale/about-miles')({
   loader: ({ params }) =>
     getAboutMilesData({
       data: { locale: isLocale(params.locale) ? params.locale : defaultLocale },
     }),
-  headers: () => ({ 'cache-control': PAGE_CACHE_CONTROL }),
+  headers: pageHeaders,
   component: AboutMilesPage,
 })
 

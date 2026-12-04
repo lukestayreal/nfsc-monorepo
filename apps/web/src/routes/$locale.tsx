@@ -5,7 +5,7 @@ import { Button } from '@/components/button'
 import Layout from '@/components/layout'
 import { IntlProvider } from '@/i18n/IntlProvider'
 import { siteHead } from '@/lib/seo'
-import { PAGE_CACHE_CONTROL } from '@/lib/cache'
+import { pageHeaders } from '@/lib/cache'
 
 export const Route = createFileRoute('/$locale')({
   beforeLoad: ({ params }) => {
@@ -15,7 +15,7 @@ export const Route = createFileRoute('/$locale')({
   },
   head: ({ params }) =>
     isLocale(params.locale) ? siteHead(params.locale) : {},
-  headers: () => ({ 'cache-control': PAGE_CACHE_CONTROL }),
+  headers: pageHeaders,
   component: LocaleLayout,
   notFoundComponent: NotFound,
 })
