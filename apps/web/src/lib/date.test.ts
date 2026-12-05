@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { displayDate, siteDate } from './date'
+import { displayDate, displayMonthDay, siteDate, stripLeadingDate } from './date'
 
 describe('displayDate (UTC)', () => {
   it('formats near-midnight UTC as the UTC day regardless of TZ', () => {
@@ -22,5 +22,35 @@ describe('displayDate (UTC)', () => {
 describe('test environment', () => {
   it('runs in a non-UTC time zone', () => {
     expect(new Date('2024-03-01T02:00:00Z').getDate()).toBe(29)
+  })
+})
+
+describe('displayMonthDay', () => {
+  it('drops the year', () => {
+    expect(displayMonthDay(LocaleEnum.en, '2017-04-06T15:41:00Z')).toBe('Apr 6')
+    expect(displayMonthDay(LocaleEnum.zh, '2017-04-06T15:41:00Z')).toBe('4月6日')
+  })
+})
+
+describe('stripLeadingDate', () => {
+  const day = '2017-04-18T11:03:00.000Z'
+  it('drops a zh date prefix that matches the event day', () => {
+    expect(
+      stripLeadingDate('2017年4月18日，中共操纵国际刑警组织发出红色通缉令', day),
+    ).toBe('中共操纵国际刑警组织发出红色通缉令')
+  })
+  it('drops an en "On <date>," prefix and capitalizes', () => {
+    expect(
+      stripLeadingDate('On April 18, 2017, the CCP manipulated Interpol', day),
+    ).toBe('The CCP manipulated Interpol')
+  })
+  it('keeps a date that differs from the event day', () => {
+    const title = '2017年6月16日，郭文贵先生爆料王岐山家族'
+    expect(stripLeadingDate(title, '2017-06-17T11:03:00.000Z')).toBe(title)
+  })
+  it('keeps titles without a leading date, or that are only a date', () => {
+    expect(stripLeadingDate('GTV上线', day)).toBe('GTV上线')
+    expect(stripLeadingDate('2017年4月18日', day)).toBe('2017年4月18日')
+    expect(stripLeadingDate('“4.19断播门” 直播中断', day)).toBe('“4.19断播门” 直播中断')
   })
 })
