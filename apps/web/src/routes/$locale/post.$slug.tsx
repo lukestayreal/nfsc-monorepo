@@ -71,7 +71,7 @@ function PostPage() {
               key={category?.slug}
               to="/$locale"
               search={{ category: category?.slug ?? undefined }}
-              className="inline-flex h-9 items-center rounded-full bg-zinc-100 px-3 text-sm font-medium text-zinc-700 no-underline transition hover:bg-zinc-200"
+              className="inline-flex h-9 items-center rounded-full bg-flag-50 px-3 text-sm font-medium text-flag-800 no-underline ring-1 ring-flag-100 transition hover:bg-flag-100"
             >
               {category?.title}
             </LocaleLink>
@@ -86,7 +86,7 @@ function PostPage() {
           width={mainImageSize?.width ?? 1280}
           height={mainImageSize?.height ?? 720}
           alt={post.excerpt || post.title || ''}
-          className="w-full rounded-2xl bg-zinc-100 object-cover shadow-lg"
+          className="w-full rounded-2xl bg-flag-50 object-cover shadow-flag"
         />
       )}
       {showBody && <Markdown>{post.body ?? undefined}</Markdown>}

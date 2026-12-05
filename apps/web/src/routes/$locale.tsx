@@ -61,7 +61,7 @@ function NotFoundContent() {
   return (
     <>
       <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-800">404</h1>
+        <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
         <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
         <Button to="/$locale" className="mt-8">
           {t('backHome')}

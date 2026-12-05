@@ -50,11 +50,11 @@ export const PostList = ({
             <LocaleLink
               to="/$locale/post/$slug"
               params={{ slug: post?.slug ?? '' }}
-              className="flex items-center gap-1 text-sm/5 font-medium"
+              className="flex items-center gap-1 text-sm/5 font-medium text-flag-700 hover:text-flag-900"
             >
               <span className="absolute inset-4" />
               {t('readMore')}
-              <ChevronRightIcon className="size-4 text-zinc-500" />
+              <ChevronRightIcon className="size-4" />
             </LocaleLink>
           </div>
         </div>

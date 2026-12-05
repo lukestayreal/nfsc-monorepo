@@ -32,7 +32,8 @@
     "eventNavigation": "Event navigation"
   },
   "footer": {
-    "openSource": "whoismilesguo.info is open source"
+    "openSource": "whoismilesguo.info is open source",
+    "disclaimer": "WiMG is an independent archive. It is not affiliated with, or an official site of, the New Federal State of China or related organizations."
   },
   "notFound": {
     "title": "Page not found",

@@ -8,8 +8,9 @@ import { LocaleLink } from '@/i18n/LocaleLink'
 const chipLink = 'group inline-flex h-11 flex-none items-center'
 const chip =
   'inline-flex h-9 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition'
-const chipIdle = 'bg-zinc-100 text-zinc-700 group-hover:bg-zinc-200'
-const chipActive = 'bg-zinc-900 text-white'
+const chipIdle =
+  'bg-flag-50 text-flag-900/80 group-hover:bg-flag-100 group-hover:text-flag-900'
+const chipActive = 'bg-sheen text-white shadow-flag'
 
 /**
  * Timeline filters: "All" + one chip per category (scrolls sideways on
@@ -95,7 +96,7 @@ export function CategoryBar({
           })}
           title={orderLabel}
           aria-label={orderLabel}
-          className="mr-2 inline-flex h-11 flex-none items-center gap-1 rounded-full border-l border-zinc-100 pr-2 pl-2 text-xs font-medium text-zinc-600 hover:text-zinc-900 sm:mr-0"
+          className="mr-2 inline-flex h-11 flex-none items-center gap-1 rounded-full border-l border-zinc-100 pr-2 pl-2 text-xs font-medium text-zinc-600 hover:text-flag-900 sm:mr-0"
         >
           <ArrowDownUp className="size-4" aria-hidden="true" />
           <span className="sm:hidden">

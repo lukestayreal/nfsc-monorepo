@@ -1,5 +1,6 @@
 import { useTranslations } from 'use-intl'
 import { LocaleLink } from '@/i18n/LocaleLink'
+import { BrandMark } from './brand-mark'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -14,14 +15,19 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 const linkClass =
-  'inline-flex h-11 items-center px-2 text-sm text-zinc-600 transition hover:text-zinc-900'
+  'inline-flex h-11 items-center px-2 text-sm text-flag-100/75 transition hover:text-white'
 
 export default function Footer() {
   const t = useTranslations()
 
   return (
-    <footer className="mt-16 border-t border-zinc-100 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 py-8 sm:flex-row sm:justify-between sm:px-8">
+    <footer className="relative mt-16 overflow-hidden bg-night text-white">
+      <div aria-hidden="true" className="starfield absolute inset-0 opacity-70" />
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-10 sm:flex-row sm:justify-between sm:px-8">
+        <span className="inline-flex items-center gap-2 text-base font-bold tracking-tight">
+          <BrandMark className="ring-1 ring-white/15" />
+          WiMG
+        </span>
         <nav className="flex items-center gap-2" aria-label="Footer">
           <LocaleLink to="/$locale" className={linkClass}>
             {t('header.home')}
@@ -37,10 +43,13 @@ export default function Footer() {
             GitHub
           </a>
         </nav>
-        <p className="text-center text-sm text-zinc-500">
+        <p className="text-center text-sm text-flag-200/70">
           {t('footer.openSource')}
         </p>
       </div>
+      <p className="relative mx-auto max-w-3xl border-t border-white/10 px-4 py-5 text-center text-xs/5 text-flag-200/60 sm:px-8">
+        {t('footer.disclaimer')}
+      </p>
     </footer>
   )
 }

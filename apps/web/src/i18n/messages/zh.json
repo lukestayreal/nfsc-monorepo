@@ -32,7 +32,8 @@
     "eventNavigation": "事件导航"
   },
   "footer": {
-    "openSource": "whoismilesguo.info 是开源项目"
+    "openSource": "whoismilesguo.info 是开源项目",
+    "disclaimer": "WiMG 是独立的资料整理网站，与新中国联邦及其相关机构无隶属关系，非官方网站。"
   },
   "notFound": {
     "title": "页面不存在",
