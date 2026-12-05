@@ -15,4 +15,9 @@ describe('pageHeaders', () => {
       'cache-control': 'no-store',
     })
   })
+  it('does not cache error pages', () => {
+    expect(
+      pageHeaders({ matches: [{ status: 'success' }, { status: 'error' }] }),
+    ).toEqual({ 'cache-control': 'no-store' })
+  })
 })

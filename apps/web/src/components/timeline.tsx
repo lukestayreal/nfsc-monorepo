@@ -46,7 +46,7 @@ function Appearance({
     >
       <Card.Title
         as="h3"
-        link={{ to: '/$locale/post/$slug', params: { slug } }}
+        link={{ slug }}
       >
         {shownTitle}
       </Card.Title>

@@ -1,5 +1,4 @@
-import { LocaleLink } from '@/i18n/LocaleLink'
-import type { ComponentProps } from 'react'
+import { Link } from '@tanstack/react-router'
 import clsx from 'clsx'
 
 function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -15,9 +14,8 @@ function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-type CardLinkProps = Pick<ComponentProps<typeof LocaleLink>, 'to' | 'params'> & {
-  children?: React.ReactNode
-}
+// Cards only ever link to a post.
+type CardLinkProps = { slug: string; children?: React.ReactNode }
 
 export function Card<T extends React.ElementType = 'div'>({
   as,
@@ -40,17 +38,17 @@ export function Card<T extends React.ElementType = 'div'>({
   )
 }
 
-Card.Link = function CardLink({ children, ...props }: CardLinkProps) {
+Card.Link = function CardLink({ children, slug }: CardLinkProps) {
   return (
     <>
       <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-linear-to-r from-flag-50 to-flag-50/0 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
-      <LocaleLink {...props}>
+      <Link from="/$locale" to="/$locale/post/$slug" params={{ slug }}>
         <span className="absolute -inset-x-4 -inset-y-3 z-20 sm:-inset-x-6 sm:rounded-2xl" />
         <span className="relative z-10 flex items-start justify-between gap-3">
           <span>{children}</span>
           <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-flag-900" />
         </span>
-      </LocaleLink>
+      </Link>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import Banner from '@/components/banner'
 import { useTranslations } from 'use-intl'
-import { Button } from '@/components/button'
+import { ButtonLink } from '@/components/button'
 import Container from '@/components/container'
 import FeaturedPosts from '@/components/featuredPosts'
 import { PostList } from '@/components/post-list'
@@ -32,9 +32,9 @@ function AboutMilesPage() {
         <FeaturedPosts featuredPosts={featuredPosts} locale={locale} />
         <div className="mt-12 pb-16">
           {posts?.length > 0 && <PostList posts={posts} locale={locale} />}
-          <Button to="/$locale" className="mt-8 w-full sm:w-auto">
+          <ButtonLink from="/$locale" to="/$locale" className="mt-8 w-full sm:w-auto">
             {t('viewTimeline')}
-          </Button>
+          </ButtonLink>
         </div>
       </Container>
     </div>

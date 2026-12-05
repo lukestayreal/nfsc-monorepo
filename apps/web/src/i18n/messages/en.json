@@ -49,5 +49,12 @@
   },
   "about": {
     "viewTimeline": "View the full timeline"
+  },
+  "status": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page couldn't be loaded. Please try again.",
+    "retry": "Try again",
+    "backHome": "Back to timeline"
   }
 }
