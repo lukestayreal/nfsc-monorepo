@@ -49,7 +49,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="flex h-full overflow-x-hidden bg-zinc-50 antialiased">
+      <body className="flex min-h-full overflow-x-hidden bg-zinc-50 antialiased">
         {children}
         <Analytics />
         <SpeedInsights />
