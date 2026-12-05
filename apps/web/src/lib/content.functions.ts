@@ -20,6 +20,7 @@ import {
 } from '@nfsc/content'
 // Server-only module: only referenced inside handlers (stripped from the client).
 import { sanityClient } from './sanity.server'
+import { cacheRpcResponse } from './rpc-cache.server'
 
 // Typegen marks Sanity asset `media` as `unknown`, which fails TanStack's
 // serializability check. Narrow `unknown` to `null` at the server-fn boundary.
@@ -58,6 +59,7 @@ export const getTimelineData = createServerFn({ method: 'GET' })
         { language: locale },
       ),
     ])
+    cacheRpcResponse()
     return { posts, categories }
   })
 
@@ -85,6 +87,7 @@ export const getPostPage = createServerFn({ method: 'GET' })
     })
     // Same-category posts not already offered as previous/next.
     const neighbours = new Set([previous?.slug, next?.slug])
+    cacheRpcResponse()
     return {
       post,
       previous,
@@ -112,6 +115,7 @@ export const getAboutMilesData = createServerFn({ method: 'GET' })
         language: locale,
       }),
     ])
+    cacheRpcResponse()
     return { featuredPosts, posts }
   })
 
