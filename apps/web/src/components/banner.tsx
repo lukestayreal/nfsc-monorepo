@@ -5,9 +5,8 @@ export default function Banner() {
 
   return (
     <div className="mt-10 flex flex-col items-center justify-center gap-5 text-center">
-      <h3 className="font-semibold">WiMG</h3>
-      <h2 className="text-5xl font-bold tracking-wide">{t('title')}</h2>
-      <p className="tracking-wide">{t('subtitle', { firstName: 'World' })}</p>
+      <p className="text-sm font-semibold text-zinc-500">WiMG</p>
+      <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{t('title')}</h1>
     </div>
   )
 }

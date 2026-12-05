@@ -8,7 +8,7 @@ describe('displayDate (UTC)', () => {
       'March 1, 2024',
     )
     expect(displayDate(LocaleEnum.zh, '2024-03-01T02:00:00Z')).toBe(
-      '2024年 三月1日',
+      '2024年3月1日',
     )
   })
   it('siteDate year is the UTC year', () => {

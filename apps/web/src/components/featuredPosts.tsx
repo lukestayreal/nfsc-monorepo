@@ -25,7 +25,7 @@ export default function FeaturedPosts({
             <div className="overflow-hidden rounded-2xl">
               {post?.mainImage && (
                 <img
-                  alt={post?.mainImage?.alt || ''}
+                  alt={post?.mainImage?.alt || post?.title || ''}
                   src={imageUrl(post?.mainImage, 1600)}
                   loading="lazy"
                   width={800}
@@ -56,7 +56,7 @@ export default function FeaturedPosts({
                     <img
                       src={imageUrl(post?.author?.image, 100)}
                       loading="lazy"
-                      alt="authorImage"
+                      alt=""
                       width={50}
                       height={50}
                       className="aspect-square size-6 rounded-full object-cover"

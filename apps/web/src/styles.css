@@ -83,3 +83,64 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Article body. No @tailwindcss/typography: these few rules are all the
+   markdown bodies need. Chinese text gets a looser line height. */
+@layer components {
+  .prose {
+    color: var(--color-zinc-700);
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  :lang(zh) .prose {
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+  }
+  .prose > * + * {
+    margin-top: 1.25em;
+  }
+  .markdown > * + * {
+    margin-top: 1.25em;
+  }
+  .markdown h2,
+  .markdown h3 {
+    color: var(--color-zinc-900);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 2em;
+  }
+  .markdown h2 {
+    font-size: 1.25rem;
+  }
+  .markdown h3 {
+    font-size: 1.125rem;
+  }
+  .markdown a {
+    color: var(--color-zinc-900);
+    text-decoration: underline;
+    text-decoration-color: var(--color-zinc-300);
+    text-underline-offset: 3px;
+  }
+  .markdown ul,
+  .markdown ol {
+    padding-left: 1.25em;
+  }
+  .markdown ul {
+    list-style: disc;
+  }
+  .markdown ol {
+    list-style: decimal;
+  }
+  .markdown li + li {
+    margin-top: 0.5em;
+  }
+  .markdown blockquote {
+    border-left: 3px solid var(--color-zinc-200);
+    padding-left: 1em;
+    color: var(--color-zinc-600);
+  }
+  .markdown img {
+    border-radius: 0.75rem;
+  }
+}

@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Dialog, DialogPanel } from '@headlessui/react'
-import { Link, useLocation, type LinkProps } from '@tanstack/react-router'
-import { Languages } from 'lucide-react'
-import { Bars3Icon } from '@heroicons/react/24/outline'
+import { useEffect } from 'react'
+import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { useLocale } from '@/i18n/useLocale'
 
 function LocaleToggle() {
+  const t = useTranslations('header')
   const locale = useLocale()
   const other = locale === 'en' ? 'zh' : 'en'
 
@@ -19,23 +17,47 @@ function LocaleToggle() {
         params: (prev: Record<string, string>) => ({ ...prev, locale: other }),
         search: (prev: unknown) => prev,
       } as LinkProps)}
-      className="inline-flex items-center p-3"
-      aria-label={other}
+      hrefLang={other}
+      aria-label={t('switchLanguage')}
+      className="inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-zinc-100"
     >
-      <Languages size={16} />
+      {other === 'en' ? 'EN' : '中文'}
     </Link>
   )
 }
 
-export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  const t = useTranslations('header')
-  const pathname = useLocation({ select: (l) => l.pathname })
-
+/**
+ * Hide the header while scrolling down, show it again on any scroll up, so a
+ * page's own sticky bar (the timeline filters) can take the top of the screen.
+ * State lives on <html data-header>, read by `in-data-[header=hidden]:`.
+ */
+function useAutoHideHeader() {
   useEffect(() => {
-    setMobileMenuOpen(false)
-  }, [pathname])
+    const root = document.documentElement
+    let lastY = window.scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      if (Math.abs(y - lastY) < 8) return
+      root.dataset.header = y > lastY && y > 120 ? 'hidden' : 'shown'
+      lastY = y
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+      delete root.dataset.header
+    }
+  }, [])
+}
+
+export function Header() {
+  const t = useTranslations('header')
+  useAutoHideHeader()
 
   const navigation: { name: string; to: LinkProps['to'] }[] = [
     { name: t('home'), to: '/$locale' },
@@ -43,75 +65,31 @@ export function Header() {
   ]
 
   return (
-    <header className="sticky inset-x-0 top-0 z-50">
-      <div className="justify-center bg-white">
-        <nav
-          aria-label="Global"
-          className="mx-auto flex max-w-7xl items-center justify-between p-2 lg:px-8"
+    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full border-b border-zinc-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+      <nav
+        aria-label="Global"
+        className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-8"
+      >
+        <LocaleLink
+          to="/$locale"
+          className="mr-auto -ml-2 inline-flex h-11 items-center px-2 text-base font-bold tracking-tight text-zinc-900"
         >
-          <div className="flex lg:flex-1"></div>
-          <div className="flex lg:hidden">
-            <LocaleToggle />
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
-            >
-              <span className="sr-only">Open main menu</span>
-              <Bars3Icon aria-hidden="true" className="size-6" />
-            </button>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            {navigation.map((item) => (
-              <LocaleLink
-                key={item.name}
-                to={item.to}
-                className="text-sm/6 font-semibold text-gray-900"
-              >
-                {item.name}
-              </LocaleLink>
-            ))}
-          </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <LocaleToggle />
-          </div>
-        </nav>
-        <Dialog
-          open={mobileMenuOpen}
-          onClose={setMobileMenuOpen}
-          className="lg:hidden"
-        >
-          <div className="fixed inset-0 z-50" />
-          <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-gray-500/10">
-                <div className="my-2 py-2">
-                  {navigation.map((item) => (
-                    <LocaleLink
-                      key={item.name}
-                      to={item.to}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
-                    >
-                      {item.name}
-                    </LocaleLink>
-                  ))}
-                </div>
-                <div className="py-2">
-                  <span
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
-                    onClick={() => {
-                      setMobileMenuOpen(false)
-                    }}
-                  >
-                    Close
-                  </span>
-                </div>
-              </div>
-            </div>
-          </DialogPanel>
-        </Dialog>
-      </div>
+          WiMG
+        </LocaleLink>
+        {navigation.map((item) => (
+          <LocaleLink
+            key={item.name}
+            to={item.to}
+            activeOptions={{ exact: true, includeSearch: false }}
+            className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-zinc-900 data-[status=active]:text-zinc-900 data-[status=active]:underline data-[status=active]:decoration-2 data-[status=active]:underline-offset-8"
+          >
+            {item.name}
+          </LocaleLink>
+        ))}
+        <div className="ml-1">
+          <LocaleToggle />
+        </div>
+      </nav>
     </header>
   )
 }

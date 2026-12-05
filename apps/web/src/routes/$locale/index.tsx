@@ -24,7 +24,7 @@ export const Route = createFileRoute('/$locale/')({
 
 function HomePage() {
   const { locale } = Route.useParams()
-  const { order = 'asc' } = Route.useSearch()
+  const { order = 'asc', category } = Route.useSearch()
   const { posts, categories } = Route.useLoaderData()
   return (
     <Timeline
@@ -32,6 +32,7 @@ function HomePage() {
       locale={isLocale(locale) ? locale : defaultLocale}
       order={order}
       categories={categories}
+      category={category}
     />
   )
 }

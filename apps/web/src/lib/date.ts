@@ -14,5 +14,5 @@ export const displayDate = (locale: LocaleEnum, date: string | null) => {
 
   return siteDate(date)
     .locale(locale === 'en' ? 'en' : 'zh-cn')
-    .format(locale === 'en' ? 'MMMM D, YYYY' : 'YYYY年 MMMMD日')
+    .format(locale === 'en' ? 'MMMM D, YYYY' : 'YYYY年M月D日')
 }

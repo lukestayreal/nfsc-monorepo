@@ -1,7 +1,9 @@
 import { useCanGoBack, useRouter } from '@tanstack/react-router'
+import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
 import { Prose } from '@/components/Prose'
+import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate } from '@/lib/date'
 
 function ArrowLeftIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -29,39 +31,52 @@ export function ArticleLayout({
   }
   locale: LocaleEnum
 }) {
+  const t = useTranslations('post')
   const router = useRouter()
   const canGoBack = useCanGoBack()
 
+  const backClass =
+    'group mb-6 inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-full bg-white pr-4 pl-3 text-sm font-medium text-zinc-600 shadow-sm ring-1 ring-zinc-900/10 transition hover:text-zinc-900 xl:absolute xl:top-0 xl:right-full xl:mr-8 xl:mb-0'
+  const backIcon = (
+    <ArrowLeftIcon className="h-4 w-4 stroke-current transition group-hover:-translate-x-0.5" />
+  )
+
   return (
-    <Container className="mt-16 lg:mt-32">
+    <Container className="mt-6 sm:mt-12 lg:mt-20">
       <div className="xl:relative">
-        <div className="mx-auto max-w-2xl">
-          {canGoBack && (
+        <div className="relative mx-auto max-w-2xl">
+          {/* Visitors from a shared link have no history: send them to the timeline. */}
+          {canGoBack ? (
             <button
               type="button"
               onClick={() => router.history.back()}
-              aria-label="Go back to articles"
-              className="group mb-8 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 transition lg:absolute lg:-left-5 lg:-mt-2 lg:mb-0 xl:-top-1.5 xl:left-0 xl:mt-0 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0 dark:ring-white/10 dark:hover:border-zinc-700 dark:hover:ring-white/20"
+              className={backClass}
             >
-              <ArrowLeftIcon className="h-4 w-4 stroke-zinc-500 transition group-hover:stroke-zinc-700 dark:stroke-zinc-500 dark:group-hover:stroke-zinc-400" />
+              {backIcon}
+              {t('back')}
             </button>
+          ) : (
+            <LocaleLink to="/$locale" className={backClass}>
+              {backIcon}
+              {t('backToTimeline')}
+            </LocaleLink>
           )}
           <article>
             <header className="flex flex-col">
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+              <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-zinc-900 sm:text-4xl/tight lg:text-5xl/tight">
                 {post?.title}
               </h1>
               <time
                 dateTime={post?.publishedAt ? post?.publishedAt : ''}
-                className="order-first flex items-center text-base text-zinc-400 dark:text-zinc-500"
+                className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
-                <span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />
+                <span className="h-4 w-0.5 rounded-full bg-zinc-300" />
                 <span className="ml-3">
                   {displayDate(locale, post?.publishedAt)}
                 </span>
               </time>
             </header>
-            <Prose className="mt-4" data-mdx-content>
+            <Prose className="mt-6" data-mdx-content>
               {children}
             </Prose>
           </article>

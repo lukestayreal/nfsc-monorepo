@@ -4,7 +4,6 @@ import {
   ALL_POSTS_QUERY,
   CATEGORIES_QUERY,
   CATEGORY_POST,
-  CATEGORY_QUERY,
   FEATURED_POSTS_QUERY,
   FEED_POSTS_QUERY,
   GET_OTHERS_POSTS_QUERY,
@@ -12,7 +11,6 @@ import {
   type ALL_POSTS_QUERYResult,
   type CATEGORIES_QUERYResult,
   type CATEGORY_POSTResult,
-  type CATEGORY_QUERYResult,
   type FEATURED_POSTS_QUERYResult,
   type FEED_POSTS_QUERYResult,
   type GET_OTHERS_POSTS_QUERYResult,
@@ -20,6 +18,7 @@ import {
 } from '@nfsc/content'
 // Server-only module: only referenced inside handlers (stripped from the client).
 import { sanityClient } from './sanity.server'
+import { adjacentPosts } from './adjacent'
 
 // Typegen marks Sanity asset `media` as `unknown`, which fails TanStack's
 // serializability check. Narrow `unknown` to `null` at the server-fn boundary.
@@ -73,43 +72,43 @@ export const getPostPage = createServerFn({ method: 'GET' })
       },
     )
     if (!post) return null
-    const otherPosts = await sanityClient.fetch<
-      Serializable<GET_OTHERS_POSTS_QUERYResult>
-    >(GET_OTHERS_POSTS_QUERY, {
-      currentSlug: slug,
-      quantity: 3,
-      language: locale,
-    })
-    return { post, otherPosts }
-  })
-
-export const getCategoryPage = createServerFn({ method: 'GET' })
-  .validator(z.object({ locale: localeSchema, slug: z.string().min(1) }))
-  .handler(async ({ data }) => {
-    const { locale, slug } = data
-    const [category, posts, categories] = await Promise.all([
-      sanityClient.fetch<Serializable<CATEGORY_QUERYResult>>(CATEGORY_QUERY, {
-        slug,
+    const categorySlug = post.categories?.find((c) => c?.slug)?.slug ?? null
+    const [allPosts, categoryPosts] = await Promise.all([
+      sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(ALL_POSTS_QUERY, {
+        quantity: 1000,
         language: locale,
       }),
-      sanityClient.fetch<Serializable<CATEGORY_POSTResult>>(CATEGORY_POST, {
-        categorySlug: slug,
-        language: locale,
-      }),
-      sanityClient.fetch<Serializable<CATEGORIES_QUERYResult>>(
-        CATEGORIES_QUERY,
-        { language: locale },
-      ),
+      categorySlug
+        ? sanityClient.fetch<Serializable<CATEGORY_POSTResult>>(CATEGORY_POST, {
+            categorySlug,
+            language: locale,
+          })
+        : Promise.resolve([] as Serializable<CATEGORY_POSTResult>),
     ])
-    return { category, posts, categories }
+    const brief = (p: { slug: string | null; title: string | null; publishedAt: string | null } | null) =>
+      p ? { slug: p.slug, title: p.title, publishedAt: p.publishedAt } : null
+    const { previous, next } = adjacentPosts(allPosts, slug)
+    const neighbours = new Set([previous?.slug, next?.slug])
+    // Same-category posts not already offered as previous/next.
+    const related = categoryPosts
+      .filter((p) => p.slug && p.slug !== slug && !neighbours.has(p.slug))
+      .slice(0, 3)
+      .map(brief)
+    return {
+      post,
+      previous: brief(previous),
+      next: brief(next),
+      related,
+      relatedCategory: categorySlug,
+    }
   })
 
-// Mirrors the old about-miles page: featured posts (3), latest posts (5), categories.
+// About page: featured posts (3) and latest posts (5).
 export const getAboutMilesData = createServerFn({ method: 'GET' })
   .validator(localeInput)
   .handler(async ({ data }) => {
     const { locale } = data
-    const [featuredPosts, posts, categories] = await Promise.all([
+    const [featuredPosts, posts] = await Promise.all([
       sanityClient.fetch<Serializable<FEATURED_POSTS_QUERYResult>>(
         FEATURED_POSTS_QUERY,
         {
@@ -121,12 +120,8 @@ export const getAboutMilesData = createServerFn({ method: 'GET' })
         quantity: 5,
         language: locale,
       }),
-      sanityClient.fetch<Serializable<CATEGORIES_QUERYResult>>(
-        CATEGORIES_QUERY,
-        { language: locale },
-      ),
     ])
-    return { featuredPosts, posts, categories }
+    return { featuredPosts, posts }
   })
 
 export const getFeedPosts = createServerFn({ method: 'GET' })
