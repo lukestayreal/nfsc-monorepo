@@ -20,6 +20,7 @@ describe('displayDate (UTC)', () => {
   it('handles null', () => {
     expect(displayDate(LocaleEnum.en, null)).toBe('Invalid date')
     expect(displayDate(LocaleEnum.zhHant, null)).toBe('沒有日期')
+    expect(displayDate(LocaleEnum.ja, null)).toBe('日付なし')
   })
 })
 

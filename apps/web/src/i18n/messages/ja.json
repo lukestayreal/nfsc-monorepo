@@ -1,0 +1,52 @@
+{
+  "homePage": {
+    "title": "郭文貴（マイルズ・グオ）とは？",
+    "readMore": "続きを読む",
+    "subtitle": "こんにちは、{firstName}さん"
+  },
+  "metadata": {
+    "description": "郭文貴（マイルズ・グオ）は、中国政府の腐敗と人権侵害を告発したことで知られる中国の著名な実業家・政治活動家です。"
+  },
+  "header": {
+    "home": "タイムライン",
+    "aboutMilesGuo": "郭文貴について",
+    "aboutUs": "WiMGについて",
+    "menu": "メニュー",
+    "navigation": "ナビゲーション",
+    "switchLanguage": "言語を切り替える"
+  },
+  "category": {
+    "allCategories": "すべてのカテゴリー",
+    "noPosts": "記事がありません",
+    "noPostsDescription": "このカテゴリーにはまだ記事がありません。"
+  },
+  "post": {
+    "readMore": "続きを読む",
+    "back": "戻る",
+    "backToTimeline": "タイムラインに戻る",
+    "previous": "前の出来事",
+    "next": "次の出来事",
+    "viewInTimeline": "タイムラインで見る",
+    "moreInCategory": "同じカテゴリーの記事",
+    "seeAll": "すべて見る",
+    "eventNavigation": "出来事のナビゲーション"
+  },
+  "footer": {
+    "openSource": "whoismilesguo.info はオープンソースです"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "backHome": "タイムラインに戻る"
+  },
+  "timeline": {
+    "all": "すべて",
+    "oldestFirst": "古い順",
+    "newestFirst": "新しい順",
+    "oldestShort": "古い順",
+    "newestShort": "新しい順",
+    "filter": "カテゴリーで絞り込む"
+  },
+  "about": {
+    "viewTimeline": "タイムライン全体を見る"
+  }
+}

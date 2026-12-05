@@ -19,12 +19,14 @@ const OG_LOCALE: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: 'en_US',
   [LocaleEnum.zh]: 'zh_CN',
   [LocaleEnum.zhHant]: 'zh_TW',
+  [LocaleEnum.ja]: 'ja_JP',
 }
 
 const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: 'Who is Miles Guo?',
   [LocaleEnum.zh]: '郭文贵是谁？',
   [LocaleEnum.zhHant]: '郭文貴是誰？',
+  [LocaleEnum.ja]: '郭文貴（マイルズ・グオ）とは？',
 }
 
 const SITE_TITLE: Record<LocaleEnum, string> = {
@@ -32,13 +34,17 @@ const SITE_TITLE: Record<LocaleEnum, string> = {
     'Miles Guo - the founder of NFSC, also the No.1 enemy of CCP | WiMG',
   [LocaleEnum.zh]: '郭文贵 - 新中国联邦创始人, 共产党头号敌人 |  WiMG',
   [LocaleEnum.zhHant]: '郭文貴 - 新中國聯邦創始人, 共產黨頭號敵人 |  WiMG',
+  [LocaleEnum.ja]:
+    '郭文貴（マイルズ・グオ）- 新中国連邦の創設者、中国共産党の最大の敵 | WiMG',
 }
 
-// Share images per locale; Traditional reuses the Simplified art for now.
+// Share images per locale: Traditional reuses the Simplified art, Japanese
+// the English art, until they get their own.
 const SITE_IMAGE: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: '/og-en.jpg',
   [LocaleEnum.zh]: '/og-zh.jpg',
   [LocaleEnum.zhHant]: '/og-zh.jpg',
+  [LocaleEnum.ja]: '/og-en.jpg',
 }
 
 /** Tags every page shares. `path` has no origin and no query string. */

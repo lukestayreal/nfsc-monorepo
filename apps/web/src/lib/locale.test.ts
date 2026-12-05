@@ -16,6 +16,8 @@ describe('pickLocale', () => {
     ['en-US,en', LocaleEnum.en],
     ['en;q=0.5,zh;q=0.9', LocaleEnum.zh],
     ['en;q=0.5,zh-TW;q=0.9', LocaleEnum.zhHant],
+    ['ja-JP,ja;q=0.9,en;q=0.8', LocaleEnum.ja],
+    ['ja', LocaleEnum.ja],
     ['fr-FR', LocaleEnum.en],
     ['*', LocaleEnum.en],
     ['', LocaleEnum.en],
