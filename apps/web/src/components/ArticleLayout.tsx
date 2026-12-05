@@ -1,9 +1,9 @@
+import { Link } from '@tanstack/react-router'
 import { useCanGoBack, useRouter } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
 import { Prose } from '@/components/Prose'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate } from '@/lib/date'
 
 function ArrowLeftIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -56,10 +56,10 @@ export function ArticleLayout({
               {t('back')}
             </button>
           ) : (
-            <LocaleLink to="/$locale" className={backClass}>
+            <Link from="/$locale" to="/$locale" className={backClass}>
               {backIcon}
               {t('backToTimeline')}
-            </LocaleLink>
+            </Link>
           )}
           <article>
             <header className="flex flex-col">

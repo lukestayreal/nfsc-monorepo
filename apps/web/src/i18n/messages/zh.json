@@ -48,5 +48,12 @@
   },
   "about": {
     "viewTimeline": "查看完整时间线"
+  },
+  "status": {
+    "loading": "加载中…",
+    "errorTitle": "出错了",
+    "errorBody": "页面加载失败，请重试。",
+    "retry": "重试",
+    "backHome": "返回时间线"
   }
 }

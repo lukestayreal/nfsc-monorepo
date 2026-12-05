@@ -3,14 +3,14 @@ export const PAGE_CACHE_CONTROL =
 
 export const NOT_FOUND_CACHE_CONTROL = 'no-store'
 
-/** Route `headers` helper: cache pages at the CDN, but never cache 404s. */
+/** Route `headers` helper: cache pages at the CDN, but never 404s or errors. */
 export function pageHeaders(ctx?: {
   matches?: ReadonlyArray<{ status?: string; _notFound?: unknown }>
 }) {
-  const notFound = ctx?.matches?.some(
-    (m) => m.status === 'notFound' || m._notFound,
+  const uncacheable = ctx?.matches?.some(
+    (m) => m.status === 'notFound' || m.status === 'error' || m._notFound,
   )
   return {
-    'cache-control': notFound ? NOT_FOUND_CACHE_CONTROL : PAGE_CACHE_CONTROL,
+    'cache-control': uncacheable ? NOT_FOUND_CACHE_CONTROL : PAGE_CACHE_CONTROL,
   }
 }
