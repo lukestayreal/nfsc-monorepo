@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { defaultLocale, isLocale } from '@nfsc/content'
 import Banner from '@/components/banner'
 import { useTranslations } from 'use-intl'
 import { Button } from '@/components/button'
@@ -13,12 +12,10 @@ import { siteHead } from '@/lib/seo'
 export const Route = createFileRoute('/$locale/about-miles')({
   loader: ({ params }) =>
     getAboutMilesData({
-      data: { locale: isLocale(params.locale) ? params.locale : defaultLocale },
+      data: { locale: params.locale },
     }),
   head: ({ params }) =>
-    isLocale(params.locale)
-      ? siteHead(params.locale, `/${params.locale}/about-miles`)
-      : {},
+    siteHead(params.locale, `/${params.locale}/about-miles`),
   headers: pageHeaders,
   component: AboutMilesPage,
 })
@@ -27,15 +24,14 @@ function AboutMilesPage() {
   const { locale } = Route.useParams()
   const t = useTranslations('about')
   const { featuredPosts, posts } = Route.useLoaderData()
-  const loc = isLocale(locale) ? locale : defaultLocale
 
   return (
     <div className="overflow-hidden">
       <Container>
         <Banner />
-        <FeaturedPosts featuredPosts={featuredPosts} locale={loc} />
+        <FeaturedPosts featuredPosts={featuredPosts} locale={locale} />
         <div className="mt-12 pb-16">
-          {posts?.length > 0 && <PostList posts={posts} locale={loc} />}
+          {posts?.length > 0 && <PostList posts={posts} locale={locale} />}
           <Button to="/$locale" className="mt-8 w-full sm:w-auto">
             {t('viewTimeline')}
           </Button>

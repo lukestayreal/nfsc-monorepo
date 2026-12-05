@@ -22,3 +22,23 @@ describe('$locale route head', () => {
     )
   })
 })
+
+describe('$locale params.parse', () => {
+  const parse = (Route.options.params as { parse: (raw: { locale: string }) => unknown }).parse
+
+  it('passes supported locales through', () => {
+    expect(parse({ locale: 'zh' })).toEqual({ locale: 'zh' })
+  })
+
+  it('redirects unknown locales to /en', async () => {
+    const { isRedirect } = await import('@tanstack/react-router')
+    let err: unknown
+    try {
+      parse({ locale: 'fr' })
+    } catch (e) {
+      err = e
+    }
+    expect(isRedirect(err)).toBe(true)
+    expect((err as { options: { params: unknown } }).options.params).toEqual({ locale: 'en' })
+  })
+})

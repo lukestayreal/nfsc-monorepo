@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useTranslations } from 'use-intl'
-import { isLocale } from '@nfsc/content'
+import { defaultLocale, isLocale } from '@nfsc/content'
 import { Button } from '@/components/button'
 import Layout from '@/components/layout'
 import { IntlProvider } from '@/i18n/IntlProvider'
@@ -9,17 +9,20 @@ import { siteHead } from '@/lib/seo'
 import { pageHeaders } from '@/lib/cache'
 
 export const Route = createFileRoute('/$locale')({
-  beforeLoad: ({ params }) => {
-    if (!isLocale(params.locale)) {
-      throw redirect({ to: '/$locale', params: { locale: 'en' } })
-    }
+  // Narrow `locale` to 'en' | 'zh' once, for this route and every child.
+  // Unknown locales go to /en (same as before).
+  params: {
+    parse: ({ locale }) => {
+      if (!isLocale(locale)) {
+        throw redirect({ to: '/$locale', params: { locale: defaultLocale } })
+      }
+      return { locale }
+    },
+    stringify: ({ locale }) => ({ locale }),
   },
   // Also the home page's tags: `/$locale/` has no head(), so og:url stays
   // `/{locale}` even with ?category=.
-  head: ({ params }) =>
-    isLocale(params.locale)
-      ? siteHead(params.locale, `/${params.locale}`)
-      : {},
+  head: ({ params }) => siteHead(params.locale, `/${params.locale}`),
   headers: pageHeaders,
   component: LocaleLayout,
   notFoundComponent: NotFound,
@@ -27,7 +30,6 @@ export const Route = createFileRoute('/$locale')({
 
 function Shell({ children }: { children: ReactNode }) {
   const { locale } = Route.useParams()
-  if (!isLocale(locale)) return null
   return (
     <IntlProvider locale={locale}>
       <div className="flex w-full">
