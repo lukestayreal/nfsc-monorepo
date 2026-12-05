@@ -7,6 +7,7 @@ import Layout from '@/components/layout'
 import { IntlProvider } from '@/i18n/IntlProvider'
 import { siteHead } from '@/lib/seo'
 import { pageHeaders } from '@/lib/cache'
+import { exactPage } from '@/lib/link'
 
 export const Route = createFileRoute('/$locale')({
   // Narrow `locale` to 'en' | 'zh' once, for this route and every child.
@@ -63,7 +64,12 @@ function NotFoundContent() {
       <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
         <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
         <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
-        <ButtonLink from="/$locale" to="/$locale" className="mt-8">
+        <ButtonLink
+          from="/$locale"
+          to="/$locale"
+          activeOptions={exactPage}
+          className="mt-8"
+        >
           {t('backHome')}
         </ButtonLink>
       </div>

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ListTree } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import { displayDate } from '@/lib/date'
+import { exactPage } from '@/lib/link'
 
 export type BriefPost = {
   slug: string | null
@@ -85,6 +86,7 @@ export function PostNavigation({
         from="/$locale/post/$slug"
         to="/$locale"
         hash={slug}
+        activeOptions={exactPage}
         className="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-sheen text-sm font-semibold text-white shadow-flag transition hover:brightness-125"
       >
         <ListTree className="size-4" aria-hidden="true" />

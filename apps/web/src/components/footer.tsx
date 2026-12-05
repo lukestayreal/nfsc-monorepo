@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { BrandMark } from './brand-mark'
+import { exactPage } from '@/lib/link'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -29,10 +30,20 @@ export default function Footer() {
           WiMG
         </span>
         <nav className="flex items-center gap-2" aria-label="Footer">
-          <Link from="/$locale" to="/$locale" className={linkClass}>
+          <Link
+            from="/$locale"
+            to="/$locale"
+            activeOptions={exactPage}
+            className={linkClass}
+          >
             {t('header.home')}
           </Link>
-          <Link from="/$locale" to="/$locale/about-miles" className={linkClass}>
+          <Link
+            from="/$locale"
+            to="/$locale/about-miles"
+            activeOptions={exactPage}
+            className={linkClass}
+          >
             {t('header.aboutMilesGuo')}
           </Link>
           <a
