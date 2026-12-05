@@ -5,6 +5,7 @@ import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
 import { Prose } from '@/components/Prose'
 import { displayDate } from '@/lib/date'
+import { exactPage } from '@/lib/link'
 
 function ArrowLeftIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -56,7 +57,12 @@ export function ArticleLayout({
               {t('back')}
             </button>
           ) : (
-            <Link from="/$locale" to="/$locale" className={backClass}>
+            <Link
+              from="/$locale"
+              to="/$locale"
+              activeOptions={exactPage}
+              className={backClass}
+            >
               {backIcon}
               {t('backToTimeline')}
             </Link>

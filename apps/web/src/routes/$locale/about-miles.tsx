@@ -8,6 +8,7 @@ import { PostList } from '@/components/post-list'
 import { getAboutMilesData } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
 import { siteHead } from '@/lib/seo'
+import { exactPage } from '@/lib/link'
 
 export const Route = createFileRoute('/$locale/about-miles')({
   loader: ({ params }) =>
@@ -32,7 +33,12 @@ function AboutMilesPage() {
         <FeaturedPosts featuredPosts={featuredPosts} locale={locale} />
         <div className="mt-12 pb-16">
           {posts?.length > 0 && <PostList posts={posts} locale={locale} />}
-          <ButtonLink from="/$locale" to="/$locale" className="mt-8 w-full sm:w-auto">
+          <ButtonLink
+            from="/$locale"
+            to="/$locale"
+            activeOptions={exactPage}
+            className="mt-8 w-full sm:w-auto"
+          >
             {t('viewTimeline')}
           </ButtonLink>
         </div>
