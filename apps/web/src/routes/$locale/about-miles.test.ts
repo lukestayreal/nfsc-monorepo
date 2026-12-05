@@ -23,8 +23,4 @@ describe('about-miles route head', () => {
       'https://www.example.test/zh/about-miles',
     )
   })
-
-  it('returns {} for an invalid locale', () => {
-    expect(head({ locale: 'xx' })).toEqual({})
-  })
 })

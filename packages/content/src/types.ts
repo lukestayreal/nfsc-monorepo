@@ -564,3 +564,24 @@ export type FEED_POSTS_QUERY_RESULT = Array<{
   publishedAt: string | null;
   excerpt: string | null;
 }>;
+
+// Source: src/queries/post.queries.ts
+// Variable: POST_NEIGHBOURS_QUERY
+// Query: {  "previous": *[    _type == "post" && language == $language && defined(slug.current)    && (dateTime(publishedAt) < dateTime($publishedAt)      || (publishedAt == $publishedAt && _id < $id))  ]|order(publishedAt desc, _id desc)[0]{    title,    "slug": slug.current,    publishedAt,  },  "next": *[    _type == "post" && language == $language && defined(slug.current)    && (dateTime(publishedAt) > dateTime($publishedAt)      || (publishedAt == $publishedAt && _id > $id))  ]|order(publishedAt asc, _id asc)[0]{    title,    "slug": slug.current,    publishedAt,  },  "related": *[    _type == "post" && language == $language && defined(slug.current)    && slug.current != $slug    && $categorySlug in categories[]->slug.current  ]|order(publishedAt desc)[0...5]{    title,    "slug": slug.current,    publishedAt,  },}
+export type POST_NEIGHBOURS_QUERY_RESULT = {
+  previous: {
+    title: string | null;
+    slug: string;
+    publishedAt: string | null;
+  } | null;
+  next: {
+    title: string | null;
+    slug: string;
+    publishedAt: string | null;
+  } | null;
+  related: Array<{
+    title: string | null;
+    slug: string;
+    publishedAt: string | null;
+  }>;
+};

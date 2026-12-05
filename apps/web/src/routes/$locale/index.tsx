@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { isLocale, defaultLocale } from '@nfsc/content'
 import Timeline from '@/components/timeline'
 import { getTimelineData } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
@@ -7,14 +6,13 @@ import { validateHomeSearch } from '@/lib/home-search'
 
 export const Route = createFileRoute('/$locale/')({
   validateSearch: validateHomeSearch,
-  loaderDeps: ({ search }) => ({
-    category: search.category,
-    order: search.order ?? 'asc',
-  }),
+  // Only what the loader uses: `order` is applied client-side, so toggling it
+  // must not refetch.
+  loaderDeps: ({ search }) => ({ category: search.category }),
   loader: ({ params, deps }) =>
     getTimelineData({
       data: {
-        locale: isLocale(params.locale) ? params.locale : defaultLocale,
+        locale: params.locale,
         category: deps.category,
       },
     }),
@@ -29,7 +27,7 @@ function HomePage() {
   return (
     <Timeline
       posts={posts}
-      locale={isLocale(locale) ? locale : defaultLocale}
+      locale={locale}
       order={order}
       categories={categories}
       category={category}

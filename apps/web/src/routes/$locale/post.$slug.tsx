@@ -1,5 +1,4 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { defaultLocale, isLocale } from '@nfsc/content'
 import { ArticleLayout } from '@/components/ArticleLayout'
 import Markdown from '@/components/markdown'
 import { PostNavigation } from '@/components/post-navigation'
@@ -15,7 +14,7 @@ export const Route = createFileRoute('/$locale/post/$slug')({
   loader: async ({ params }) => {
     const page = await getPostPage({
       data: {
-        locale: isLocale(params.locale) ? params.locale : defaultLocale,
+        locale: params.locale,
         slug: params.slug,
       },
     })
@@ -23,7 +22,7 @@ export const Route = createFileRoute('/$locale/post/$slug')({
     return page
   },
   head: ({ params, loaderData }) => {
-    const locale = isLocale(params.locale) ? params.locale : defaultLocale
+    const { locale } = params
     return loaderData
       ? postHead(loaderData.post, locale, `/${locale}/post/${encodeURIComponent(params.slug)}`)
       : {
@@ -44,14 +43,13 @@ function PostPage() {
   const { locale, slug } = Route.useParams()
   const { post, previous, next, related, relatedCategory } =
     Route.useLoaderData()
-  const loc = isLocale(locale) ? locale : defaultLocale
 
   const mainImageSize = imageDimensions(post?.mainImage)
   // Many posts have a one-line body identical to the title; don't repeat it.
   const showBody = !repeatsTitle(post.title, post.body)
 
   return (
-    <ArticleLayout post={post} locale={loc}>
+    <ArticleLayout post={post} locale={locale}>
       {(post?.author || (post?.categories?.length ?? 0) > 0) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {post?.author && (
@@ -98,7 +96,7 @@ function PostPage() {
         next={next}
         related={related}
         relatedCategory={relatedCategory}
-        locale={loc}
+        locale={locale}
       />
     </ArticleLayout>
   )
