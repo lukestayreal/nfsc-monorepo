@@ -108,3 +108,46 @@ export const FEED_POSTS_QUERY = defineQuery(`*[
   publishedAt,
   excerpt
 }`)
+
+// Post page neighbours, without loading the whole timeline.
+// previous/next follow timeline order (publishedAt asc, ties broken by _id);
+// related = newest posts sharing $categorySlug, over-fetched by 2 so the
+// caller can drop previous/next and still show 3.
+export const POST_NEIGHBOURS_QUERY = defineQuery(`{
+  "previous": *[
+    _type == "post" && (language == $language || (
+      language == $fallback
+      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+    )) && defined(slug.current)
+    && (dateTime(publishedAt) < dateTime($publishedAt)
+      || (publishedAt == $publishedAt && _id < $id))
+  ]|order(publishedAt desc, _id desc)[0]{
+    title,
+    "slug": slug.current,
+    publishedAt,
+  },
+  "next": *[
+    _type == "post" && (language == $language || (
+      language == $fallback
+      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+    )) && defined(slug.current)
+    && (dateTime(publishedAt) > dateTime($publishedAt)
+      || (publishedAt == $publishedAt && _id > $id))
+  ]|order(publishedAt asc, _id asc)[0]{
+    title,
+    "slug": slug.current,
+    publishedAt,
+  },
+  "related": *[
+    _type == "post" && (language == $language || (
+      language == $fallback
+      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+    )) && defined(slug.current)
+    && slug.current != $slug
+    && $categorySlug in categories[]->slug.current
+  ]|order(publishedAt desc)[0...5]{
+    title,
+    "slug": slug.current,
+    publishedAt,
+  },
+}`)

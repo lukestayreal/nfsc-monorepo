@@ -9,7 +9,7 @@ import type {
 import { LocaleEnum } from '@nfsc/content'
 import bannerEnImage from '@/images/banner-en.webp'
 import bannerZhImage from '@/images/banner-zh.webp'
-import { displayDate, siteDate } from '@/lib/date'
+import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
 import { Card } from './Card'
 import Container from './container'
@@ -18,25 +18,29 @@ import { CategoryBar } from './category-bar'
 function Appearance({
   title,
   description,
-  event,
+  date,
+  locale,
   slug,
   highlighted,
 }: {
   title: string
   description: string
-  event: string
+  date: string | null
+  locale: LocaleEnum
   slug: string
   highlighted: boolean
 }) {
   // Many excerpts just repeat the title; show them only when they add something.
   const showDescription = !repeatsTitle(title, description)
+  // The year heading and the date above the title already say when.
+  const shownTitle = stripLeadingDate(title, date)
 
   return (
     <Card
       as="article"
       id={slug}
       className={clsx(
-        '-mx-3 scroll-mt-32 rounded-xl px-3 py-3 transition-colors duration-700',
+        '-mx-3 scroll-mt-44 rounded-xl px-3 py-3 transition-colors duration-700',
         highlighted && 'bg-amber-100/70 ring-1 ring-amber-300',
       )}
     >
@@ -44,9 +48,11 @@ function Appearance({
         as="h3"
         link={{ to: '/$locale/post/$slug', params: { slug } }}
       >
-        {title}
+        {shownTitle}
       </Card.Title>
-      <Card.Eyebrow>{event}</Card.Eyebrow>
+      <Card.Eyebrow as="time" dateTime={date ?? undefined}>
+        {displayMonthDay(locale, date)}
+      </Card.Eyebrow>
       {showDescription && <Card.Description>{description}</Card.Description>}
     </Card>
   )
@@ -94,7 +100,7 @@ export default function Timeline({
     })
 
   return (
-    <div className="bg-white">
+    <div className="bg-white [--filter-h:57px]">
       {/* The banner art carries the title; on phones crop it to a short strip. */}
       <h1 className="sr-only">{title}</h1>
       <div className="overflow-hidden bg-zinc-900 lg:m-4 lg:rounded-2xl">
@@ -126,7 +132,7 @@ export default function Timeline({
               >
                 <h2
                   id={`year-${item.year}`}
-                  className="flex items-center gap-4 pt-4 pb-1 text-xl font-bold tracking-tight text-zinc-900"
+                  className="sticky top-[var(--year-top)] z-30 -ml-1 flex items-center gap-4 bg-white/95 pt-4 pb-1 pl-1 text-xl font-bold tracking-tight text-zinc-900 backdrop-blur transition-[top] duration-200 [--year-top:calc(3.5rem+var(--filter-h))] in-data-[header=hidden]:[--year-top:var(--filter-h)]"
                 >
                   <span
                     aria-hidden="true"
@@ -145,7 +151,8 @@ export default function Timeline({
                         slug={post.slug ?? ''}
                         title={post.title ?? ''}
                         description={post.excerpt ?? ''}
-                        event={displayDate(locale, post.publishedAt)}
+                        date={post.publishedAt}
+                        locale={locale}
                         highlighted={!!post.slug && post.slug === highlight}
                       />
                     </li>

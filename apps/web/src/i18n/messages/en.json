@@ -42,6 +42,8 @@
     "all": "All",
     "oldestFirst": "Oldest first",
     "newestFirst": "Newest first",
+    "oldestShort": "Oldest",
+    "newestShort": "Newest",
     "filter": "Filter by category"
   },
   "about": {
