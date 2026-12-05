@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
-import { LocaleLink } from '@/i18n/LocaleLink'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -23,12 +23,12 @@ export default function Footer() {
     <footer className="mt-16 border-t border-zinc-100 bg-white">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 py-8 sm:flex-row sm:justify-between sm:px-8">
         <nav className="flex items-center gap-2" aria-label="Footer">
-          <LocaleLink to="/$locale" className={linkClass}>
+          <Link from="/$locale" to="/$locale" className={linkClass}>
             {t('header.home')}
-          </LocaleLink>
-          <LocaleLink to="/$locale/about-miles" className={linkClass}>
+          </Link>
+          <Link from="/$locale" to="/$locale/about-miles" className={linkClass}>
             {t('header.aboutMilesGuo')}
-          </LocaleLink>
+          </Link>
           <a
             href="https://github.com/lukestayreal/nfsc-monorepo/tree/main/apps/web"
             className={linkClass}

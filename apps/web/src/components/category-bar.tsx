@@ -1,8 +1,8 @@
+import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { ArrowDownUp } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import type { CATEGORIES_QUERYResult } from '@nfsc/content'
-import { LocaleLink } from '@/i18n/LocaleLink'
 
 // 44px tap area around a 36px pill.
 const chipLink = 'group inline-flex h-11 flex-none items-center'
@@ -49,12 +49,11 @@ export function CategoryBar({
           // The right edge fades out to show the chips scroll sideways.
           className="relative flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-1 pr-8 pl-4 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:pl-0 [&::-webkit-scrollbar]:hidden"
         >
-          <LocaleLink
-            to="/$locale"
-            search={(prev: { order?: 'asc' | 'desc' }) => ({
-              order: prev.order,
-              category: undefined,
-            })}
+          <Link
+            from="/$locale/"
+            to="."
+            // `order` is kept by the route's retainSearchParams middleware.
+            search={{ category: undefined }}
             // Without this the router also marks "All" current when a
             // category is selected (its search is a subset of the URL's).
             activeOptions={{ explicitUndefined: true }}
@@ -64,35 +63,31 @@ export function CategoryBar({
             <span className={`${chip} ${active ? chipIdle : chipActive}`}>
               {t('all')}
             </span>
-          </LocaleLink>
+          </Link>
           {categories.map((category) => {
             if (!category.slug) return null
             const slug = category.slug
             const isActive = slug === active
             return (
-              <LocaleLink
+              <Link
+                from="/$locale/"
                 key={slug}
-                to="/$locale"
-                search={(prev: { order?: 'asc' | 'desc' }) => ({
-                  order: prev.order,
-                  category: slug,
-                })}
+                to="."
+                search={{ category: slug }}
                 aria-current={isActive ? 'page' : undefined}
                 className={chipLink}
               >
                 <span className={`${chip} ${isActive ? chipActive : chipIdle}`}>
                   {category.title}
                 </span>
-              </LocaleLink>
+              </Link>
             )
           })}
         </nav>
-        <LocaleLink
-          to="/$locale"
-          search={(prev: { category?: string }) => ({
-            category: prev.category,
-            order: nextOrder,
-          })}
+        <Link
+          from="/$locale/"
+          to="."
+          search={(prev) => ({ ...prev, order: nextOrder })}
           title={orderLabel}
           aria-label={orderLabel}
           className="mr-2 inline-flex h-11 flex-none items-center gap-1 rounded-full border-l border-zinc-100 pr-2 pl-2 text-xs font-medium text-zinc-600 hover:text-zinc-900 sm:mr-0"
@@ -102,7 +97,7 @@ export function CategoryBar({
             {order === 'asc' ? t('oldestShort') : t('newestShort')}
           </span>
           <span className="hidden sm:inline">{orderLabel}</span>
-        </LocaleLink>
+        </Link>
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
+import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, ListTree } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate } from '@/lib/date'
 
 export type BriefPost = {
@@ -25,7 +25,8 @@ function NeighbourCard({
 
   const isNext = direction === 'next'
   return (
-    <LocaleLink
+    <Link
+      from="/$locale/post/$slug"
       to="/$locale/post/$slug"
       params={{ slug: post.slug }}
       rel={isNext ? 'next' : 'prev'}
@@ -42,7 +43,7 @@ function NeighbourCard({
       <span className="mt-1 line-clamp-3 text-sm/6 font-semibold text-zinc-900">
         {post.title}
       </span>
-    </LocaleLink>
+    </Link>
   )
 }
 
@@ -76,14 +77,15 @@ export function PostNavigation({
         </div>
       )}
 
-      <LocaleLink
+      <Link
+        from="/$locale/post/$slug"
         to="/$locale"
         hash={slug}
         className="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-zinc-900 text-sm font-semibold text-white transition hover:bg-zinc-700"
       >
         <ListTree className="size-4" aria-hidden="true" />
         {t('viewInTimeline')}
-      </LocaleLink>
+      </Link>
 
       {relatedPosts.length > 0 && (
         <section className="mt-10">
@@ -92,20 +94,22 @@ export function PostNavigation({
               {t('moreInCategory')}
             </h2>
             {relatedCategory && (
-              <LocaleLink
+              <Link
+                from="/$locale/post/$slug"
                 to="/$locale"
                 search={{ category: relatedCategory }}
                 className="inline-flex h-11 items-center text-sm font-medium text-zinc-600 hover:text-zinc-900"
               >
                 {t('seeAll')}
                 <ChevronRight className="size-4" aria-hidden="true" />
-              </LocaleLink>
+              </Link>
             )}
           </div>
           <ul className="mt-1 divide-y divide-zinc-100">
             {relatedPosts.map((post) => (
               <li key={post.slug}>
-                <LocaleLink
+                <Link
+                  from="/$locale/post/$slug"
                   to="/$locale/post/$slug"
                   params={{ slug: post.slug ?? '' }}
                   className="group flex items-center gap-3 py-3"
@@ -122,7 +126,7 @@ export function PostNavigation({
                     className="size-4 flex-none text-zinc-400"
                     aria-hidden="true"
                   />
-                </LocaleLink>
+                </Link>
               </li>
             ))}
           </ul>

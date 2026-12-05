@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import type { FEATURED_POSTS_QUERYResult, LocaleEnum } from '@nfsc/content'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
@@ -39,13 +39,14 @@ export default function FeaturedPosts({
                 {displayDate(locale, post?.publishedAt)}
               </p>
               <div className="mt-2 text-base/7 font-medium">
-                <LocaleLink
+                <Link
+                  from="/$locale"
                   to="/$locale/post/$slug"
                   params={{ slug: post?.slug ?? '' }}
                 >
                   <span className="absolute inset-0" />
                   {post?.title}
-                </LocaleLink>
+                </Link>
               </div>
               <div className="mt-2 flex-1 text-sm/6 text-gray-500">
                 {post?.excerpt}

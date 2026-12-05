@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { useLocale } from '@/i18n/useLocale'
 
 function LocaleToggle() {
@@ -59,7 +58,10 @@ export function Header() {
   const t = useTranslations('header')
   useAutoHideHeader()
 
-  const navigation: { name: string; to: LinkProps['to'] }[] = [
+  const navigation: {
+    name: string
+    to: '/$locale' | '/$locale/about-miles'
+  }[] = [
     { name: t('home'), to: '/$locale' },
     { name: t('aboutMilesGuo'), to: '/$locale/about-miles' },
   ]
@@ -70,21 +72,23 @@ export function Header() {
         aria-label="Global"
         className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-8"
       >
-        <LocaleLink
+        <Link
+          from="/$locale"
           to="/$locale"
           className="mr-auto -ml-2 inline-flex h-11 items-center px-2 text-base font-bold tracking-tight text-zinc-900"
         >
           WiMG
-        </LocaleLink>
+        </Link>
         {navigation.map((item) => (
-          <LocaleLink
+          <Link
+            from="/$locale"
             key={item.name}
             to={item.to}
             activeOptions={{ exact: true, includeSearch: false }}
             className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-zinc-900 data-[status=active]:text-zinc-900 data-[status=active]:underline data-[status=active]:decoration-2 data-[status=active]:underline-offset-8"
           >
             {item.name}
-          </LocaleLink>
+          </Link>
         ))}
         <div className="ml-1">
           <LocaleToggle />
