@@ -1,7 +1,10 @@
 import { defineQuery } from 'groq'
 
 export const FEATURED_POSTS_QUERY =
-  defineQuery(`*[_type=='post' && isFeatured==true && language == $language] | order(publishedAt desc)[0...$quantity]{
+  defineQuery(`*[_type=='post' && isFeatured==true && (language == $language || (
+    language == $fallback
+    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+  ))] | order(publishedAt desc)[0...$quantity]{
     title,
     'slug':slug.current,
     language,
@@ -14,7 +17,10 @@ export const FEATURED_POSTS_QUERY =
 }`)
 
 export const ALL_POSTS_QUERY = defineQuery(`*[
-  _type == "post" && language == $language
+  _type == "post" && (language == $language || (
+    language == $fallback
+    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+  ))
 ]|order(publishedAt desc)[0...$quantity]{
   title,
   "slug": slug.current,
@@ -28,7 +34,8 @@ export const ALL_POSTS_QUERY = defineQuery(`*[
 }`)
 
 export const POST_QUERY =
-  defineQuery(`*[_type=='post' && slug.current == $slug && language == $language][0]{
+  defineQuery(`*[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{
+  language,
   publishedAt,
   title,
   mainImage,
@@ -41,7 +48,7 @@ export const POST_QUERY =
     image,
   },
   categories[]->{
-    "title": title[language == $language][0].value,
+    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),
     "slug": slug.current,
   }
 }`)
@@ -49,7 +56,10 @@ export const POST_QUERY =
 export const CATEGORY_POST = defineQuery(`*[
   _type == "post"
   && select(defined($categorySlug) => $categorySlug in categories[]->slug.current, true)
-  && language == $language
+  && (language == $language || (
+    language == $fallback
+    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+  ))
 ]|order(publishedAt desc){
   title,
   "slug": slug.current,
@@ -66,7 +76,10 @@ export const GET_OTHERS_POSTS_QUERY = defineQuery(`*[
   _type == "post"
   && defined(slug.current)
   && slug.current != $currentSlug
-  && language == $language
+  && (language == $language || (
+    language == $fallback
+    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+  ))
 ]|order(publishedAt desc)[0...$quantity]{
   publishedAt,
   title,
@@ -79,13 +92,16 @@ export const GET_OTHERS_POSTS_QUERY = defineQuery(`*[
     image,
   },
   categories[]->{
-    "title": title[language == $language][0].value,
+    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),
     "slug": slug.current,
   }
 }`)
 
 export const FEED_POSTS_QUERY = defineQuery(`*[
-  _type == "post" && language == $language
+  _type == "post" && (language == $language || (
+    language == $fallback
+    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
+  ))
 ]|order(publishedAt desc)[0...50]{
   title,
   "slug": slug.current,

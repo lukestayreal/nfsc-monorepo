@@ -1,28 +1,96 @@
-import { useEffect } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
+import { LocaleEnum, locales } from '@nfsc/content'
 import { LocaleLink } from '@/i18n/LocaleLink'
 import { useLocale } from '@/i18n/useLocale'
 
-function LocaleToggle() {
+const LANGUAGES: Record<LocaleEnum, { short: string; name: string }> = {
+  [LocaleEnum.en]: { short: 'EN', name: 'English' },
+  [LocaleEnum.zh]: { short: '简', name: '简体中文' },
+  [LocaleEnum.zhHant]: { short: '繁', name: '繁體中文' },
+}
+
+function LocaleMenu() {
   const t = useTranslations('header')
   const locale = useLocale()
-  const other = locale === 'en' ? 'zh' : 'en'
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const menuId = useId()
 
-  // Stay on the current route, only swap the locale param (path and search kept).
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
   return (
-    <Link
-      {...({
-        to: '.',
-        params: (prev: Record<string, string>) => ({ ...prev, locale: other }),
-        search: (prev: unknown) => prev,
-      } as LinkProps)}
-      hrefLang={other}
-      aria-label={t('switchLanguage')}
-      className="inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-zinc-100"
-    >
-      {other === 'en' ? 'EN' : '中文'}
-    </Link>
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        aria-label={t('switchLanguage')}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-zinc-100"
+      >
+        {LANGUAGES[locale].short}
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          className={`size-3 transition ${open ? 'rotate-180' : ''}`}
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      {open && (
+        <ul
+          id={menuId}
+          className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl bg-white py-1 shadow-lg ring-1 ring-zinc-200"
+        >
+          {locales.map((l) => (
+            <li key={l}>
+              {/* Stay on the current route, only swap the locale param (path and search kept). */}
+              <Link
+                {...({
+                  to: '.',
+                  params: (prev: Record<string, string>) => ({
+                    ...prev,
+                    locale: l,
+                  }),
+                  search: (prev: unknown) => prev,
+                } as LinkProps)}
+                hrefLang={l}
+                lang={l}
+                aria-current={l === locale ? 'true' : undefined}
+                onClick={() => setOpen(false)}
+                className="flex h-11 items-center px-4 text-sm text-zinc-700 transition hover:bg-zinc-100 aria-[current=true]:font-semibold aria-[current=true]:text-zinc-900"
+              >
+                {LANGUAGES[l].name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 
@@ -87,7 +155,7 @@ export function Header() {
           </LocaleLink>
         ))}
         <div className="ml-1">
-          <LocaleToggle />
+          <LocaleMenu />
         </div>
       </nav>
     </header>

@@ -18,11 +18,27 @@ const SITE_NAME = 'WiMG'
 const OG_LOCALE: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: 'en_US',
   [LocaleEnum.zh]: 'zh_CN',
+  [LocaleEnum.zhHant]: 'zh_TW',
 }
 
 const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: 'Who is Miles Guo?',
   [LocaleEnum.zh]: '郭文贵是谁？',
+  [LocaleEnum.zhHant]: '郭文貴是誰？',
+}
+
+const SITE_TITLE: Record<LocaleEnum, string> = {
+  [LocaleEnum.en]:
+    'Miles Guo - the founder of NFSC, also the No.1 enemy of CCP | WiMG',
+  [LocaleEnum.zh]: '郭文贵 - 新中国联邦创始人, 共产党头号敌人 |  WiMG',
+  [LocaleEnum.zhHant]: '郭文貴 - 新中國聯邦創始人, 共產黨頭號敵人 |  WiMG',
+}
+
+// Share images per locale; Traditional reuses the Simplified art for now.
+const SITE_IMAGE: Record<LocaleEnum, string> = {
+  [LocaleEnum.en]: '/og-en.jpg',
+  [LocaleEnum.zh]: '/og-zh.jpg',
+  [LocaleEnum.zhHant]: '/og-zh.jpg',
 }
 
 /** Tags every page shares. `path` has no origin and no query string. */
@@ -60,10 +76,7 @@ export function siteHead(
   locale: LocaleEnum,
   path: string,
 ): { meta: MetaTag[] } {
-  const isEn = locale === LocaleEnum.en
-  const title = isEn
-    ? 'Miles Guo - the founder of NFSC, also the No.1 enemy of CCP | WiMG'
-    : '郭文贵 - 新中国联邦创始人, 共产党头号敌人 |  WiMG'
+  const title = SITE_TITLE[locale]
   const description = messages[locale].metadata.description
 
   return {
@@ -76,7 +89,7 @@ export function siteHead(
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       ...baseMeta(locale, path, 'website'),
-      ...imageMeta(`${SITE_URL}/og-${locale}.jpg`, SITE_IMAGE_ALT[locale]),
+      ...imageMeta(`${SITE_URL}${SITE_IMAGE[locale]}`, SITE_IMAGE_ALT[locale]),
     ],
   }
 }

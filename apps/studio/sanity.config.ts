@@ -21,14 +21,16 @@ export default defineConfig({
     documentInternationalization({
       supportedLanguages: [
         { id: LocaleEnum.en, title: 'English' },
-        { id: LocaleEnum.zh, title: '中文' },
+        { id: LocaleEnum.zh, title: '简体中文' },
+        { id: LocaleEnum.zhHant, title: '繁體中文' },
       ],
       schemaTypes: ['post'],
     }),
     internationalizedArray({
       languages: [
         { id: LocaleEnum.en, title: 'English' },
-        { id: LocaleEnum.zh, title: '中文' },
+        { id: LocaleEnum.zh, title: '简体中文' },
+        { id: LocaleEnum.zhHant, title: '繁體中文' },
       ],
       defaultLanguages: ['en'],
       fieldTypes: ['string'],

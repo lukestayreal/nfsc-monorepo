@@ -99,7 +99,7 @@ export default function Timeline({
       <h1 className="sr-only">{title}</h1>
       <div className="overflow-hidden bg-zinc-900 lg:m-4 lg:rounded-2xl">
         <img
-          src={locale === 'en' ? bannerEnImage : bannerZhImage}
+          src={locale === LocaleEnum.en ? bannerEnImage : bannerZhImage}
           alt=""
           width={1952}
           height={998}

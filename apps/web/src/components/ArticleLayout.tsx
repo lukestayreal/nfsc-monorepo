@@ -26,6 +26,7 @@ export function ArticleLayout({
 }: {
   children: React.ReactNode
   post: {
+    language?: string | null
     publishedAt: string | null
     title: string | null
   }
@@ -61,7 +62,14 @@ export function ArticleLayout({
               {t('backToTimeline')}
             </LocaleLink>
           )}
-          <article>
+          {/* A fallback post (e.g. Simplified on /zh-hant) keeps its own lang. */}
+          <article
+            lang={
+              post.language && post.language !== locale
+                ? post.language
+                : undefined
+            }
+          >
             <header className="flex flex-col">
               <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-zinc-900 sm:text-4xl/tight lg:text-5xl/tight">
                 {post?.title}

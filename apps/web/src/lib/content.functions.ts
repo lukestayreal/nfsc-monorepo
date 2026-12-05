@@ -7,6 +7,8 @@ import {
   FEATURED_POSTS_QUERY,
   FEED_POSTS_QUERY,
   GET_OTHERS_POSTS_QUERY,
+  LocaleEnum,
+  fallbackLocale,
   POST_QUERY,
   type ALL_POSTS_QUERYResult,
   type CATEGORIES_QUERYResult,
@@ -30,7 +32,13 @@ type Serializable<T> = unknown extends T
       ? { [K in keyof T]: Serializable<T[K]> }
       : T
 
-const localeSchema = z.enum(['en', 'zh'])
+const localeSchema = z.enum(LocaleEnum)
+
+// GROQ params: posts without a version in `language` show their `fallback` one.
+const langParams = (locale: LocaleEnum) => ({
+  language: locale,
+  fallback: fallbackLocale(locale),
+})
 const localeInput = z.object({ locale: localeSchema })
 
 export const getTimelineData = createServerFn({ method: 'GET' })
@@ -43,18 +51,18 @@ export const getTimelineData = createServerFn({ method: 'GET' })
       category
         ? sanityClient.fetch<Serializable<CATEGORY_POSTResult>>(CATEGORY_POST, {
             categorySlug: category,
-            language: locale,
+            ...langParams(locale),
           })
         : sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(
             ALL_POSTS_QUERY,
             {
               quantity: 100,
-              language: locale,
+              ...langParams(locale),
             },
           ),
       sanityClient.fetch<Serializable<CATEGORIES_QUERYResult>>(
         CATEGORIES_QUERY,
-        { language: locale },
+        langParams(locale),
       ),
     ])
     return { posts, categories }
@@ -68,7 +76,7 @@ export const getPostPage = createServerFn({ method: 'GET' })
       POST_QUERY,
       {
         slug,
-        language: locale,
+        ...langParams(locale),
       },
     )
     if (!post) return null
@@ -76,12 +84,12 @@ export const getPostPage = createServerFn({ method: 'GET' })
     const [allPosts, categoryPosts] = await Promise.all([
       sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(ALL_POSTS_QUERY, {
         quantity: 1000,
-        language: locale,
+        ...langParams(locale),
       }),
       categorySlug
         ? sanityClient.fetch<Serializable<CATEGORY_POSTResult>>(CATEGORY_POST, {
             categorySlug,
-            language: locale,
+            ...langParams(locale),
           })
         : Promise.resolve([] as Serializable<CATEGORY_POSTResult>),
     ])
@@ -113,12 +121,12 @@ export const getAboutMilesData = createServerFn({ method: 'GET' })
         FEATURED_POSTS_QUERY,
         {
           quantity: 3,
-          language: locale,
+          ...langParams(locale),
         },
       ),
       sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(ALL_POSTS_QUERY, {
         quantity: 5,
-        language: locale,
+        ...langParams(locale),
       }),
     ])
     return { featuredPosts, posts }
@@ -128,6 +136,6 @@ export const getFeedPosts = createServerFn({ method: 'GET' })
   .validator(localeInput)
   .handler(async ({ data }) =>
     sanityClient.fetch<Serializable<FEED_POSTS_QUERYResult>>(FEED_POSTS_QUERY, {
-      language: data.locale,
+      ...langParams(data.locale),
     }),
   )
