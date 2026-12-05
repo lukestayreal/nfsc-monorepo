@@ -41,12 +41,12 @@ export function Card<T extends React.ElementType = 'div'>({
 Card.Link = function CardLink({ children, slug }: CardLinkProps) {
   return (
     <>
-      <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
+      <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-linear-to-r from-flag-50 to-flag-50/0 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
       <Link from="/$locale" to="/$locale/post/$slug" params={{ slug }}>
         <span className="absolute -inset-x-4 -inset-y-3 z-20 sm:-inset-x-6 sm:rounded-2xl" />
         <span className="relative z-10 flex items-start justify-between gap-3">
           <span>{children}</span>
-          <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-zinc-700" />
+          <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-flag-900" />
         </span>
       </Link>
     </>
@@ -64,7 +64,7 @@ Card.Title = function CardTitle<T extends React.ElementType = 'h2'>({
   const Component = as ?? 'h2'
 
   return (
-    <Component className="w-full text-base/7 font-semibold tracking-tight text-zinc-900">
+    <Component className="w-full text-base/7 font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-flag-900">
       {link ? <Card.Link {...link}>{children}</Card.Link> : children}
     </Component>
   )
@@ -108,7 +108,7 @@ Card.Eyebrow = function CardEyebrow<T extends React.ElementType = 'p'>({
           className="absolute inset-y-0 left-0 flex items-center"
           aria-hidden="true"
         >
-          <span className="h-4 w-0.5 rounded-full bg-zinc-300" />
+          <span className="h-4 w-0.5 rounded-full bg-linear-to-b from-flag-600 to-flag-200" />
         </span>
       )}
       {children}

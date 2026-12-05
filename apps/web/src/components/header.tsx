@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { useLocale } from '@/i18n/useLocale'
+import { BrandMark } from './brand-mark'
 import { exactPage } from '@/lib/link'
 
 function LocaleToggle() {
@@ -19,7 +20,7 @@ function LocaleToggle() {
       } as LinkProps)}
       hrefLang={other}
       aria-label={t('switchLanguage')}
-      className="inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-zinc-100"
+      className="inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-flag-50 hover:text-flag-900 hover:ring-flag-200"
     >
       {other === 'en' ? 'EN' : '中文'}
     </Link>
@@ -68,7 +69,12 @@ export function Header() {
   ]
 
   return (
-    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full border-b border-zinc-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+      {/* Hairline: the flag blue fading out at both ends. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-flag-900/25 to-transparent"
+      />
       <nav
         aria-label="Global"
         className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-8"
@@ -77,8 +83,9 @@ export function Header() {
           from="/$locale"
           to="/$locale"
           activeOptions={exactPage}
-          className="mr-auto -ml-2 inline-flex h-11 items-center px-2 text-base font-bold tracking-tight text-zinc-900"
+          className="mr-auto -ml-2 inline-flex h-11 items-center gap-2 px-2 text-base font-bold tracking-tight text-flag-900"
         >
+          <BrandMark />
           WiMG
         </Link>
         {navigation.map((item) => (
@@ -87,7 +94,7 @@ export function Header() {
             key={item.name}
             to={item.to}
             activeOptions={exactPage}
-            className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-zinc-900 data-[status=active]:text-zinc-900 data-[status=active]:underline data-[status=active]:decoration-2 data-[status=active]:underline-offset-8"
+            className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-flag-900 data-[status=active]:text-flag-900 data-[status=active]:underline data-[status=active]:decoration-star-deep data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
           >
             {item.name}
           </Link>

@@ -27,7 +27,7 @@ function AboutMilesPage() {
   const { featuredPosts, posts } = Route.useLoaderData()
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden bg-wash bg-no-repeat">
       <Container>
         <Banner />
         <FeaturedPosts featuredPosts={featuredPosts} locale={locale} />

@@ -12,7 +12,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: var(--color-flag-900);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -23,7 +23,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: var(--color-flag-500);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -38,6 +38,100 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 }
+/* Brand palette, taken from the blue of the New Federal State of China flag
+   (#161E6B = flag-900); the ramp keeps its hue in OKLCH. `star` is a small
+   accent only, never text on white.
+   WiMG is independent, not an official NFSC site: do not combine gold stars
+   on navy, or reproduce the flag's star layout, in brand elements. */
+@theme {
+  --color-flag-50: oklch(0.97 0.014 270.6);
+  --color-flag-100: oklch(0.935 0.03 270.6);
+  --color-flag-200: oklch(0.87 0.06 270.6);
+  --color-flag-300: oklch(0.78 0.1 270.6);
+  --color-flag-400: oklch(0.66 0.14 270.6);
+  --color-flag-500: oklch(0.55 0.17 270.6);
+  --color-flag-600: oklch(0.46 0.17 270.6);
+  --color-flag-700: oklch(0.39 0.16 270.6);
+  --color-flag-800: oklch(0.33 0.145 270.6);
+  --color-flag-900: #161e6b;
+  --color-flag-950: oklch(0.2 0.09 270.6);
+  --color-star: #fde200;
+  --color-star-deep: #f2b705;
+
+  /* Gradients. Three roles, from loudest to quietest:
+     - night: the flag as a sky — large dark surfaces (banner, footer).
+     - sheen: interactive fills (primary buttons, active chips); a light top
+       edge so they read as pressable.
+     - wash:  barely-there tint behind page tops; never behind body text
+       strong enough to lower contrast. */
+  --gradient-night:
+    radial-gradient(120% 90% at 85% 0%, oklch(0.46 0.17 270.6 / 0.55), transparent 60%),
+    linear-gradient(160deg, var(--color-flag-900) 0%, var(--color-flag-950) 100%);
+  --gradient-sheen: linear-gradient(
+    180deg,
+    var(--color-flag-700) 0%,
+    var(--color-flag-900) 100%
+  );
+  --gradient-wash: radial-gradient(
+    100% 420px at 50% 0%,
+    var(--color-flag-50) 0%,
+    transparent 100%
+  );
+  --gradient-ink: linear-gradient(
+    100deg,
+    var(--color-flag-950) 0%,
+    var(--color-flag-900) 40%,
+    var(--color-flag-600) 100%
+  );
+  --gradient-star: linear-gradient(
+    90deg,
+    var(--color-star) 0%,
+    var(--color-star-deep) 100%
+  );
+
+  --shadow-flag: 0 1px 2px oklch(0.2 0.09 270.6 / 0.12),
+    0 8px 24px -8px oklch(0.29 0.13 270.6 / 0.35);
+  --shadow-flag-soft: 0 1px 2px oklch(0.2 0.09 270.6 / 0.06),
+    0 12px 32px -12px oklch(0.29 0.13 270.6 / 0.18);
+}
+
+/* Gradient utilities, so components say `bg-night` rather than repeating
+   stops. */
+@utility bg-night {
+  background-color: var(--color-flag-950);
+  background-image: var(--gradient-night);
+}
+@utility bg-sheen {
+  background-color: var(--color-flag-900);
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 50%),
+    var(--gradient-sheen);
+}
+@utility bg-wash {
+  background-image: var(--gradient-wash);
+}
+@utility bg-star-gradient {
+  background-image: var(--gradient-star);
+}
+/* Headings only: dark enough end to end to keep AA contrast on white. */
+@utility text-ink {
+  background-image: var(--gradient-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* A faint field of stars for night surfaces. Pure CSS, no image request. */
+@utility starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1px 1px at 68% 14%, rgb(255 255 255 / 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 84% 62%, rgb(255 255 255 / 0.4), transparent),
+    radial-gradient(1px 1px at 32% 78%, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(1px 1px at 52% 46%, rgb(255 255 255 / 0.3), transparent),
+    radial-gradient(1px 1px at 92% 88%, rgb(255 255 255 / 0.4), transparent);
+  background-size: 260px 180px;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -82,6 +176,10 @@
   body {
     @apply bg-background text-foreground;
   }
+  ::selection {
+    background: var(--color-flag-100);
+    color: var(--color-flag-950);
+  }
 }
 
 /* Article body. No @tailwindcss/typography: these few rules are all the
@@ -117,10 +215,14 @@
     font-size: 1.125rem;
   }
   .markdown a {
-    color: var(--color-zinc-900);
+    color: var(--color-flag-700);
     text-decoration: underline;
-    text-decoration-color: var(--color-zinc-300);
+    text-decoration-color: var(--color-flag-200);
     text-underline-offset: 3px;
+    transition: text-decoration-color 150ms;
+  }
+  .markdown a:hover {
+    text-decoration-color: var(--color-flag-700);
   }
   .markdown ul,
   .markdown ol {
@@ -136,7 +238,7 @@
     margin-top: 0.5em;
   }
   .markdown blockquote {
-    border-left: 3px solid var(--color-zinc-200);
+    border-left: 3px solid var(--color-flag-200);
     padding-left: 1em;
     color: var(--color-zinc-600);
   }
