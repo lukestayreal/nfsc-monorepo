@@ -4,7 +4,7 @@ import { LocaleEnum, defaultLocale, isLocale } from '@nfsc/content'
 const HANT_REGIONS = new Set(['tw', 'hk', 'mo'])
 
 /** Map one lowercased BCP 47 tag to a supported locale, if any. */
-function matchTag(tag: string): LocaleEnum | undefined {
+export function matchTag(tag: string): LocaleEnum | undefined {
   const [primary, ...rest] = tag.split('-')
   if (primary === 'zh') {
     if (rest.includes('hant')) return LocaleEnum.zhHant

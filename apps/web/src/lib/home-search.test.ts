@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { homeSearchSchema, parseHomeSearch } from './home-search'
+import { homeSearchWithDefaults, parseHomeSearch } from './home-search'
 
-describe('homeSearchSchema', () => {
+describe('homeSearchWithDefaults', () => {
   it('defaults order to asc', () => {
-    expect(homeSearchSchema.parse({})).toEqual({ order: 'asc' })
+    expect(homeSearchWithDefaults({})).toEqual({ order: 'asc' })
   })
   it('keeps valid values', () => {
-    expect(homeSearchSchema.parse({ order: 'desc', category: 'x' })).toEqual({
+    expect(homeSearchWithDefaults({ order: 'desc', category: 'x' })).toEqual({
       order: 'desc',
       category: 'x',
     })
   })
   it('falls back to asc for invalid order', () => {
-    expect(homeSearchSchema.parse({ order: 'DESC' })).toEqual({ order: 'asc' })
-    expect(homeSearchSchema.parse({ order: '' })).toEqual({ order: 'asc' })
+    expect(homeSearchWithDefaults({ order: 'DESC' })).toEqual({ order: 'asc' })
+    expect(homeSearchWithDefaults({ order: '' })).toEqual({ order: 'asc' })
   })
   it('treats empty category as absent', () => {
-    expect(homeSearchSchema.parse({ category: '' })).toEqual({ order: 'asc' })
+    expect(homeSearchWithDefaults({ category: '' })).toEqual({ order: 'asc' })
   })
 })
 
@@ -40,7 +40,7 @@ describe('parseHomeSearch', () => {
 
 describe('non-string category (router JSON-parses search values)', () => {
   it('coerces numbers and booleans to strings', () => {
-    expect(homeSearchSchema.parse({ category: 2024 })).toEqual({
+    expect(homeSearchWithDefaults({ category: 2024 })).toEqual({
       category: '2024',
       order: 'asc',
     })
