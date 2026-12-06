@@ -59,6 +59,14 @@ const SITE_IMAGE: Record<LocaleEnum, string> = {
   [LocaleEnum.ko]: '/og-en.jpg',
 }
 
+/**
+ * og:locale:alternate values for a page in `locale`. Rendered by the root
+ * document, not head(): TanStack's HeadContent keeps one meta per
+ * name/property, so a list of these in head() collapses to the last one.
+ */
+export const ogLocaleAlternates = (locale: LocaleEnum) =>
+  locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l])
+
 /** Tags every page shares. `path` has no origin and no query string. */
 function baseMeta(
   locale: LocaleEnum,
@@ -69,9 +77,6 @@ function baseMeta(
     { property: 'og:url', content: absoluteUrl(path) },
     { property: 'og:site_name', content: SITE_NAME },
     { property: 'og:locale', content: OG_LOCALE[locale] },
-    ...locales
-      .filter((l) => l !== locale)
-      .map((l) => ({ property: 'og:locale:alternate', content: OG_LOCALE[l] })),
     { property: 'og:type', content: type },
     { name: 'twitter:card', content: 'summary_large_image' },
   ]

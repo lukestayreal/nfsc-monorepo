@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { pageLinks, postHead, siteHead } from './seo'
+import { ogLocaleAlternates, pageLinks, postHead, siteHead } from './seo'
 import { SITE_URL } from './site'
 
 vi.mock('./image', () => ({
@@ -47,9 +47,7 @@ describe('siteHead', () => {
     expect(find(meta, 'property', 'og:locale')).toMatchObject({
       content: 'zh_CN',
     })
-    expect(find(meta, 'property', 'og:locale:alternate')).toMatchObject({
-      content: 'en_US',
-    })
+    expect(find(meta, 'property', 'og:locale:alternate')).toBeUndefined()
     expect(find(meta, 'name', 'twitter:image')).toMatchObject({
       content: 'https://www.example.test/og-zh.jpg',
     })
@@ -178,9 +176,18 @@ describe('postHead', () => {
     expect(find(meta, 'property', 'og:locale')).toMatchObject({
       content: 'zh_CN',
     })
-    expect(find(meta, 'property', 'og:locale:alternate')).toMatchObject({
-      content: 'en_US',
-    })
+  })
+})
+
+describe('ogLocaleAlternates', () => {
+  it('lists every other locale, in order', () => {
+    expect(ogLocaleAlternates(LocaleEnum.zh)).toEqual([
+      'en_US',
+      'zh_TW',
+      'ja_JP',
+      'ko_KR',
+    ])
+    expect(ogLocaleAlternates(LocaleEnum.en)).not.toContain('en_US')
   })
 })
 
