@@ -6,11 +6,11 @@ const locs = (xml: string) =>
   [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE_URL, ''))
 
 describe('buildSitemap', () => {
-  it('lists home and about in all four locales', () => {
+  it('lists home and about in all five locales', () => {
     const xml = buildSitemap([])
     expect(locs(xml)).toEqual([
-      '/en', '/zh', '/zh-hant', '/ja',
-      '/en/about-miles', '/zh/about-miles', '/zh-hant/about-miles', '/ja/about-miles',
+      '/en', '/zh', '/zh-hant', '/ja', '/ko',
+      '/en/about-miles', '/zh/about-miles', '/zh-hant/about-miles', '/ja/about-miles', '/ko/about-miles',
     ])
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"')
   })
@@ -23,7 +23,7 @@ describe('buildSitemap', () => {
     ])
     expect(locs(xml).filter((l) => l.includes('/post/'))).toEqual([
       '/zh/post/a', '/zh-hant/post/a',
-      '/en/post/b', '/ja/post/b',
+      '/en/post/b', '/ja/post/b', '/ko/post/b',
     ])
     const b = xml.slice(xml.indexOf('/en/post/b'))
     expect(b).toContain('<lastmod>2024-05-01T00:00:00Z</lastmod>')

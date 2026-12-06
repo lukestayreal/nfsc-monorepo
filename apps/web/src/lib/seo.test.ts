@@ -186,13 +186,14 @@ describe('postHead', () => {
 })
 
 describe('pageLinks', () => {
-  it('home: canonical, all four alternates, x-default to the redirecting root', () => {
+  it('home: canonical, all five alternates, x-default to the redirecting root', () => {
     expect(pageLinks(LocaleEnum.ja, '')).toEqual([
       { rel: 'canonical', href: `${SITE_URL}/ja` },
       { rel: 'alternate', hrefLang: 'en', href: `${SITE_URL}/en` },
       { rel: 'alternate', hrefLang: 'zh-Hans', href: `${SITE_URL}/zh` },
       { rel: 'alternate', hrefLang: 'zh-Hant', href: `${SITE_URL}/zh-hant` },
       { rel: 'alternate', hrefLang: 'ja', href: `${SITE_URL}/ja` },
+      { rel: 'alternate', hrefLang: 'ko', href: `${SITE_URL}/ko` },
       { rel: 'alternate', hrefLang: 'x-default', href: `${SITE_URL}/` },
     ])
   })

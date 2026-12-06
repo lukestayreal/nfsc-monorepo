@@ -180,6 +180,10 @@
     background: var(--color-flag-100);
     color: var(--color-flag-950);
   }
+  /* Korean wraps between words (spaces), not inside them. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
 }
 
 /* Article body. No @tailwindcss/typography: these few rules are all the
@@ -192,7 +196,8 @@
     overflow-wrap: break-word;
   }
   :lang(zh) .prose,
-  :lang(ja) .prose {
+  :lang(ja) .prose,
+  :lang(ko) .prose {
     line-height: 1.8;
     letter-spacing: 0.01em;
   }

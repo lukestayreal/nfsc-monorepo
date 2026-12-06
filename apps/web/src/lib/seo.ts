@@ -27,6 +27,7 @@ const OG_LOCALE: Record<LocaleEnum, string> = {
   [LocaleEnum.zh]: 'zh_CN',
   [LocaleEnum.zhHant]: 'zh_TW',
   [LocaleEnum.ja]: 'ja_JP',
+  [LocaleEnum.ko]: 'ko_KR',
 }
 
 const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
@@ -34,6 +35,7 @@ const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
   [LocaleEnum.zh]: '郭文贵是谁？',
   [LocaleEnum.zhHant]: '郭文貴是誰？',
   [LocaleEnum.ja]: '郭文貴（マイルズ・グオ）とは？',
+  [LocaleEnum.ko]: '궈원구이(마일스 궈)는 누구인가?',
 }
 
 const SITE_TITLE: Record<LocaleEnum, string> = {
@@ -43,15 +45,18 @@ const SITE_TITLE: Record<LocaleEnum, string> = {
   [LocaleEnum.zhHant]: '郭文貴 - 新中國聯邦創始人, 共產黨頭號敵人 |  WiMG',
   [LocaleEnum.ja]:
     '郭文貴（マイルズ・グオ）- 新中国連邦の創設者、中国共産党の最大の敵 | WiMG',
+  [LocaleEnum.ko]:
+    '궈원구이(마일스 궈) - 신중국연방 창립자, 중국 공산당의 최대 적 | WiMG',
 }
 
 // Share images per locale: Traditional reuses the Simplified art, Japanese
-// the English art, until they get their own.
+// and Korean the English art, until they get their own.
 const SITE_IMAGE: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: '/og-en.jpg',
   [LocaleEnum.zh]: '/og-zh.jpg',
   [LocaleEnum.zhHant]: '/og-zh.jpg',
   [LocaleEnum.ja]: '/og-en.jpg',
+  [LocaleEnum.ko]: '/og-en.jpg',
 }
 
 /** Tags every page shares. `path` has no origin and no query string. */

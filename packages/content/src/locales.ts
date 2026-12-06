@@ -3,6 +3,7 @@ export enum LocaleEnum {
   zh = 'zh',
   zhHant = 'zh-hant',
   ja = 'ja',
+  ko = 'ko',
 }
 
 export const defaultLocale = LocaleEnum.en
@@ -11,6 +12,7 @@ export const locales: LocaleEnum[] = [
   LocaleEnum.zh,
   LocaleEnum.zhHant,
   LocaleEnum.ja,
+  LocaleEnum.ko,
 ]
 
 export const isLocale = (v: unknown): v is LocaleEnum =>
@@ -19,13 +21,14 @@ export const isLocale = (v: unknown): v is LocaleEnum =>
 /**
  * Locale whose content is shown when a document has no version in `locale`.
  * Traditional falls back to Simplified (then converted to Traditional) and
- * Japanese to English; en and zh have no fallback.
+ * Japanese and Korean to English; en and zh have no fallback.
  */
 export const fallbackLocale = (locale: LocaleEnum): LocaleEnum => {
   switch (locale) {
     case LocaleEnum.zhHant:
       return LocaleEnum.zh
     case LocaleEnum.ja:
+    case LocaleEnum.ko:
       return LocaleEnum.en
     default:
       return locale
