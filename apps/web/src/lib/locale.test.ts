@@ -24,6 +24,7 @@ describe('pickLocale', () => {
     ['en;q=0.5,zh-TW;q=0.9', LocaleEnum.zhHant],
     ['ja-JP,ja;q=0.9,en;q=0.8', LocaleEnum.ja],
     ['ja', LocaleEnum.ja],
+    ['ko-KR,ko;q=0.9,en;q=0.8', LocaleEnum.ko],
     ['fr-FR', LocaleEnum.en],
     ['*', LocaleEnum.en],
     ['', LocaleEnum.en],
@@ -40,6 +41,7 @@ describe('langTag', () => {
     ['zh', 'zh-Hans'],
     ['zh-hant', 'zh-Hant'],
     ['ja', 'ja'],
+    ['ko', 'ko'],
     ['fr', 'fr'],
   ])('%s -> %s', (l, tag) => {
     expect(langTag(l)).toBe(tag)

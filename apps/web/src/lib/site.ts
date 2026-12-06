@@ -9,3 +9,6 @@ export const SITE_URL = (
 
 /** `path` starts with "/" and carries no query string. */
 export const absoluteUrl = (path: string) => `${SITE_URL}${path}`
+
+/** Path of a post page below `/{locale}`. */
+export const postPath = (slug: string) => `/post/${encodeURIComponent(slug)}`

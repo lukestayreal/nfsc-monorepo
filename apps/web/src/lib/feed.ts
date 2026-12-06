@@ -1,13 +1,11 @@
-import { LocaleEnum, type FEED_POSTS_QUERYResult } from '@nfsc/content'
+import {
+  defaultLocale,
+  type FEED_POSTS_QUERYResult,
+  type LocaleEnum,
+} from '@nfsc/content'
 import { messages } from '@/i18n/messages'
-
-const escapeXml = (s: string) =>
-  s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;')
+import { absoluteUrl, postPath } from './site'
+import { escapeXml } from './xml'
 
 // RFC 822 date in UTC (Date#toUTCString is GMT-based and locale independent).
 const rfc822 = (iso: string) => {
@@ -17,19 +15,19 @@ const rfc822 = (iso: string) => {
 
 export function buildFeed(
   posts: FEED_POSTS_QUERYResult,
-  opts: { siteUrl: string; locale: LocaleEnum },
+  locale: LocaleEnum,
 ): string {
-  const siteUrl = opts.siteUrl.replace(/\/+$/, '')
-  const { locale } = opts
   const m = messages[locale]
   const title = `${m.homePage.title} | WiMG`
-  const home = `${siteUrl}/${locale}`
-  const feedUrl = `${siteUrl}/feed.xml${locale === LocaleEnum.en ? '' : `?lang=${locale}`}`
+  const home = absoluteUrl(`/${locale}`)
+  const feedUrl = absoluteUrl(
+    `/feed.xml${locale === defaultLocale ? '' : `?lang=${locale}`}`,
+  )
 
   const items = posts
     .filter((p) => p.slug && p.title)
     .map((p) => {
-      const url = `${home}/post/${encodeURIComponent(p.slug!)}`
+      const url = `${home}${postPath(p.slug!)}`
       const pubDate = p.publishedAt ? rfc822(p.publishedAt) : null
       return [
         '    <item>',

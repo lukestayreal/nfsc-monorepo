@@ -52,31 +52,6 @@ export const CATEGORY_POST = defineQuery(`*[
   },
 }`)
 
-export const GET_OTHERS_POSTS_QUERY = defineQuery(`*[
-  _type == "post"
-  && defined(slug.current)
-  && slug.current != $currentSlug
-  && (language == $language || (
-    language == $fallback
-    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
-  ))
-]|order(publishedAt desc)[0...$quantity]{
-  publishedAt,
-  title,
-  mainImage,
-  excerpt,
-  body,
-  slug,
-  author->{
-    name,
-    image,
-  },
-  categories[]->{
-    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),
-    "slug": slug.current,
-  }
-}`)
-
 export const FEED_POSTS_QUERY = defineQuery(`*[
   _type == "post" && (language == $language || (
     language == $fallback
@@ -104,7 +79,6 @@ export const POST_PAGE_QUERY =
   mainImage,
   excerpt,
   body,
-  markdown,
   _id,
   author->{
     name,

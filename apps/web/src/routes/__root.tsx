@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from 'react'
 import { reloadOnceForSkew } from '@/lib/skew'
 import { langTag } from '@/lib/locale'
 import { pageHeaders } from '@/lib/cache'
+import { ogLocaleAlternates } from '@/lib/seo'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -60,15 +61,19 @@ function useReloadOnStaleChunk() {
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
-  const { locale } = useParams({ strict: false })
+  const params = useParams({ strict: false })
+  const locale = isLocale(params.locale) ? params.locale : defaultLocale
   useReloadOnStaleChunk()
   return (
     <html
-      lang={langTag(isLocale(locale) ? locale : defaultLocale)}
+      lang={langTag(locale)}
       className="h-full antialiased"
     >
       <head>
         <HeadContent />
+        {ogLocaleAlternates(locale).map((content) => (
+          <meta key={content} property="og:locale:alternate" content={content} />
+        ))}
       </head>
       <body className="flex min-h-full overflow-x-hidden bg-white antialiased">
         {children}

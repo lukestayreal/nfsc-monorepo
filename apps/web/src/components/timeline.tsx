@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from '@tanstack/react-router'
 import clsx from 'clsx'
 import { useTranslations } from 'use-intl'
@@ -90,24 +90,19 @@ export default function Timeline({
   const title = t('homePage.title')
   const empty = t('category.noPostsDescription')
 
-  const postsGroupByYear: { year: number; posts: typeof posts }[] = []
-
-  ;[...posts]
-    .sort((p1, p2) =>
-      order === 'asc'
-        ? siteDate(p1.publishedAt).diff(p2.publishedAt)
-        : -siteDate(p1.publishedAt).diff(p2.publishedAt),
-    )
-    .forEach((post) => {
+  const postsGroupByYear = useMemo(() => {
+    const groups: { year: number; posts: typeof posts }[] = []
+    const sign = order === 'asc' ? 1 : -1
+    for (const post of [...posts].sort(
+      (p1, p2) => sign * siteDate(p1.publishedAt).diff(p2.publishedAt),
+    )) {
       const year = siteDate(post.publishedAt).year()
-
-      const lastItem = postsGroupByYear[postsGroupByYear.length - 1]
-      if (lastItem && year === lastItem.year) {
-        lastItem.posts.push(post)
-      } else {
-        postsGroupByYear.push({ year, posts: [post] })
-      }
-    })
+      const last = groups[groups.length - 1]
+      if (last?.year === year) last.posts.push(post)
+      else groups.push({ year, posts: [post] })
+    }
+    return groups
+  }, [posts, order])
 
   return (
     <div className="bg-white [--filter-h:57px]">

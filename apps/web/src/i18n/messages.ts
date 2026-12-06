@@ -3,12 +3,14 @@ import en from './messages/en.json'
 import zh from './messages/zh.json'
 import zhHant from './messages/zh-hant.json'
 import ja from './messages/ja.json'
+import ko from './messages/ko.json'
 
 export const messages = {
   [LocaleEnum.en]: en,
   [LocaleEnum.zh]: zh,
   [LocaleEnum.zhHant]: zhHant,
   [LocaleEnum.ja]: ja,
+  [LocaleEnum.ko]: ko,
 } as const
 
 /** `a.b.c` looked up in the English messages, if it is a string there. */

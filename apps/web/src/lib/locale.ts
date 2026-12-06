@@ -56,6 +56,7 @@ const LANG_TAG: Record<LocaleEnum, string> = {
   [LocaleEnum.zh]: 'zh-Hans',
   [LocaleEnum.zhHant]: 'zh-Hant',
   [LocaleEnum.ja]: 'ja',
+  [LocaleEnum.ko]: 'ko',
 }
 
 export function langTag(locale: string): string

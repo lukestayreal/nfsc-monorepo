@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
 import { buildFeed } from './feed'
+import { SITE_URL as siteUrl } from './site'
 
 const posts = [
   {
@@ -12,10 +13,9 @@ const posts = [
   { title: 'Second', slug: 'second', publishedAt: null, excerpt: null },
   { title: null, slug: 'untitled', publishedAt: null, excerpt: null },
 ]
-const siteUrl = 'https://whoismilesguo.info'
 
 describe('buildFeed', () => {
-  const xml = buildFeed(posts, { siteUrl, locale: LocaleEnum.en })
+  const xml = buildFeed(posts, LocaleEnum.en)
 
   it('builds an RSS 2.0 channel with the site title', () => {
     expect(xml).toContain('<rss version="2.0"')
@@ -35,15 +35,11 @@ describe('buildFeed', () => {
   })
 
   it('builds a zh feed', () => {
-    const zh = buildFeed(posts, { siteUrl, locale: LocaleEnum.zh })
+    const zh = buildFeed(posts, LocaleEnum.zh)
     expect(zh).toContain('<title>谁是郭文贵? | WiMG</title>')
     expect(zh).toContain('<language>zh</language>')
     expect(zh).toContain(`<link>${siteUrl}/zh/post/first</link>`)
     expect(zh).toContain(`/feed.xml?lang=zh`)
   })
 
-  it('strips a trailing slash from siteUrl', () => {
-    const x = buildFeed(posts, { siteUrl: `${siteUrl}/`, locale: LocaleEnum.en })
-    expect(x).toContain(`<link>${siteUrl}/en/post/first</link>`)
-  })
 })

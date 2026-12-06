@@ -6,7 +6,6 @@ import {
   CATEGORY_POST,
   FEATURED_POSTS_QUERY,
   FEED_POSTS_QUERY,
-  GET_OTHERS_POSTS_QUERY,
   LocaleEnum,
   fallbackLocale,
   POST_PAGE_QUERY,
@@ -16,7 +15,6 @@ import {
   type CATEGORY_POSTResult,
   type FEATURED_POSTS_QUERYResult,
   type FEED_POSTS_QUERYResult,
-  type GET_OTHERS_POSTS_QUERYResult,
   type POST_PAGE_QUERY_RESULT,
   type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'

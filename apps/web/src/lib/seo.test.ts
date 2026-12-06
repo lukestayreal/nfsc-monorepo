@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { pageLinks, postHead, siteHead } from './seo'
+import { ogLocaleAlternates, pageLinks, postHead, siteHead } from './seo'
 import { SITE_URL } from './site'
 
 vi.mock('./image', () => ({
@@ -47,9 +47,7 @@ describe('siteHead', () => {
     expect(find(meta, 'property', 'og:locale')).toMatchObject({
       content: 'zh_CN',
     })
-    expect(find(meta, 'property', 'og:locale:alternate')).toMatchObject({
-      content: 'en_US',
-    })
+    expect(find(meta, 'property', 'og:locale:alternate')).toBeUndefined()
     expect(find(meta, 'name', 'twitter:image')).toMatchObject({
       content: 'https://www.example.test/og-zh.jpg',
     })
@@ -99,7 +97,6 @@ const basePost = {
   mainImage: { _type: 'image' as const },
   excerpt: 'An excerpt',
   body: null,
-  markdown: null,
   author: null,
   categories: [
     { title: 'A', slug: 'a' },
@@ -179,20 +176,30 @@ describe('postHead', () => {
     expect(find(meta, 'property', 'og:locale')).toMatchObject({
       content: 'zh_CN',
     })
-    expect(find(meta, 'property', 'og:locale:alternate')).toMatchObject({
-      content: 'en_US',
-    })
+  })
+})
+
+describe('ogLocaleAlternates', () => {
+  it('lists every other locale, in order', () => {
+    expect(ogLocaleAlternates(LocaleEnum.zh)).toEqual([
+      'en_US',
+      'zh_TW',
+      'ja_JP',
+      'ko_KR',
+    ])
+    expect(ogLocaleAlternates(LocaleEnum.en)).not.toContain('en_US')
   })
 })
 
 describe('pageLinks', () => {
-  it('home: canonical, all four alternates, x-default to the redirecting root', () => {
+  it('home: canonical, all five alternates, x-default to the redirecting root', () => {
     expect(pageLinks(LocaleEnum.ja, '')).toEqual([
       { rel: 'canonical', href: `${SITE_URL}/ja` },
       { rel: 'alternate', hrefLang: 'en', href: `${SITE_URL}/en` },
       { rel: 'alternate', hrefLang: 'zh-Hans', href: `${SITE_URL}/zh` },
       { rel: 'alternate', hrefLang: 'zh-Hant', href: `${SITE_URL}/zh-hant` },
       { rel: 'alternate', hrefLang: 'ja', href: `${SITE_URL}/ja` },
+      { rel: 'alternate', hrefLang: 'ko', href: `${SITE_URL}/ko` },
       { rel: 'alternate', hrefLang: 'x-default', href: `${SITE_URL}/` },
     ])
   })
