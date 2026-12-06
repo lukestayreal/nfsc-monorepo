@@ -465,7 +465,7 @@ export type ALL_POSTS_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: POST_QUERY
-// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  }}
+// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  title,  mainImage,  excerpt,  body,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  }}
 export type POST_QUERY_RESULT = {
   language: string | null;
   languages: Array<string | null>;
@@ -481,7 +481,6 @@ export type POST_QUERY_RESULT = {
   } | null;
   excerpt: string | null;
   body: Markdown | null;
-  markdown: null;
   _id: string;
   author: {
     name: string | null;
@@ -518,43 +517,6 @@ export type CATEGORY_POST_RESULT = Array<{
       _type: "image";
     } | null;
   } | null;
-}>;
-
-// Source: src/queries/post.queries.ts
-// Variable: GET_OTHERS_POSTS_QUERY
-// Query: *[  _type == "post"  && defined(slug.current)  && slug.current != $currentSlug  && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc)[0...$quantity]{  publishedAt,  title,  mainImage,  excerpt,  body,  slug,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  }}
-export type GET_OTHERS_POSTS_QUERY_RESULT = Array<{
-  publishedAt: string | null;
-  title: string | null;
-  mainImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  } | null;
-  excerpt: string | null;
-  body: Markdown | null;
-  slug: {
-    _type: "slug";
-    current: string;
-    source?: string;
-  };
-  author: {
-    name: string | null;
-    image: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    } | null;
-  } | null;
-  categories: Array<{
-    title: string | null;
-    slug: string | null;
-  }> | null;
 }>;
 
 // Source: src/queries/post.queries.ts

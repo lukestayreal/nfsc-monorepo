@@ -12,8 +12,6 @@ export const homeSearchSchema = z.object({
   order: z.enum(['asc', 'desc']).catch('asc').default('asc'),
 })
 
-export type HomeSearch = z.infer<typeof homeSearchSchema>
-
 /** What links may pass as the home page's search (and what the route yields). */
 export type HomeSearchInput = {
   category?: string

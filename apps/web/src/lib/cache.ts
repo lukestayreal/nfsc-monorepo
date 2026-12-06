@@ -14,3 +14,12 @@ export function pageHeaders(ctx?: {
     'cache-control': uncacheable ? NOT_FOUND_CACHE_CONTROL : PAGE_CACHE_CONTROL,
   }
 }
+
+/** Response for server routes (feed, sitemap, robots), cached like pages. */
+export const cachedResponse = (body: string, contentType: string) =>
+  new Response(body, {
+    headers: {
+      'content-type': contentType,
+      'cache-control': PAGE_CACHE_CONTROL,
+    },
+  })

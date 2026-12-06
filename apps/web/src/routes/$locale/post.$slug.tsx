@@ -1,13 +1,12 @@
-import { Link } from '@tanstack/react-router'
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArticleLayout } from '@/components/ArticleLayout'
 import Markdown from '@/components/markdown'
 import { PostNavigation } from '@/components/post-navigation'
-import { messages } from '@/i18n/messages'
 import { getPostPage } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
 import { imageDimensions, imageSrcSet, imageUrl } from '@/lib/image'
-import { postHead } from '@/lib/seo'
+import { notFoundHead, postHead } from '@/lib/seo'
+import { postPath } from '@/lib/site'
 import { repeatsTitle } from '@/lib/redundant'
 
 export const Route = createFileRoute('/$locale/post/$slug')({
@@ -21,20 +20,10 @@ export const Route = createFileRoute('/$locale/post/$slug')({
     if (!page) throw notFound()
     return page
   },
-  head: ({ params, loaderData }) => {
-    const { locale } = params
-    return loaderData
-      ? postHead(loaderData.post, locale, `/${locale}/post/${encodeURIComponent(params.slug)}`)
-      : {
-          meta: [
-            { title: 'Post not found' },
-            {
-              name: 'description',
-              content: messages[locale].metadata.description,
-            },
-          ],
-        }
-  },
+  head: ({ params: { locale, slug }, loaderData }) =>
+    loaderData
+      ? postHead(loaderData.post, locale, `/${locale}${postPath(slug)}`)
+      : notFoundHead(locale),
   headers: pageHeaders,
   component: PostPage,
 })
