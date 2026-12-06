@@ -464,42 +464,6 @@ export type ALL_POSTS_QUERY_RESULT = Array<{
 }>;
 
 // Source: src/queries/post.queries.ts
-// Variable: POST_QUERY
-// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  }}
-export type POST_QUERY_RESULT = {
-  language: string | null;
-  languages: Array<string | null>;
-  publishedAt: string | null;
-  title: string | null;
-  mainImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  } | null;
-  excerpt: string | null;
-  body: Markdown | null;
-  markdown: null;
-  _id: string;
-  author: {
-    name: string | null;
-    image: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    } | null;
-  } | null;
-  categories: Array<{
-    title: string | null;
-    slug: string | null;
-  }> | null;
-} | null;
-
-// Source: src/queries/post.queries.ts
 // Variable: CATEGORY_POST
 // Query: *[  _type == "post"  && select(defined($categorySlug) => $categorySlug in categories[]->slug.current, true)  && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc){  title,  "slug": slug.current,  language,  publishedAt,  excerpt,  author->{    name,    image,  },}
 export type CATEGORY_POST_RESULT = Array<{
@@ -568,9 +532,40 @@ export type FEED_POSTS_QUERY_RESULT = Array<{
 }>;
 
 // Source: src/queries/post.queries.ts
-// Variable: POST_NEIGHBOURS_QUERY
-// Query: {  "previous": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) < dateTime($publishedAt)      || (publishedAt == $publishedAt && _id < $id))  ]|order(publishedAt desc, _id desc)[0]{    title,    "slug": slug.current,    publishedAt,  },  "next": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) > dateTime($publishedAt)      || (publishedAt == $publishedAt && _id > $id))  ]|order(publishedAt asc, _id asc)[0]{    title,    "slug": slug.current,    publishedAt,  },  "related": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && slug.current != $slug    && $categorySlug in categories[]->slug.current  ]|order(publishedAt desc)[0...5]{    title,    "slug": slug.current,    publishedAt,  },}
-export type POST_NEIGHBOURS_QUERY_RESULT = {
+// Variable: POST_PAGE_QUERY
+// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  },  "relatedCategory": (categories[]->slug.current)[defined(@)][0],  "previous": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) < dateTime(^.publishedAt)      || (publishedAt == ^.publishedAt && _id < ^._id))  ]|order(publishedAt desc, _id desc)[0]{    title,    "slug": slug.current,    publishedAt,  },  "next": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) > dateTime(^.publishedAt)      || (publishedAt == ^.publishedAt && _id > ^._id))  ]|order(publishedAt asc, _id asc)[0]{    title,    "slug": slug.current,    publishedAt,  },  "related": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && slug.current != $slug    && (^.categories[]->slug.current)[defined(@)][0] in categories[]->slug.current  ]|order(publishedAt desc)[0...5]{    title,    "slug": slug.current,    publishedAt,  },}
+export type POST_PAGE_QUERY_RESULT = {
+  language: string | null;
+  languages: Array<string | null>;
+  publishedAt: string | null;
+  title: string | null;
+  mainImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  excerpt: string | null;
+  body: Markdown | null;
+  markdown: null;
+  _id: string;
+  author: {
+    name: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+  } | null;
+  categories: Array<{
+    title: string | null;
+    slug: string | null;
+  }> | null;
+  relatedCategory: string | null;
   previous: {
     title: string | null;
     slug: string;
@@ -586,7 +581,7 @@ export type POST_NEIGHBOURS_QUERY_RESULT = {
     slug: string;
     publishedAt: string | null;
   }>;
-};
+} | null;
 
 // Source: src/queries/post.queries.ts
 // Variable: SITEMAP_POSTS_QUERY

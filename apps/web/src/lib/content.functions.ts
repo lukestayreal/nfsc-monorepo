@@ -9,8 +9,7 @@ import {
   GET_OTHERS_POSTS_QUERY,
   LocaleEnum,
   fallbackLocale,
-  POST_NEIGHBOURS_QUERY,
-  POST_QUERY,
+  POST_PAGE_QUERY,
   SITEMAP_POSTS_QUERY,
   type ALL_POSTS_QUERYResult,
   type CATEGORIES_QUERYResult,
@@ -18,8 +17,7 @@ import {
   type FEATURED_POSTS_QUERYResult,
   type FEED_POSTS_QUERYResult,
   type GET_OTHERS_POSTS_QUERYResult,
-  type POST_NEIGHBOURS_QUERY_RESULT,
-  type POST_QUERYResult,
+  type POST_PAGE_QUERY_RESULT,
   type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'
 // Server-only module: only referenced inside handlers (stripped from the client).
@@ -78,24 +76,13 @@ export const getPostPage = createServerFn({ method: 'GET' })
   .validator(z.object({ locale: localeSchema, slug: z.string().min(1) }))
   .handler(async ({ data }) => {
     const { locale, slug } = data
-    const post = await sanityClient.fetch<Serializable<POST_QUERYResult>>(
-      POST_QUERY,
-      {
-        slug,
-        ...langParams(locale),
-      },
+    // One round trip: the post and its previous/next/related.
+    const page = await sanityClient.fetch<Serializable<POST_PAGE_QUERY_RESULT>>(
+      POST_PAGE_QUERY,
+      { slug, ...langParams(locale) },
     )
-    if (!post) return null
-    const categorySlug = post.categories?.find((c) => c?.slug)?.slug ?? null
-    const { previous, next, related } = await sanityClient.fetch<
-      Serializable<POST_NEIGHBOURS_QUERY_RESULT>
-    >(POST_NEIGHBOURS_QUERY, {
-      slug,
-      id: post._id,
-      publishedAt: post.publishedAt,
-      categorySlug,
-      ...langParams(locale),
-    })
+    if (!page) return null
+    const { previous, next, related, relatedCategory, ...post } = page
     // Same-category posts not already offered as previous/next.
     const neighbours = new Set([previous?.slug, next?.slug])
     cacheRpcResponse()
@@ -104,7 +91,7 @@ export const getPostPage = createServerFn({ method: 'GET' })
       previous,
       next,
       related: related.filter((p) => !neighbours.has(p.slug)).slice(0, 3),
-      relatedCategory: categorySlug,
+      relatedCategory,
     })
   })
 
