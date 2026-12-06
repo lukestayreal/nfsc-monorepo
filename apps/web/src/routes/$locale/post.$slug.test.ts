@@ -50,7 +50,6 @@ describe('post route loader', () => {
       mainImage: null,
       excerpt: 'e',
       body: null,
-      markdown: null,
       author: null,
       categories: null,
     }

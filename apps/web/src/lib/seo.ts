@@ -69,7 +69,7 @@ function baseMeta(
     { property: 'og:url', content: absoluteUrl(path) },
     { property: 'og:site_name', content: SITE_NAME },
     { property: 'og:locale', content: OG_LOCALE[locale] },
-    ...Object.values(LocaleEnum)
+    ...locales
       .filter((l) => l !== locale)
       .map((l) => ({ property: 'og:locale:alternate', content: OG_LOCALE[l] })),
     { property: 'og:type', content: type },
@@ -111,6 +111,14 @@ export function siteHead(
     ],
   }
 }
+
+/** Head of a post page whose slug matched nothing. */
+export const notFoundHead = (locale: LocaleEnum) => ({
+  meta: [
+    { title: 'Post not found' },
+    { name: 'description', content: messages[locale].metadata.description },
+  ],
+})
 
 export function postHead(
   post: NonNullable<POST_QUERYResult>,

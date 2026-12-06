@@ -1,9 +1,7 @@
-import { Link } from '@tanstack/react-router'
-import { useCanGoBack, useRouter } from '@tanstack/react-router'
+import { Link, useCanGoBack, useRouter } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
-import { Prose } from '@/components/Prose'
 import { displayDate } from '@/lib/date'
 import { langTag } from '@/lib/locale'
 import { exactPage } from '@/lib/link'
@@ -75,22 +73,20 @@ export function ArticleLayout({
           <article lang={langTag(contentLang)}>
             <header className="flex flex-col">
               <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-flag-950 sm:text-4xl/tight lg:text-5xl/tight">
-                {post?.title}
+                {post.title}
               </h1>
               <time
-                dateTime={post?.publishedAt ? post?.publishedAt : ''}
+                dateTime={post.publishedAt ?? ''}
                 lang={contentLang && langTag(locale)}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
                 <span className="h-4 w-0.5 rounded-full bg-star-gradient" />
                 <span className="ml-3">
-                  {displayDate(locale, post?.publishedAt)}
+                  {displayDate(locale, post.publishedAt)}
                 </span>
               </time>
             </header>
-            <Prose className="mt-6" data-mdx-content>
-              {children}
-            </Prose>
+            <div className="prose mt-6">{children}</div>
           </article>
         </div>
       </div>

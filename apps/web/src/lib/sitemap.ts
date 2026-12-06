@@ -6,13 +6,8 @@ import {
   type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'
 import { pageLinks } from './seo'
-
-const escapeXml = (s: string) =>
-  s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+import { postPath } from './site'
+import { escapeXml } from './xml'
 
 /** One <url> per served locale, each listing every alternate (same as the page's hreflang). */
 function urlEntries(
@@ -53,7 +48,7 @@ export function buildSitemap(posts: SITEMAP_POSTS_QUERY_RESULT): string {
       .sort(([a], [b]) => a.localeCompare(b))
       .flatMap(([slug, { languages, lastmod }]) =>
         urlEntries(
-          `/post/${encodeURIComponent(slug)}`,
+          postPath(slug),
           servedLocales(languages),
           lastmod,
         ),

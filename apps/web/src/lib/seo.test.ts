@@ -99,7 +99,6 @@ const basePost = {
   mainImage: { _type: 'image' as const },
   excerpt: 'An excerpt',
   body: null,
-  markdown: null,
   author: null,
   categories: [
     { title: 'A', slug: 'a' },
