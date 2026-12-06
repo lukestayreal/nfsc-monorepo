@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { pickLocale } from '@/lib/locale'
+import { preferredLocale } from '@/lib/locale'
 
-// Redirect by Accept-Language. Must never be shared-cached across languages.
+// Redirect by the picked language (cookie), else Accept-Language. Must never
+// be shared-cached across languages.
 export const Route = createFileRoute('/')({
   server: {
     handlers: {
@@ -9,8 +10,8 @@ export const Route = createFileRoute('/')({
         new Response(null, {
           status: 307,
           headers: {
-            location: `/${pickLocale(request.headers.get('accept-language'))}`,
-            vary: 'Accept-Language',
+            location: `/${preferredLocale(request)}`,
+            vary: 'Accept-Language, Cookie',
             'cache-control': 'private, no-store',
           },
         }),

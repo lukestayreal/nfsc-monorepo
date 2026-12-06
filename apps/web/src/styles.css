@@ -183,7 +183,7 @@
 }
 
 /* Article body. No @tailwindcss/typography: these few rules are all the
-   markdown bodies need. Chinese text gets a looser line height. */
+   markdown bodies need. CJK text gets a looser line height. */
 @layer components {
   .prose {
     color: var(--color-zinc-700);
@@ -191,7 +191,8 @@
     line-height: 1.7;
     overflow-wrap: break-word;
   }
-  :lang(zh) .prose {
+  :lang(zh) .prose,
+  :lang(ja) .prose {
     line-height: 1.8;
     letter-spacing: 0.01em;
   }

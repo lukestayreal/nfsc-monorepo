@@ -11,6 +11,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react'
 import { defaultLocale, isLocale } from '@nfsc/content'
 import { useEffect, type ReactNode } from 'react'
 import { reloadOnceForSkew } from '@/lib/skew'
+import { langTag } from '@/lib/locale'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -59,7 +60,7 @@ function RootDocument({ children }: { children: ReactNode }) {
   useReloadOnStaleChunk()
   return (
     <html
-      lang={isLocale(locale) ? locale : defaultLocale}
+      lang={langTag(isLocale(locale) ? locale : defaultLocale)}
       className="h-full antialiased"
     >
       <head>

@@ -11,6 +11,7 @@ import bannerEnImage from '@/images/banner-en.webp'
 import bannerZhImage from '@/images/banner-zh.webp'
 import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
+import { langTag } from '@/lib/locale'
 import { Card } from './Card'
 import Container from './container'
 import { CategoryBar } from './category-bar'
@@ -43,7 +44,7 @@ function Appearance({
     <Card
       as="article"
       id={slug}
-      lang={contentLang}
+      lang={langTag(contentLang)}
       className={clsx(
         '-mx-3 scroll-mt-44 rounded-xl px-3 py-3 transition-colors duration-700',
         highlighted && 'bg-linear-to-r from-star/25 to-star/5 ring-1 ring-star-deep/60',
@@ -58,7 +59,7 @@ function Appearance({
       <Card.Eyebrow
         as="time"
         dateTime={date ?? undefined}
-        lang={contentLang && locale}
+        lang={contentLang && langTag(locale)}
       >
         {displayMonthDay(locale, date)}
       </Card.Eyebrow>

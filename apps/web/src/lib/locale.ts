@@ -46,3 +46,49 @@ export function pickLocale(
   }
   return defaultLocale
 }
+
+/**
+ * BCP 47 tag for `lang` / `hreflang`. Chinese carries its script so browsers
+ * pick the right glyphs and search engines tell the two scripts apart.
+ */
+const LANG_TAG: Record<LocaleEnum, string> = {
+  [LocaleEnum.en]: 'en',
+  [LocaleEnum.zh]: 'zh-Hans',
+  [LocaleEnum.zhHant]: 'zh-Hant',
+  [LocaleEnum.ja]: 'ja',
+}
+
+export function langTag(locale: string): string
+export function langTag(locale: string | null | undefined): string | undefined
+export function langTag(locale: string | null | undefined) {
+  if (locale == null) return undefined
+  return isLocale(locale) ? LANG_TAG[locale] : locale
+}
+
+/** Cookie holding the language a visitor picked in the switcher. */
+export const LOCALE_COOKIE = 'locale'
+const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
+
+export function localeCookie(locale: LocaleEnum): string {
+  return `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax`
+}
+
+/** The visitor's chosen locale from a Cookie header, if valid. */
+export function cookieLocale(
+  cookieHeader: string | null | undefined,
+): LocaleEnum | undefined {
+  if (!cookieHeader) return undefined
+  for (const part of cookieHeader.split(';')) {
+    const [name, ...value] = part.trim().split('=')
+    if (name === LOCALE_COOKIE) {
+      const v = decodeURIComponent(value.join('='))
+      return isLocale(v) ? v : undefined
+    }
+  }
+  return undefined
+}
+
+/** Locale for a request to `/`: the picked language first, then the browser's. */
+export const preferredLocale = (request: Request): LocaleEnum =>
+  cookieLocale(request.headers.get('cookie')) ??
+  pickLocale(request.headers.get('accept-language'))

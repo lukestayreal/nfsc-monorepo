@@ -30,7 +30,10 @@ describe('post route loader', () => {
 
   it('head falls back to a not-found title with the locale description', () => {
     const head = (
-      Route.options.head as (ctx: unknown) => { meta: Record<string, string>[] }
+      Route.options.head as (ctx: unknown) => {
+        meta: Record<string, string>[]
+        links: Record<string, string>[]
+      }
     )({ params: { locale: 'en', slug: 'x' }, loaderData: undefined })
     expect(head.meta[0]).toEqual({ title: 'Post not found' })
     expect(head.meta[1].name).toBe('description')
@@ -40,6 +43,8 @@ describe('post route loader', () => {
   it('head sets og:url to the post path', () => {
     const post = {
       _id: '1',
+      language: 'zh',
+      languages: ['zh'],
       title: 'Foo',
       publishedAt: '2024-03-01T00:00:00Z',
       mainImage: null,
@@ -50,7 +55,10 @@ describe('post route loader', () => {
       categories: null,
     }
     const head = (
-      Route.options.head as (ctx: unknown) => { meta: Record<string, string>[] }
+      Route.options.head as (ctx: unknown) => {
+        meta: Record<string, string>[]
+        links: Record<string, string>[]
+      }
     )({
       params: { locale: 'zh', slug: 'foo' },
       loaderData: { post, otherPosts: [] },
@@ -58,6 +66,10 @@ describe('post route loader', () => {
     expect(head.meta.find((m) => m.property === 'og:url')?.content).toBe(
       'https://www.example.test/zh/post/foo',
     )
+    expect(head.links[0]).toEqual({
+      rel: 'canonical',
+      href: 'https://www.example.test/zh/post/foo',
+    })
   })
 
   it('returns the page data when found', async () => {

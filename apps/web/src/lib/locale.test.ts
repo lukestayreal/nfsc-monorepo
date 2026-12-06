@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { pickLocale } from './locale'
+import {
+  cookieLocale,
+  langTag,
+  localeCookie,
+  pickLocale,
+  preferredLocale,
+} from './locale'
 
 describe('pickLocale', () => {
   it.each([
@@ -25,5 +31,45 @@ describe('pickLocale', () => {
     [undefined, LocaleEnum.en],
   ])('%s -> %s', (header, expected) => {
     expect(pickLocale(header)).toBe(expected)
+  })
+})
+
+describe('langTag', () => {
+  it.each([
+    ['en', 'en'],
+    ['zh', 'zh-Hans'],
+    ['zh-hant', 'zh-Hant'],
+    ['ja', 'ja'],
+    ['fr', 'fr'],
+  ])('%s -> %s', (l, tag) => {
+    expect(langTag(l)).toBe(tag)
+  })
+  it('passes undefined through', () => {
+    expect(langTag(undefined)).toBeUndefined()
+  })
+})
+
+describe('locale cookie', () => {
+  it('round-trips through a Cookie header', () => {
+    const [pair] = localeCookie(LocaleEnum.ja).split(';')
+    expect(cookieLocale(`a=1; ${pair}; b=2`)).toBe(LocaleEnum.ja)
+  })
+  it.each([null, '', 'locale=fr', 'other=ja', 'xlocale=ja'])('ignores %j', (h) => {
+    expect(cookieLocale(h)).toBeUndefined()
+  })
+})
+
+describe('preferredLocale', () => {
+  const req = (headers: Record<string, string>) =>
+    new Request('https://example.test/', { headers })
+  it('prefers the cookie over Accept-Language', () => {
+    expect(
+      preferredLocale(req({ cookie: 'locale=zh-hant', 'accept-language': 'ja' })),
+    ).toBe(LocaleEnum.zhHant)
+  })
+  it('falls back to Accept-Language without a valid cookie', () => {
+    expect(
+      preferredLocale(req({ cookie: 'locale=xx', 'accept-language': 'ja,en;q=0.5' })),
+    ).toBe(LocaleEnum.ja)
   })
 })

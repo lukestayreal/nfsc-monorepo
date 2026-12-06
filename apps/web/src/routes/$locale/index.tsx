@@ -3,6 +3,7 @@ import Timeline from '@/components/timeline'
 import { getTimelineData } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
 import { validateHomeSearch } from '@/lib/home-search'
+import { pageLinks } from '@/lib/seo'
 
 export const Route = createFileRoute('/$locale/')({
   validateSearch: validateHomeSearch,
@@ -19,6 +20,8 @@ export const Route = createFileRoute('/$locale/')({
         category: deps.category,
       },
     }),
+  // Meta comes from the parent `/$locale` route; links are leaf-only.
+  head: ({ params }) => ({ links: pageLinks(params.locale, '') }),
   headers: pageHeaders,
   component: HomePage,
 })

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { postHead, siteHead } from './seo'
+import { pageLinks, postHead, siteHead } from './seo'
+import { SITE_URL } from './site'
 
 vi.mock('./image', () => ({
   urlFor: () => ({ url: () => 'https://cdn.example/main.jpg' }),
@@ -92,6 +93,7 @@ describe('siteHead', () => {
 const basePost = {
   _id: '1',
   language: 'en',
+  languages: ['en', 'zh'],
   publishedAt: '2024-03-01T00:00:00Z',
   title: 'Hello',
   mainImage: { _type: 'image' as const },
@@ -180,5 +182,48 @@ describe('postHead', () => {
     expect(find(meta, 'property', 'og:locale:alternate')).toMatchObject({
       content: 'en_US',
     })
+  })
+})
+
+describe('pageLinks', () => {
+  it('home: canonical, all four alternates, x-default to the redirecting root', () => {
+    expect(pageLinks(LocaleEnum.ja, '')).toEqual([
+      { rel: 'canonical', href: `${SITE_URL}/ja` },
+      { rel: 'alternate', hrefLang: 'en', href: `${SITE_URL}/en` },
+      { rel: 'alternate', hrefLang: 'zh-Hans', href: `${SITE_URL}/zh` },
+      { rel: 'alternate', hrefLang: 'zh-Hant', href: `${SITE_URL}/zh-hant` },
+      { rel: 'alternate', hrefLang: 'ja', href: `${SITE_URL}/ja` },
+      { rel: 'alternate', hrefLang: 'x-default', href: `${SITE_URL}/` },
+    ])
+  })
+
+  it('other pages: x-default is English', () => {
+    const links = pageLinks(LocaleEnum.zh, '/about-miles')
+    expect(links[0]).toEqual({ rel: 'canonical', href: `${SITE_URL}/zh/about-miles` })
+    expect(links.at(-1)).toEqual({
+      rel: 'alternate',
+      hrefLang: 'x-default',
+      href: `${SITE_URL}/en/about-miles`,
+    })
+  })
+
+  it('lists only served locales and drops x-default without English', () => {
+    const links = pageLinks(LocaleEnum.zh, '/post/x', [LocaleEnum.zh, LocaleEnum.zhHant])
+    expect(links.map((l) => l.hrefLang)).toEqual([undefined, 'zh-Hans', 'zh-Hant'])
+  })
+})
+
+describe('postHead links', () => {
+  it('alternates follow the languages the slug exists in', () => {
+    const { links } = postHead(
+      { ...basePost, language: 'zh', languages: ['zh'] },
+      LocaleEnum.zhHant,
+      '/zh-hant/post/hello',
+    )
+    expect(links).toEqual([
+      { rel: 'canonical', href: `${SITE_URL}/zh-hant/post/hello` },
+      { rel: 'alternate', hrefLang: 'zh-Hans', href: `${SITE_URL}/zh/post/hello` },
+      { rel: 'alternate', hrefLang: 'zh-Hant', href: `${SITE_URL}/zh-hant/post/hello` },
+    ])
   })
 })

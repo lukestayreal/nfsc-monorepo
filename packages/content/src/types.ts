@@ -465,9 +465,10 @@ export type ALL_POSTS_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: POST_QUERY
-// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  }}
+// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  title,  mainImage,  excerpt,  body,  markdown,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  }}
 export type POST_QUERY_RESULT = {
   language: string | null;
+  languages: Array<string | null>;
   publishedAt: string | null;
   title: string | null;
   mainImage: {
@@ -586,3 +587,12 @@ export type POST_NEIGHBOURS_QUERY_RESULT = {
     publishedAt: string | null;
   }>;
 };
+
+// Source: src/queries/post.queries.ts
+// Variable: SITEMAP_POSTS_QUERY
+// Query: *[  _type == "post" && defined(slug.current) && defined(language)]{  "slug": slug.current,  language,  _updatedAt}
+export type SITEMAP_POSTS_QUERY_RESULT = Array<{
+  slug: string;
+  language: string;
+  _updatedAt: string;
+}>;
