@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router'
 import type { FEATURED_POSTS_QUERYResult, LocaleEnum } from '@nfsc/content'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
@@ -20,7 +20,7 @@ export default function FeaturedPosts({
         {featuredPosts?.map((post) => (
           <div
             key={post?.slug}
-            className="group relative flex flex-col rounded-3xl bg-white p-2 shadow-md ring-1 shadow-black/5 ring-black/5"
+            className="group relative flex flex-col rounded-3xl bg-white p-2 shadow-flag-soft ring-1 ring-flag-900/10 transition hover:-translate-y-1 hover:shadow-flag"
           >
             <div className="overflow-hidden rounded-2xl">
               {post?.mainImage && (
@@ -38,14 +38,15 @@ export default function FeaturedPosts({
               <p className="text-sm/5 text-gray-700">
                 {displayDate(locale, post?.publishedAt)}
               </p>
-              <div className="mt-2 text-base/7 font-medium">
-                <LocaleLink
+              <div className="mt-2 text-base/7 font-semibold text-flag-950">
+                <Link
+                  from="/$locale"
                   to="/$locale/post/$slug"
                   params={{ slug: post?.slug ?? '' }}
                 >
                   <span className="absolute inset-0" />
                   {post?.title}
-                </LocaleLink>
+                </Link>
               </div>
               <div className="mt-2 flex-1 text-sm/6 text-gray-500">
                 {post?.excerpt}

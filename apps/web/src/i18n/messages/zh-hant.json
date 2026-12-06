@@ -32,7 +32,8 @@
     "eventNavigation": "事件導覽"
   },
   "footer": {
-    "openSource": "whoismilesguo.info 是開源專案"
+    "openSource": "whoismilesguo.info 是開源專案",
+    "disclaimer": "WiMG 是獨立的資料整理網站，與新中國聯邦及其相關機構無隸屬關係，非官方網站。"
   },
   "notFound": {
     "title": "頁面不存在",
@@ -48,5 +49,12 @@
   },
   "about": {
     "viewTimeline": "查看完整時間線"
+  },
+  "status": {
+    "loading": "載入中…",
+    "errorTitle": "出錯了",
+    "errorBody": "頁面載入失敗，請重試。",
+    "retry": "重試",
+    "backHome": "返回時間線"
   }
 }

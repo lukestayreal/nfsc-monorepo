@@ -1,8 +1,9 @@
+import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, ListTree } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate } from '@/lib/date'
+import { exactPage } from '@/lib/link'
 
 export type BriefPost = {
   slug: string | null
@@ -25,11 +26,12 @@ function NeighbourCard({
 
   const isNext = direction === 'next'
   return (
-    <LocaleLink
+    <Link
+      from="/$locale/post/$slug"
       to="/$locale/post/$slug"
       params={{ slug: post.slug }}
       rel={isNext ? 'next' : 'prev'}
-      className={`group flex min-h-16 flex-col rounded-2xl bg-white p-4 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/25 ${isNext ? 'items-end text-right' : ''}`}
+      className={`group flex min-h-16 flex-col rounded-2xl bg-white p-4 shadow-flag-soft ring-1 ring-flag-900/10 transition hover:-translate-y-0.5 hover:ring-flag-900/30 ${isNext ? 'items-end text-right' : ''}`}
     >
       <span className="flex items-center gap-1 text-xs font-medium text-zinc-500">
         {!isNext && <ChevronLeft className="size-3.5" aria-hidden="true" />}
@@ -42,7 +44,7 @@ function NeighbourCard({
       <span className="mt-1 line-clamp-3 text-sm/6 font-semibold text-zinc-900">
         {post.title}
       </span>
-    </LocaleLink>
+    </Link>
   )
 }
 
@@ -67,8 +69,12 @@ export function PostNavigation({
   return (
     <nav
       aria-label={t('eventNavigation')}
-      className="border-t border-zinc-100 pt-8"
+      className="relative pt-8"
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-flag-900/20 to-transparent"
+      />
       {(previous || next) && (
         <div className="grid grid-cols-2 gap-3">
           <NeighbourCard post={previous} direction="previous" locale={locale} />
@@ -76,14 +82,16 @@ export function PostNavigation({
         </div>
       )}
 
-      <LocaleLink
+      <Link
+        from="/$locale/post/$slug"
         to="/$locale"
         hash={slug}
-        className="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-zinc-900 text-sm font-semibold text-white transition hover:bg-zinc-700"
+        activeOptions={exactPage}
+        className="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-sheen text-sm font-semibold text-white shadow-flag transition hover:brightness-125"
       >
         <ListTree className="size-4" aria-hidden="true" />
         {t('viewInTimeline')}
-      </LocaleLink>
+      </Link>
 
       {relatedPosts.length > 0 && (
         <section className="mt-10">
@@ -92,20 +100,22 @@ export function PostNavigation({
               {t('moreInCategory')}
             </h2>
             {relatedCategory && (
-              <LocaleLink
+              <Link
+                from="/$locale/post/$slug"
                 to="/$locale"
                 search={{ category: relatedCategory }}
-                className="inline-flex h-11 items-center text-sm font-medium text-zinc-600 hover:text-zinc-900"
+                className="inline-flex h-11 items-center text-sm font-medium text-flag-700 hover:text-flag-900"
               >
                 {t('seeAll')}
                 <ChevronRight className="size-4" aria-hidden="true" />
-              </LocaleLink>
+              </Link>
             )}
           </div>
           <ul className="mt-1 divide-y divide-zinc-100">
             {relatedPosts.map((post) => (
               <li key={post.slug}>
-                <LocaleLink
+                <Link
+                  from="/$locale/post/$slug"
                   to="/$locale/post/$slug"
                   params={{ slug: post.slug ?? '' }}
                   className="group flex items-center gap-3 py-3"
@@ -114,7 +124,7 @@ export function PostNavigation({
                     <span className="block text-xs text-zinc-500">
                       {displayDate(locale, post.publishedAt)}
                     </span>
-                    <span className="mt-0.5 line-clamp-2 text-sm/6 font-medium text-zinc-900 group-hover:underline">
+                    <span className="mt-0.5 line-clamp-2 text-sm/6 font-medium text-zinc-900 group-hover:text-flag-900 group-hover:underline">
                       {post.title}
                     </span>
                   </span>
@@ -122,7 +132,7 @@ export function PostNavigation({
                     className="size-4 flex-none text-zinc-400"
                     aria-hidden="true"
                   />
-                </LocaleLink>
+                </Link>
               </li>
             ))}
           </ul>

@@ -2,8 +2,9 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { LocaleEnum, locales } from '@nfsc/content'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { useLocale } from '@/i18n/useLocale'
+import { BrandMark } from './brand-mark'
+import { exactPage } from '@/lib/link'
 
 const LANGUAGES: Record<LocaleEnum, { short: string; name: string }> = {
   [LocaleEnum.en]: { short: 'EN', name: 'English' },
@@ -44,7 +45,7 @@ function LocaleMenu() {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-zinc-100"
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-flag-50 hover:text-flag-900 hover:ring-flag-200"
       >
         {LANGUAGES[locale].short}
         <svg
@@ -83,7 +84,7 @@ function LocaleMenu() {
                 lang={l}
                 aria-current={l === locale ? 'true' : undefined}
                 onClick={() => setOpen(false)}
-                className="flex h-11 items-center px-4 text-sm text-zinc-700 transition hover:bg-zinc-100 aria-[current=true]:font-semibold aria-[current=true]:text-zinc-900"
+                className="flex h-11 items-center px-4 text-sm text-zinc-700 transition hover:bg-flag-50 hover:text-flag-900 aria-[current=true]:font-semibold aria-[current=true]:text-flag-900"
               >
                 {LANGUAGES[l].name}
               </Link>
@@ -128,32 +129,44 @@ export function Header() {
   const t = useTranslations('header')
   useAutoHideHeader()
 
-  const navigation: { name: string; to: LinkProps['to'] }[] = [
+  const navigation: {
+    name: string
+    to: '/$locale' | '/$locale/about-miles'
+  }[] = [
     { name: t('home'), to: '/$locale' },
     { name: t('aboutMilesGuo'), to: '/$locale/about-miles' },
   ]
 
   return (
-    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full border-b border-zinc-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+      {/* Hairline: the flag blue fading out at both ends. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-flag-900/25 to-transparent"
+      />
       <nav
         aria-label="Global"
         className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-8"
       >
-        <LocaleLink
+        <Link
+          from="/$locale"
           to="/$locale"
-          className="mr-auto -ml-2 inline-flex h-11 items-center px-2 text-base font-bold tracking-tight text-zinc-900"
+          activeOptions={exactPage}
+          className="mr-auto -ml-2 inline-flex h-11 items-center gap-2 px-2 text-base font-bold tracking-tight text-flag-900"
         >
+          <BrandMark />
           WiMG
-        </LocaleLink>
+        </Link>
         {navigation.map((item) => (
-          <LocaleLink
+          <Link
+            from="/$locale"
             key={item.name}
             to={item.to}
-            activeOptions={{ exact: true, includeSearch: false }}
-            className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-zinc-900 data-[status=active]:text-zinc-900 data-[status=active]:underline data-[status=active]:decoration-2 data-[status=active]:underline-offset-8"
+            activeOptions={exactPage}
+            className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-flag-900 data-[status=active]:text-flag-900 data-[status=active]:underline data-[status=active]:decoration-star-deep data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
           >
             {item.name}
-          </LocaleLink>
+          </Link>
         ))}
         <div className="ml-1">
           <LocaleMenu />

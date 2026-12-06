@@ -32,7 +32,8 @@
     "eventNavigation": "Event navigation"
   },
   "footer": {
-    "openSource": "whoismilesguo.info is open source"
+    "openSource": "whoismilesguo.info is open source",
+    "disclaimer": "WiMG is an independent archive. It is not affiliated with, or an official site of, the New Federal State of China or related organizations."
   },
   "notFound": {
     "title": "Page not found",
@@ -48,5 +49,12 @@
   },
   "about": {
     "viewTimeline": "View the full timeline"
+  },
+  "status": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page couldn't be loaded. Please try again.",
+    "retry": "Try again",
+    "backHome": "Back to timeline"
   }
 }

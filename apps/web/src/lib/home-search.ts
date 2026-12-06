@@ -14,19 +14,29 @@ export const homeSearchSchema = z.object({
 
 export type HomeSearch = z.infer<typeof homeSearchSchema>
 
-/**
- * Route-level validator. Same rules as `homeSearchSchema`, but a missing
- * `order` stays missing: TanStack Router redirects to the canonical URL when
- * validated search differs from the request, and the home page must not
- * redirect. Consumers read `search.order ?? 'asc'`.
- */
-export function validateHomeSearch(raw: Record<string, unknown>): {
+/** What links may pass as the home page's search (and what the route yields). */
+export type HomeSearchInput = {
   category?: string
   order?: 'asc' | 'desc'
-} {
+}
+
+/**
+ * Same rules as `homeSearchSchema`, but a missing `order` stays missing:
+ * TanStack Router redirects to the canonical URL when validated search
+ * differs from the request, and the home page must not redirect. Consumers
+ * read `search.order ?? 'asc'`. Accepts anything (raw URL values).
+ */
+export function parseHomeSearch(raw: Record<string, unknown>): HomeSearchInput {
   const { category, order } = homeSearchSchema.parse(raw)
   return {
     ...(category ? { category } : {}),
     ...(raw.order === undefined ? {} : { order }),
   }
 }
+
+/**
+ * Route-level validator: `parseHomeSearch`, typed by its input so
+ * `<Link search>` to the home page is checked against `HomeSearchInput`.
+ */
+export const validateHomeSearch: (input: HomeSearchInput) => HomeSearchInput =
+  parseHomeSearch

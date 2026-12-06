@@ -32,7 +32,8 @@
     "eventNavigation": "出来事のナビゲーション"
   },
   "footer": {
-    "openSource": "whoismilesguo.info はオープンソースです"
+    "openSource": "whoismilesguo.info はオープンソースです",
+    "disclaimer": "WiMG は独立したアーカイブサイトです。新中国連邦および関連団体とは提携関係になく、公式サイトではありません。"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -48,5 +49,12 @@
   },
   "about": {
     "viewTimeline": "タイムライン全体を見る"
+  },
+  "status": {
+    "loading": "読み込み中…",
+    "errorTitle": "エラーが発生しました",
+    "errorBody": "ページを読み込めませんでした。もう一度お試しください。",
+    "retry": "再試行",
+    "backHome": "タイムラインに戻る"
   }
 }

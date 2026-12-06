@@ -46,12 +46,12 @@ function Appearance({
       lang={contentLang}
       className={clsx(
         '-mx-3 scroll-mt-44 rounded-xl px-3 py-3 transition-colors duration-700',
-        highlighted && 'bg-amber-100/70 ring-1 ring-amber-300',
+        highlighted && 'bg-linear-to-r from-star/25 to-star/5 ring-1 ring-star-deep/60',
       )}
     >
       <Card.Title
         as="h3"
-        link={{ to: '/$locale/post/$slug', params: { slug } }}
+        link={{ slug }}
       >
         {shownTitle}
       </Card.Title>
@@ -112,7 +112,7 @@ export default function Timeline({
     <div className="bg-white [--filter-h:57px]">
       {/* The banner art carries the title; on phones crop it to a short strip. */}
       <h1 className="sr-only">{title}</h1>
-      <div className="overflow-hidden bg-zinc-900 lg:m-4 lg:rounded-2xl">
+      <div className="relative overflow-hidden bg-night lg:m-4 lg:rounded-2xl lg:shadow-flag">
         <img
           src={
             locale === LocaleEnum.zh || locale === LocaleEnum.zhHant
@@ -125,6 +125,11 @@ export default function Timeline({
           fetchPriority="high"
           className="h-36 w-full object-cover sm:h-auto"
         />
+        {/* Pull the banner's purple toward the flag's night blue. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-t from-flag-950/70 via-flag-900/25 to-flag-700/10 mix-blend-multiply"
+        />
       </div>
       <Container className="mt-2 sm:mt-6">
         <CategoryBar categories={categories} active={category} order={order} />
@@ -135,7 +140,7 @@ export default function Timeline({
             {/* The rail: one line behind every year and event dot. */}
             <span
               aria-hidden="true"
-              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-zinc-300"
+              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-linear-to-b from-flag-700 via-flag-200 to-flag-100"
             />
             {postsGroupByYear.map((item) => (
               <section
@@ -145,20 +150,20 @@ export default function Timeline({
               >
                 <h2
                   id={`year-${item.year}`}
-                  className="sticky top-[var(--year-top)] z-30 -ml-1 flex items-center gap-4 bg-white/95 pt-4 pb-1 pl-1 text-xl font-bold tracking-tight text-zinc-900 backdrop-blur transition-[top] duration-200 [--year-top:calc(3.5rem+var(--filter-h))] in-data-[header=hidden]:[--year-top:var(--filter-h)]"
+                  className="sticky top-[var(--year-top)] z-30 -ml-1 flex items-center gap-4 bg-white/95 pt-4 pb-1 pl-1 text-xl font-bold tracking-tight backdrop-blur transition-[top] duration-200 [--year-top:calc(3.5rem+var(--filter-h))] in-data-[header=hidden]:[--year-top:var(--filter-h)]"
                 >
                   <span
                     aria-hidden="true"
-                    className="relative size-3.5 flex-none rounded-full bg-zinc-900 ring-4 ring-white"
+                    className="relative size-3.5 flex-none rounded-full bg-linear-to-br from-flag-600 to-flag-950 shadow-flag ring-4 ring-white"
                   />
-                  {item.year}
+                  <span className="text-ink">{item.year}</span>
                 </h2>
                 <ol className="pl-7">
                   {item.posts.map((post) => (
                     <li key={post.slug} className="relative">
                       <span
                         aria-hidden="true"
-                        className="absolute top-[1.15rem] -left-[25px] size-2 rounded-full bg-zinc-400 ring-4 ring-white"
+                        className="absolute top-[1.15rem] -left-[25px] size-2 rounded-full bg-flag-300 ring-4 ring-white"
                       />
                       <Appearance
                         slug={post.slug ?? ''}

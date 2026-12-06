@@ -1,10 +1,11 @@
+import { Link } from '@tanstack/react-router'
 import { useCanGoBack, useRouter } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
 import { Prose } from '@/components/Prose'
-import { LocaleLink } from '@/i18n/LocaleLink'
 import { displayDate } from '@/lib/date'
+import { exactPage } from '@/lib/link'
 
 function ArrowLeftIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -40,13 +41,13 @@ export function ArticleLayout({
   const canGoBack = useCanGoBack()
 
   const backClass =
-    'group mb-6 inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-full bg-white pr-4 pl-3 text-sm font-medium text-zinc-600 shadow-sm ring-1 ring-zinc-900/10 transition hover:text-zinc-900 xl:absolute xl:top-0 xl:right-full xl:mr-8 xl:mb-0'
+    'group mb-6 inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-full bg-white pr-4 pl-3 text-sm font-medium text-zinc-600 shadow-flag-soft ring-1 ring-flag-900/10 transition hover:text-flag-900 hover:ring-flag-900/25 xl:absolute xl:top-0 xl:right-full xl:mr-8 xl:mb-0'
   const backIcon = (
     <ArrowLeftIcon className="h-4 w-4 stroke-current transition group-hover:-translate-x-0.5" />
   )
 
   return (
-    <Container className="mt-6 sm:mt-12 lg:mt-20">
+    <Container className="bg-wash bg-no-repeat pt-6 sm:pt-12 lg:pt-20">
       <div className="xl:relative">
         <div className="relative mx-auto max-w-2xl">
           {/* Visitors from a shared link have no history: send them to the timeline. */}
@@ -60,14 +61,19 @@ export function ArticleLayout({
               {t('back')}
             </button>
           ) : (
-            <LocaleLink to="/$locale" className={backClass}>
+            <Link
+              from="/$locale"
+              to="/$locale"
+              activeOptions={exactPage}
+              className={backClass}
+            >
               {backIcon}
               {t('backToTimeline')}
-            </LocaleLink>
+            </Link>
           )}
           <article lang={contentLang}>
             <header className="flex flex-col">
-              <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-zinc-900 sm:text-4xl/tight lg:text-5xl/tight">
+              <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-flag-950 sm:text-4xl/tight lg:text-5xl/tight">
                 {post?.title}
               </h1>
               <time
@@ -75,7 +81,7 @@ export function ArticleLayout({
                 lang={contentLang && locale}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
-                <span className="h-4 w-0.5 rounded-full bg-zinc-300" />
+                <span className="h-4 w-0.5 rounded-full bg-star-gradient" />
                 <span className="ml-3">
                   {displayDate(locale, post?.publishedAt)}
                 </span>
