@@ -1,0 +1,60 @@
+{
+  "homePage": {
+    "title": "궈원구이(마일스 궈)는 누구인가?",
+    "readMore": "더 보기",
+    "subtitle": "안녕하세요, {firstName}님"
+  },
+  "metadata": {
+    "description": "궈원구이(마일스 궈)는 중국 정부의 부패와 인권 침해를 폭로한 것으로 알려진 중국의 저명한 사업가이자 정치 활동가입니다."
+  },
+  "header": {
+    "home": "연표",
+    "aboutMilesGuo": "궈원구이 소개",
+    "aboutUs": "WiMG 소개",
+    "menu": "메뉴",
+    "navigation": "내비게이션",
+    "switchLanguage": "언어 변경"
+  },
+  "category": {
+    "allCategories": "모든 카테고리",
+    "noPosts": "글이 없습니다",
+    "noPostsDescription": "이 카테고리에는 아직 글이 없습니다."
+  },
+  "post": {
+    "readMore": "더 보기",
+    "back": "뒤로",
+    "backToTimeline": "연표로 돌아가기",
+    "previous": "이전 사건",
+    "next": "다음 사건",
+    "viewInTimeline": "연표에서 보기",
+    "moreInCategory": "같은 카테고리의 글",
+    "seeAll": "모두 보기",
+    "eventNavigation": "사건 내비게이션"
+  },
+  "footer": {
+    "openSource": "whoismilesguo.info는 오픈 소스입니다",
+    "disclaimer": "WiMG는 독립적인 아카이브 사이트입니다. 신중국연방 및 관련 단체와 제휴 관계가 없으며 공식 사이트가 아닙니다."
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "backHome": "연표로 돌아가기"
+  },
+  "timeline": {
+    "all": "전체",
+    "oldestFirst": "오래된 순",
+    "newestFirst": "최신순",
+    "oldestShort": "오래된 순",
+    "newestShort": "최신순",
+    "filter": "카테고리로 필터링"
+  },
+  "about": {
+    "viewTimeline": "전체 연표 보기"
+  },
+  "status": {
+    "loading": "불러오는 중…",
+    "errorTitle": "오류가 발생했습니다",
+    "errorBody": "페이지를 불러오지 못했습니다. 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "backHome": "연표로 돌아가기"
+  }
+}
