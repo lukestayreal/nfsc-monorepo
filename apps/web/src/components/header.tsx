@@ -132,6 +132,9 @@ function useAutoHideHeader() {
 }
 
 export function Header() {
+  // Explicit link params: on a 404 under an unknown /{locale} the URL's
+  // param is not a locale, the shell's is.
+  const locale = useLocale()
   const t = useTranslations('header')
   useAutoHideHeader()
 
@@ -155,7 +158,7 @@ export function Header() {
         className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:px-8"
       >
         <Link
-          from="/$locale"
+          params={{ locale }}
           to="/$locale"
           activeOptions={exactPage}
           className="mr-auto -ml-2 inline-flex h-11 items-center gap-2 px-2 text-base font-bold tracking-tight text-flag-900"
@@ -165,7 +168,7 @@ export function Header() {
         </Link>
         {navigation.map((item) => (
           <Link
-            from="/$locale"
+            params={{ locale }}
             key={item.name}
             to={item.to}
             activeOptions={exactPage}

@@ -7,10 +7,14 @@ import type {
   CATEGORY_QUERY_RESULT,
   FEATURED_POSTS_QUERY_RESULT,
   FEED_POSTS_QUERY_RESULT,
-  POST_QUERY_RESULT,
+  POST_PAGE_QUERY_RESULT,
 } from './types'
 
-export type POST_QUERYResult = POST_QUERY_RESULT
+// The post itself, without the page's neighbour fields.
+export type POST_QUERYResult = Omit<
+  NonNullable<POST_PAGE_QUERY_RESULT>,
+  'relatedCategory' | 'previous' | 'next' | 'related'
+> | null
 export type CATEGORIES_QUERYResult = CATEGORIES_QUERY_RESULT
 export type CATEGORY_QUERYResult = CATEGORY_QUERY_RESULT
 export type FEATURED_POSTS_QUERYResult = FEATURED_POSTS_QUERY_RESULT

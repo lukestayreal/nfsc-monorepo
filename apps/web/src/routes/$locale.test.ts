@@ -30,15 +30,21 @@ describe('$locale params.parse', () => {
     expect(parse({ locale: 'zh' })).toEqual({ locale: 'zh' })
   })
 
-  it('redirects unknown locales to /en', async () => {
-    const { isRedirect } = await import('@tanstack/react-router')
+  it.each(['fr', 'abc', 'EN'])('throws notFound for %s', async (locale) => {
+    const { isNotFound } = await import('@tanstack/react-router')
     let err: unknown
     try {
-      parse({ locale: 'fr' })
+      parse({ locale })
     } catch (e) {
       err = e
     }
-    expect(isRedirect(err)).toBe(true)
-    expect((err as { options: { params: unknown } }).options.params).toEqual({ locale: 'en' })
+    expect(isNotFound(err)).toBe(true)
+  })
+
+  it('head falls back to the default locale for an unknown one', () => {
+    const { meta } = head({ locale: 'fr' })
+    expect(meta?.find((m) => m.property === 'og:url')?.content).toBe(
+      'https://www.example.test/en',
+    )
   })
 })

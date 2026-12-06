@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { legacyRedirect } from './redirects'
+import { canonicalPath, legacyRedirect } from './redirects'
 
 const STUDIO = 'https://studio.example.com'
 
@@ -36,4 +36,35 @@ describe('legacyRedirect', () => {
       expect(legacyRedirect(path, STUDIO)).toBeNull()
     },
   )
+})
+
+describe('canonicalPath', () => {
+  it.each([
+    ['/en/', '/en'],
+    ['/en/about-miles/', '/en/about-miles'],
+    ['/en/post/x//', '/en/post/x'],
+    ['/EN', '/en'],
+    ['/EN/post/x', '/en/post/x'],
+    ['/en-US/post/x', '/en/post/x'],
+    ['/zh-TW', '/zh-hant'],
+    ['/zh-Hant/post/x/', '/zh-hant/post/x'],
+    ['/zh-CN', '/zh'],
+    ['/ja-JP/about-miles', '/ja/about-miles'],
+  ])('%s -> %s', (path, target) => {
+    expect(canonicalPath(path)).toBe(target)
+  })
+
+  it.each([
+    '/',
+    '/en',
+    '/zh-hant/post/x',
+    '/fr/post/x',
+    '/abc',
+    '/robots.txt',
+    '/feed.xml',
+    '/_serverFn/abc',
+    '/assets/index-abc.js',
+  ])('%s is left alone', (path) => {
+    expect(canonicalPath(path)).toBeNull()
+  })
 })

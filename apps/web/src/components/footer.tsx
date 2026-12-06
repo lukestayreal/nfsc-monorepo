@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { BrandMark } from './brand-mark'
 import { exactPage } from '@/lib/link'
+import { useLocale } from '@/i18n/useLocale'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -20,6 +21,9 @@ const linkClass =
 
 export default function Footer() {
   const t = useTranslations()
+  // Explicit, not `from`: on a 404 under an unknown /{locale} the URL's
+  // param is not a locale, the shell's is.
+  const locale = useLocale()
 
   return (
     <footer className="relative mt-16 overflow-hidden bg-night text-white">
@@ -31,7 +35,7 @@ export default function Footer() {
         </span>
         <nav className="flex items-center gap-2" aria-label="Footer">
           <Link
-            from="/$locale"
+            params={{ locale }}
             to="/$locale"
             activeOptions={exactPage}
             className={linkClass}
@@ -39,7 +43,7 @@ export default function Footer() {
             {t('header.home')}
           </Link>
           <Link
-            from="/$locale"
+            params={{ locale }}
             to="/$locale/about-miles"
             activeOptions={exactPage}
             className={linkClass}

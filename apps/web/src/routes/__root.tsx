@@ -12,6 +12,7 @@ import { defaultLocale, isLocale } from '@nfsc/content'
 import { useEffect, type ReactNode } from 'react'
 import { reloadOnceForSkew } from '@/lib/skew'
 import { langTag } from '@/lib/locale'
+import { pageHeaders } from '@/lib/cache'
 import { ogLocaleAlternates } from '@/lib/seo'
 import appCss from '../styles.css?url'
 
@@ -35,6 +36,9 @@ export const Route = createRootRoute({
       },
     ],
   }),
+  // So a 404 the router answers above any leaf (unknown /{locale}) is never
+  // cached; pageHeaders looks at every match.
+  headers: pageHeaders,
   component: () => (
     <RootDocument>
       <Outlet />
