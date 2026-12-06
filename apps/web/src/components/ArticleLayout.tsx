@@ -27,12 +27,16 @@ export function ArticleLayout({
 }: {
   children: React.ReactNode
   post: {
+    language?: string | null
     publishedAt: string | null
     title: string | null
   }
   locale: LocaleEnum
 }) {
   const t = useTranslations('post')
+  // A fallback post (e.g. English on /ja) keeps its own lang.
+  const contentLang =
+    post.language && post.language !== locale ? post.language : undefined
   const router = useRouter()
   const canGoBack = useCanGoBack()
 
@@ -67,13 +71,14 @@ export function ArticleLayout({
               {t('backToTimeline')}
             </Link>
           )}
-          <article>
+          <article lang={contentLang}>
             <header className="flex flex-col">
               <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-flag-950 sm:text-4xl/tight lg:text-5xl/tight">
                 {post?.title}
               </h1>
               <time
                 dateTime={post?.publishedAt ? post?.publishedAt : ''}
+                lang={contentLang && locale}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
                 <span className="h-4 w-0.5 rounded-full bg-star-gradient" />

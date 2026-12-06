@@ -7,6 +7,8 @@ import {
   FEATURED_POSTS_QUERY,
   FEED_POSTS_QUERY,
   GET_OTHERS_POSTS_QUERY,
+  LocaleEnum,
+  fallbackLocale,
   POST_NEIGHBOURS_QUERY,
   POST_QUERY,
   type ALL_POSTS_QUERYResult,
@@ -20,6 +22,7 @@ import {
 } from '@nfsc/content'
 // Server-only module: only referenced inside handlers (stripped from the client).
 import { sanityClient } from './sanity.server'
+import { forLocale } from './hant.server'
 import { cacheRpcResponse } from './rpc-cache.server'
 
 // Typegen marks Sanity asset `media` as `unknown`, which fails TanStack's
@@ -32,7 +35,13 @@ type Serializable<T> = unknown extends T
       ? { [K in keyof T]: Serializable<T[K]> }
       : T
 
-const localeSchema = z.enum(['en', 'zh'])
+const localeSchema = z.enum(LocaleEnum)
+
+// GROQ params: posts without a version in `language` show their `fallback` one.
+const langParams = (locale: LocaleEnum) => ({
+  language: locale,
+  fallback: fallbackLocale(locale),
+})
 const localeInput = z.object({ locale: localeSchema })
 
 export const getTimelineData = createServerFn({ method: 'GET' })
@@ -45,22 +54,22 @@ export const getTimelineData = createServerFn({ method: 'GET' })
       category
         ? sanityClient.fetch<Serializable<CATEGORY_POSTResult>>(CATEGORY_POST, {
             categorySlug: category,
-            language: locale,
+            ...langParams(locale),
           })
         : sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(
             ALL_POSTS_QUERY,
             {
               quantity: 100,
-              language: locale,
+              ...langParams(locale),
             },
           ),
       sanityClient.fetch<Serializable<CATEGORIES_QUERYResult>>(
         CATEGORIES_QUERY,
-        { language: locale },
+        langParams(locale),
       ),
     ])
     cacheRpcResponse()
-    return { posts, categories }
+    return forLocale(locale, { posts, categories })
   })
 
 export const getPostPage = createServerFn({ method: 'GET' })
@@ -71,7 +80,7 @@ export const getPostPage = createServerFn({ method: 'GET' })
       POST_QUERY,
       {
         slug,
-        language: locale,
+        ...langParams(locale),
       },
     )
     if (!post) return null
@@ -83,18 +92,18 @@ export const getPostPage = createServerFn({ method: 'GET' })
       id: post._id,
       publishedAt: post.publishedAt,
       categorySlug,
-      language: locale,
+      ...langParams(locale),
     })
     // Same-category posts not already offered as previous/next.
     const neighbours = new Set([previous?.slug, next?.slug])
     cacheRpcResponse()
-    return {
+    return forLocale(locale, {
       post,
       previous,
       next,
       related: related.filter((p) => !neighbours.has(p.slug)).slice(0, 3),
       relatedCategory: categorySlug,
-    }
+    })
   })
 
 // About page: featured posts (3) and latest posts (5).
@@ -107,22 +116,26 @@ export const getAboutMilesData = createServerFn({ method: 'GET' })
         FEATURED_POSTS_QUERY,
         {
           quantity: 3,
-          language: locale,
+          ...langParams(locale),
         },
       ),
       sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(ALL_POSTS_QUERY, {
         quantity: 5,
-        language: locale,
+        ...langParams(locale),
       }),
     ])
     cacheRpcResponse()
-    return { featuredPosts, posts }
+    return forLocale(locale, { featuredPosts, posts })
   })
 
 export const getFeedPosts = createServerFn({ method: 'GET' })
   .validator(localeInput)
   .handler(async ({ data }) =>
-    sanityClient.fetch<Serializable<FEED_POSTS_QUERYResult>>(FEED_POSTS_QUERY, {
-      language: data.locale,
-    }),
+    forLocale(
+      data.locale,
+      await sanityClient.fetch<Serializable<FEED_POSTS_QUERYResult>>(
+        FEED_POSTS_QUERY,
+        langParams(data.locale),
+      ),
+    ),
   )

@@ -91,6 +91,7 @@ describe('siteHead', () => {
 
 const basePost = {
   _id: '1',
+  language: 'en',
   publishedAt: '2024-03-01T00:00:00Z',
   title: 'Hello',
   mainImage: { _type: 'image' as const },

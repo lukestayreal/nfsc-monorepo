@@ -22,6 +22,7 @@ function Appearance({
   locale,
   slug,
   highlighted,
+  language,
 }: {
   title: string
   description: string
@@ -29,7 +30,10 @@ function Appearance({
   locale: LocaleEnum
   slug: string
   highlighted: boolean
+  /** The post's own language, when it differs from the page (a fallback). */
+  language?: string | null
 }) {
+  const contentLang = language && language !== locale ? language : undefined
   // Many excerpts just repeat the title; show them only when they add something.
   const showDescription = !repeatsTitle(title, description)
   // The year heading and the date above the title already say when.
@@ -39,6 +43,7 @@ function Appearance({
     <Card
       as="article"
       id={slug}
+      lang={contentLang}
       className={clsx(
         '-mx-3 scroll-mt-44 rounded-xl px-3 py-3 transition-colors duration-700',
         highlighted && 'bg-linear-to-r from-star/25 to-star/5 ring-1 ring-star-deep/60',
@@ -50,7 +55,11 @@ function Appearance({
       >
         {shownTitle}
       </Card.Title>
-      <Card.Eyebrow as="time" dateTime={date ?? undefined}>
+      <Card.Eyebrow
+        as="time"
+        dateTime={date ?? undefined}
+        lang={contentLang && locale}
+      >
         {displayMonthDay(locale, date)}
       </Card.Eyebrow>
       {showDescription && <Card.Description>{description}</Card.Description>}
@@ -105,7 +114,11 @@ export default function Timeline({
       <h1 className="sr-only">{title}</h1>
       <div className="relative overflow-hidden bg-night lg:m-4 lg:rounded-2xl lg:shadow-flag">
         <img
-          src={locale === 'en' ? bannerEnImage : bannerZhImage}
+          src={
+            locale === LocaleEnum.zh || locale === LocaleEnum.zhHant
+              ? bannerZhImage
+              : bannerEnImage
+          }
           alt=""
           width={1952}
           height={998}
@@ -159,6 +172,7 @@ export default function Timeline({
                         date={post.publishedAt}
                         locale={locale}
                         highlighted={!!post.slug && post.slug === highlight}
+                        language={post.language}
                       />
                     </li>
                   ))}

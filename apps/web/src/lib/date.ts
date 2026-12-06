@@ -1,6 +1,8 @@
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc'
 import 'dayjs/locale/zh-cn'
+import 'dayjs/locale/zh-tw'
+import 'dayjs/locale/ja'
 import { LocaleEnum } from '@nfsc/content'
 
 dayjs.extend(utc)
@@ -9,21 +11,29 @@ dayjs.extend(utc)
 // visitor's time zone (avoids hydration mismatches near UTC midnight).
 export const siteDate = (date: string | null) => dayjs.utc(date)
 
-export const displayDate = (locale: LocaleEnum, date: string | null) => {
-  if (!date) return locale === 'en' ? 'Invalid date' : '没有日期'
+const DATE_FORMAT: Record<
+  LocaleEnum,
+  { dayjs: string; format: string; monthDay: string; missing: string }
+> = {
+  [LocaleEnum.en]: { dayjs: 'en', format: 'MMMM D, YYYY', monthDay: 'MMM D', missing: 'Invalid date' },
+  [LocaleEnum.zh]: { dayjs: 'zh-cn', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '没有日期' },
+  [LocaleEnum.zhHant]: { dayjs: 'zh-tw', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '沒有日期' },
+  [LocaleEnum.ja]: { dayjs: 'ja', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '日付なし' },
+}
 
-  return siteDate(date)
-    .locale(locale === 'en' ? 'en' : 'zh-cn')
-    .format(locale === 'en' ? 'MMMM D, YYYY' : 'YYYY年M月D日')
+export const displayDate = (locale: LocaleEnum, date: string | null) => {
+  const f = DATE_FORMAT[locale]
+  if (!date) return f.missing
+
+  return siteDate(date).locale(f.dayjs).format(f.format)
 }
 
 // Month and day only, for events listed under their year heading.
 export const displayMonthDay = (locale: LocaleEnum, date: string | null) => {
   if (!date) return displayDate(locale, date)
 
-  return siteDate(date)
-    .locale(locale === 'en' ? 'en' : 'zh-cn')
-    .format(locale === 'en' ? 'MMM D' : 'M月D日')
+  const f = DATE_FORMAT[locale]
+  return siteDate(date).locale(f.dayjs).format(f.monthDay)
 }
 
 const ZH_LEADING_DATE = /^(\d{4})年(\d{1,2})月(\d{1,2})日[\s，,、：:]*/
