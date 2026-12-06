@@ -1,6 +1,12 @@
-import { useParams, useRouter } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+import {
+  useParams,
+  useRouter,
+  type ErrorComponentProps,
+} from '@tanstack/react-router'
 import { defaultLocale, isLocale } from '@nfsc/content'
 import { messages } from '@/i18n/messages'
+import { isVersionSkewError, reloadOnceForSkew } from '@/lib/skew'
 
 // Read messages directly (not useTranslations): these can render above the
 // locale layout's IntlProvider.
@@ -25,9 +31,18 @@ export function RoutePending() {
 }
 
 /** Shown in place of a route whose loader or render threw. */
-export function RouteError() {
+export function RouteError({ error }: ErrorComponentProps) {
   const router = useRouter()
   const { locale, t } = useStatusText()
+  // A tab left open across a deploy calls server functions that no longer
+  // exist: reload once to get the new version instead of showing an error.
+  const skew = isVersionSkewError(error)
+  const [reloading, setReloading] = useState(skew)
+  useEffect(() => {
+    if (skew) setReloading(reloadOnceForSkew())
+  }, [skew])
+  if (reloading) return <RoutePending />
+
   return (
     <div
       role="alert"
