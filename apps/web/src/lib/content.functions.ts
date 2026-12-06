@@ -11,6 +11,7 @@ import {
   fallbackLocale,
   POST_NEIGHBOURS_QUERY,
   POST_QUERY,
+  SITEMAP_POSTS_QUERY,
   type ALL_POSTS_QUERYResult,
   type CATEGORIES_QUERYResult,
   type CATEGORY_POSTResult,
@@ -19,6 +20,7 @@ import {
   type GET_OTHERS_POSTS_QUERYResult,
   type POST_NEIGHBOURS_QUERY_RESULT,
   type POST_QUERYResult,
+  type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'
 // Server-only module: only referenced inside handlers (stripped from the client).
 import { sanityClient } from './sanity.server'
@@ -139,3 +141,9 @@ export const getFeedPosts = createServerFn({ method: 'GET' })
       ),
     ),
   )
+
+// Every post slug and language, for /sitemap.xml (not locale-filtered, no
+// Traditional conversion: only slugs and language codes are used).
+export const getSitemapPosts = createServerFn({ method: 'GET' }).handler(() =>
+  sanityClient.fetch<SITEMAP_POSTS_QUERY_RESULT>(SITEMAP_POSTS_QUERY),
+)

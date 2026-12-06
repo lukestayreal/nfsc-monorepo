@@ -10,3 +10,13 @@ export const messages = {
   [LocaleEnum.zhHant]: zhHant,
   [LocaleEnum.ja]: ja,
 } as const
+
+/** `a.b.c` looked up in the English messages, if it is a string there. */
+export function englishMessage(path: string): string | undefined {
+  let node: unknown = messages[LocaleEnum.en]
+  for (const part of path.split('.')) {
+    if (typeof node !== 'object' || node === null) return undefined
+    node = (node as Record<string, unknown>)[part]
+  }
+  return typeof node === 'string' ? node : undefined
+}

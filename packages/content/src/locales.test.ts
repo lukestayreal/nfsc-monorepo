@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fallbackLocale, isLocale, LocaleEnum } from './locales'
+import { fallbackLocale, isLocale, LocaleEnum, servedLocales } from './locales'
 
 describe('isLocale', () => {
   it.each(['en', 'zh', 'zh-hant', 'ja'])('accepts %s', (v) => {
@@ -18,5 +18,18 @@ describe('fallbackLocale', () => {
     [LocaleEnum.ja, LocaleEnum.en],
   ])('%s -> %s', (l, expected) => {
     expect(fallbackLocale(l)).toBe(expected)
+  })
+})
+
+describe('servedLocales', () => {
+  it('serves every locale when en and zh exist', () => {
+    expect(servedLocales(['en', 'zh'])).toEqual(['en', 'zh', 'zh-hant', 'ja'])
+  })
+  it('serves ja through the en fallback, zh-hant through zh', () => {
+    expect(servedLocales(['en'])).toEqual(['en', 'ja'])
+    expect(servedLocales(['zh'])).toEqual(['zh', 'zh-hant'])
+  })
+  it('serves a ja-only post only in ja', () => {
+    expect(servedLocales(['ja', null])).toEqual(['ja'])
   })
 })

@@ -5,6 +5,7 @@ import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
 import { Prose } from '@/components/Prose'
 import { displayDate } from '@/lib/date'
+import { langTag } from '@/lib/locale'
 import { exactPage } from '@/lib/link'
 
 function ArrowLeftIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -71,14 +72,14 @@ export function ArticleLayout({
               {t('backToTimeline')}
             </Link>
           )}
-          <article lang={contentLang}>
+          <article lang={langTag(contentLang)}>
             <header className="flex flex-col">
               <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-flag-950 sm:text-4xl/tight lg:text-5xl/tight">
                 {post?.title}
               </h1>
               <time
                 dateTime={post?.publishedAt ? post?.publishedAt : ''}
-                lang={contentLang && locale}
+                lang={contentLang && langTag(locale)}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
                 <span className="h-4 w-0.5 rounded-full bg-star-gradient" />

@@ -3,6 +3,7 @@ import { Link, type LinkProps } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { LocaleEnum, locales } from '@nfsc/content'
 import { useLocale } from '@/i18n/useLocale'
+import { langTag, localeCookie } from '@/lib/locale'
 import { BrandMark } from './brand-mark'
 import { exactPage } from '@/lib/link'
 
@@ -80,10 +81,14 @@ function LocaleMenu() {
                   }),
                   search: (prev: unknown) => prev,
                 } as LinkProps)}
-                hrefLang={l}
-                lang={l}
+                hrefLang={langTag(l)}
+                lang={langTag(l)}
                 aria-current={l === locale ? 'true' : undefined}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  // Remembered for `/`, which otherwise follows the browser language.
+                  document.cookie = localeCookie(l)
+                  setOpen(false)
+                }}
                 className="flex h-11 items-center px-4 text-sm text-zinc-700 transition hover:bg-flag-50 hover:text-flag-900 aria-[current=true]:font-semibold aria-[current=true]:text-flag-900"
               >
                 {LANGUAGES[l].name}

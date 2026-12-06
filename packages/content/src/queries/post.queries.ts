@@ -33,9 +33,11 @@ export const ALL_POSTS_QUERY = defineQuery(`*[
   },
 }`)
 
+// `languages`: every language this slug exists in, for hreflang alternates.
 export const POST_QUERY =
   defineQuery(`*[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{
   language,
+  "languages": *[_type == "post" && slug.current == ^.slug.current].language,
   publishedAt,
   title,
   mainImage,
@@ -150,4 +152,13 @@ export const POST_NEIGHBOURS_QUERY = defineQuery(`{
     "slug": slug.current,
     publishedAt,
   },
+}`)
+
+// Every post slug with its language, for /sitemap.xml.
+export const SITEMAP_POSTS_QUERY = defineQuery(`*[
+  _type == "post" && defined(slug.current) && defined(language)
+]{
+  "slug": slug.current,
+  language,
+  _updatedAt
 }`)

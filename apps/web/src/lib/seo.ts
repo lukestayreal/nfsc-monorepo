@@ -1,9 +1,16 @@
-import { LocaleEnum, type POST_QUERYResult } from '@nfsc/content'
+import {
+  LocaleEnum,
+  locales,
+  servedLocales,
+  type POST_QUERYResult,
+} from '@nfsc/content'
 import { messages } from '@/i18n/messages'
 import { shareImageUrl } from './image'
+import { langTag } from './locale'
 import { absoluteUrl, SITE_URL } from './site'
 
 export type MetaTag = Record<string, string>
+export type LinkTag = { rel: string; href: string; hrefLang?: string }
 
 const keywords = [
   'miles guo',
@@ -104,7 +111,7 @@ export function postHead(
   post: NonNullable<POST_QUERYResult>,
   locale: LocaleEnum,
   path: string,
-): { meta: MetaTag[] } {
+): { meta: MetaTag[]; links: LinkTag[] } {
   const title = post.title ? post.title : 'Post not found'
   const description = post.excerpt
     ? post.excerpt
@@ -129,5 +136,37 @@ export function postHead(
         ? imageMeta(shareImageUrl(post.mainImage), post.mainImage.alt || title)
         : []),
     ],
+    links: pageLinks(
+      locale,
+      path.slice(`/${locale}`.length),
+      servedLocales(post.languages),
+    ),
   }
+}
+
+/**
+ * canonical + hreflang alternates for one page. `rest` is the path after the
+ * locale ('' for the home page). Only leaf routes emit these: TanStack
+ * concatenates links from every matched route, so a parent's would duplicate.
+ *
+ * x-default: the home page's is `/`, which redirects by language; other pages
+ * point at English when it serves them.
+ */
+export function pageLinks(
+  locale: LocaleEnum,
+  rest: string,
+  served: readonly LocaleEnum[] = locales,
+): LinkTag[] {
+  const href = (l: LocaleEnum) => absoluteUrl(`/${l}${rest}`)
+  const xDefault =
+    rest === ''
+      ? absoluteUrl('/')
+      : served.includes(LocaleEnum.en)
+        ? href(LocaleEnum.en)
+        : undefined
+  return [
+    { rel: 'canonical', href: href(locale) },
+    ...served.map((l) => ({ rel: 'alternate', hrefLang: langTag(l), href: href(l) })),
+    ...(xDefault ? [{ rel: 'alternate', hrefLang: 'x-default', href: xDefault }] : []),
+  ]
 }

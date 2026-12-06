@@ -31,3 +31,12 @@ export const fallbackLocale = (locale: LocaleEnum): LocaleEnum => {
       return locale
   }
 }
+
+/**
+ * Locales whose /{locale}/post/{slug} page serves a post, given the languages
+ * the post exists in: its own language, or its fallback's.
+ */
+export const servedLocales = (languages: readonly (string | null)[]) =>
+  locales.filter(
+    (l) => languages.includes(l) || languages.includes(fallbackLocale(l)),
+  )
