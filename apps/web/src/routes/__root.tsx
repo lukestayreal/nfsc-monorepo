@@ -9,7 +9,8 @@ import {
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { defaultLocale, isLocale } from '@nfsc/content'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
+import { reloadOnceForSkew } from '@/lib/skew'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -39,8 +40,23 @@ export const Route = createRootRoute({
   ),
 })
 
+/**
+ * Vite fires this when a lazily loaded chunk fails to load, typically because
+ * a deploy replaced it while this tab was open. Reload once to the new version.
+ */
+function useReloadOnStaleChunk() {
+  useEffect(() => {
+    const onPreloadError = (event: Event) => {
+      if (reloadOnceForSkew()) event.preventDefault()
+    }
+    window.addEventListener('vite:preloadError', onPreloadError)
+    return () => window.removeEventListener('vite:preloadError', onPreloadError)
+  }, [])
+}
+
 function RootDocument({ children }: { children: ReactNode }) {
   const { locale } = useParams({ strict: false })
+  useReloadOnStaleChunk()
   return (
     <html
       lang={isLocale(locale) ? locale : defaultLocale}
