@@ -168,7 +168,7 @@ export function Header() {
             key={item.name}
             to={item.to}
             activeOptions={exactPage}
-            className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition hover:text-flag-900 data-[status=active]:text-flag-900 data-[status=active]:underline data-[status=active]:decoration-star-deep data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
+            className="inline-flex h-11 items-center whitespace-nowrap px-2 text-sm font-medium text-zinc-600 transition hover:text-flag-900 data-[status=active]:text-flag-900 data-[status=active]:underline data-[status=active]:decoration-star-deep data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
           >
             {item.name}
           </Link>
