@@ -13,7 +13,7 @@
         "VITE_SANITY_PROJECT_ID",
         "VITE_SANITY_DATASET",
         "VITE_SANITY_API_VERSION",
-        "SITE_URL",
+        "VITE_SITE_URL",
         "STUDIO_URL"
       ]
     },
@@ -35,7 +35,7 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "env": ["VITE_SANITY_PROJECT_ID", "VITE_SANITY_DATASET", "VITE_SANITY_API_VERSION", "SITE_URL", "STUDIO_URL", "TZ"]
+      "env": ["VITE_SANITY_PROJECT_ID", "VITE_SANITY_DATASET", "VITE_SANITY_API_VERSION", "VITE_SITE_URL", "STUDIO_URL", "TZ"]
     },
     "dev": {
       "cache": false,
