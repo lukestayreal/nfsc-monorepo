@@ -3,8 +3,8 @@ import { useLocation } from '@tanstack/react-router'
 import clsx from 'clsx'
 import { useTranslations } from 'use-intl'
 import type {
-  ALL_POSTS_QUERYResult,
-  CATEGORIES_QUERYResult,
+  ALL_POSTS_QUERY_RESULT,
+  CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
 import { LocaleEnum } from '@nfsc/content'
 import bannerEnImage from '@/images/banner-en.webp'
@@ -75,10 +75,10 @@ export default function Timeline({
   categories,
   category,
 }: {
-  posts: ALL_POSTS_QUERYResult
+  posts: ALL_POSTS_QUERY_RESULT
   locale: LocaleEnum
   order: 'asc' | 'desc'
-  categories: CATEGORIES_QUERYResult
+  categories: CATEGORIES_QUERY_RESULT
   category: string | undefined
 }) {
   const t = useTranslations()

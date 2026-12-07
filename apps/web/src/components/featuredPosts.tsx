@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import type { FEATURED_POSTS_QUERYResult, LocaleEnum } from '@nfsc/content'
+import type { FEATURED_POSTS_QUERY_RESULT, LocaleEnum } from '@nfsc/content'
 import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 
@@ -7,7 +7,7 @@ export default function FeaturedPosts({
   featuredPosts,
   locale,
 }: {
-  featuredPosts: FEATURED_POSTS_QUERYResult
+  featuredPosts: FEATURED_POSTS_QUERY_RESULT
   locale: LocaleEnum
 }) {
   if (featuredPosts?.length === 0) {

@@ -72,19 +72,17 @@ function NotFoundContent() {
   const t = useTranslations('notFound')
   const locale = useLocale()
   return (
-    <>
-      <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
-        <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
-        <ButtonLink
-          to="/$locale"
-          params={{ locale }}
-          activeOptions={exactPage}
-          className="mt-8"
-        >
-          {t('backHome')}
-        </ButtonLink>
-      </div>
-    </>
+    <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
+      <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
+      <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
+      <ButtonLink
+        to="/$locale"
+        params={{ locale }}
+        activeOptions={exactPage}
+        className="mt-8"
+      >
+        {t('backHome')}
+      </ButtonLink>
+    </div>
   )
 }

@@ -2,7 +2,7 @@ import {
   LocaleEnum,
   locales,
   servedLocales,
-  type POST_QUERYResult,
+  type POST_PAGE_QUERY_RESULT,
 } from '@nfsc/content'
 import { messages } from '@/i18n/messages'
 import { shareImageUrl } from './image'
@@ -11,6 +11,12 @@ import { absoluteUrl, SITE_URL } from './site'
 
 export type MetaTag = Record<string, string>
 export type LinkTag = { rel: string; href: string; hrefLang?: string }
+
+// The post itself, without the page's neighbour fields.
+type Post = Omit<
+  NonNullable<POST_PAGE_QUERY_RESULT>,
+  'previous' | 'next' | 'related' | 'relatedCategory'
+>
 
 const keywords = [
   'miles guo',
@@ -126,7 +132,7 @@ export const notFoundHead = (locale: LocaleEnum) => ({
 })
 
 export function postHead(
-  post: NonNullable<POST_QUERYResult>,
+  post: Post,
   locale: LocaleEnum,
   path: string,
 ): { meta: MetaTag[]; links: LinkTag[] } {

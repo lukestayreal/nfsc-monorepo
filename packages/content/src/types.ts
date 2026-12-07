@@ -398,14 +398,6 @@ export type AllSanitySchemaTypes =
   | Geopoint;
 
 // Source: src/queries/category.queries.ts
-// Variable: CATEGORY_QUERY
-// Query: *[_type=='category' && slug.current == $slug][0]{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug":slug.current  }
-export type CATEGORY_QUERY_RESULT = {
-  title: string | null;
-  slug: string | null;
-} | null;
-
-// Source: src/queries/category.queries.ts
 // Variable: CATEGORIES_QUERY
 // Query: *[_type=='category']|order(title asc){    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug":slug.current  }
 export type CATEGORIES_QUERY_RESULT = Array<{

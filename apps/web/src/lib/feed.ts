@@ -1,6 +1,6 @@
 import {
   defaultLocale,
-  type FEED_POSTS_QUERYResult,
+  type FEED_POSTS_QUERY_RESULT,
   type LocaleEnum,
 } from '@nfsc/content'
 import { messages } from '@/i18n/messages'
@@ -14,7 +14,7 @@ const rfc822 = (iso: string) => {
 }
 
 export function buildFeed(
-  posts: FEED_POSTS_QUERYResult,
+  posts: FEED_POSTS_QUERY_RESULT,
   locale: LocaleEnum,
 ): string {
   const m = messages[locale]
