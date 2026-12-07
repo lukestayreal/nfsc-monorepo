@@ -1,0 +1,60 @@
+{
+  "homePage": {
+    "title": "¿Quién es Miles Guo?",
+    "readMore": "Leer más",
+    "subtitle": "Hola, {firstName}"
+  },
+  "metadata": {
+    "description": "Miles Guo es un destacado empresario y activista político chino, conocido por denunciar la corrupción y las violaciones de derechos humanos dentro del Gobierno chino."
+  },
+  "header": {
+    "home": "Cronología",
+    "aboutMilesGuo": "Sobre Miles",
+    "aboutUs": "Quiénes somos",
+    "menu": "Menú",
+    "navigation": "Navegación",
+    "switchLanguage": "Cambiar idioma"
+  },
+  "category": {
+    "allCategories": "Todas las categorías",
+    "noPosts": "No se encontraron publicaciones",
+    "noPostsDescription": "Todavía no hay publicaciones en esta categoría."
+  },
+  "post": {
+    "readMore": "Leer más",
+    "back": "Volver",
+    "backToTimeline": "Volver a la cronología",
+    "previous": "Evento anterior",
+    "next": "Evento siguiente",
+    "viewInTimeline": "Ver en la cronología",
+    "moreInCategory": "Más en esta categoría",
+    "seeAll": "Ver todo",
+    "eventNavigation": "Navegación entre eventos"
+  },
+  "footer": {
+    "openSource": "whoismilesguo.info es de código abierto",
+    "disclaimer": "WiMG es un archivo independiente. No está afiliado al Nuevo Estado Federal de China ni a organizaciones relacionadas, ni es un sitio oficial de ellos."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "backHome": "Volver a la cronología"
+  },
+  "timeline": {
+    "all": "Todo",
+    "oldestFirst": "Más antiguos primero",
+    "newestFirst": "Más recientes primero",
+    "oldestShort": "Antiguos",
+    "newestShort": "Recientes",
+    "filter": "Filtrar por categoría"
+  },
+  "about": {
+    "viewTimeline": "Ver la cronología completa"
+  },
+  "status": {
+    "loading": "Cargando…",
+    "errorTitle": "Algo salió mal",
+    "errorBody": "No se pudo cargar esta página. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "backHome": "Volver a la cronología"
+  }
+}

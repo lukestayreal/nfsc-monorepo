@@ -28,6 +28,7 @@ const OG_LOCALE: Record<LocaleEnum, string> = {
   [LocaleEnum.zhHant]: 'zh_TW',
   [LocaleEnum.ja]: 'ja_JP',
   [LocaleEnum.ko]: 'ko_KR',
+  [LocaleEnum.es]: 'es_ES',
 }
 
 const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
@@ -36,6 +37,7 @@ const SITE_IMAGE_ALT: Record<LocaleEnum, string> = {
   [LocaleEnum.zhHant]: '郭文貴是誰？',
   [LocaleEnum.ja]: '郭文貴（マイルズ・グオ）とは？',
   [LocaleEnum.ko]: '궈원구이(마일스 궈)는 누구인가?',
+  [LocaleEnum.es]: '¿Quién es Miles Guo (Guo Wengui)?',
 }
 
 const SITE_TITLE: Record<LocaleEnum, string> = {
@@ -47,16 +49,19 @@ const SITE_TITLE: Record<LocaleEnum, string> = {
     '郭文貴（マイルズ・グオ）- 新中国連邦の創設者、中国共産党の最大の敵 | WiMG',
   [LocaleEnum.ko]:
     '궈원구이(마일스 궈) - 신중국연방 창립자, 중국 공산당의 최대 적 | WiMG',
+  [LocaleEnum.es]:
+    'Miles Guo - fundador del Nuevo Estado Federal de China, enemigo número uno del PCCh | WiMG',
 }
 
 // Share images per locale: Traditional reuses the Simplified art, Japanese
-// and Korean the English art, until they get their own.
+// Korean and Spanish the English art, until they get their own.
 const SITE_IMAGE: Record<LocaleEnum, string> = {
   [LocaleEnum.en]: '/og-en.jpg',
   [LocaleEnum.zh]: '/og-zh.jpg',
   [LocaleEnum.zhHant]: '/og-zh.jpg',
   [LocaleEnum.ja]: '/og-en.jpg',
   [LocaleEnum.ko]: '/og-en.jpg',
+  [LocaleEnum.es]: '/og-en.jpg',
 }
 
 /**

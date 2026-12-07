@@ -13,6 +13,7 @@ const LANGUAGES: Record<LocaleEnum, { short: string; name: string }> = {
   [LocaleEnum.zhHant]: { short: '繁', name: '繁體中文' },
   [LocaleEnum.ja]: { short: '日', name: '日本語' },
   [LocaleEnum.ko]: { short: '한', name: '한국어' },
+  [LocaleEnum.es]: { short: 'ES', name: 'Español' },
 }
 
 function LocaleMenu() {
