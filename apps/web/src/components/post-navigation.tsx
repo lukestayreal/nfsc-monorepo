@@ -5,7 +5,7 @@ import type { LocaleEnum } from '@nfsc/content'
 import { displayDate } from '@/lib/date'
 import { exactPage } from '@/lib/link'
 
-export type BriefPost = {
+type BriefPost = {
   slug: string | null
   title: string | null
   publishedAt: string | null

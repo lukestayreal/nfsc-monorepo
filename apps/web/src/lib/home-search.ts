@@ -1,10 +1,10 @@
 // Plain TypeScript, no zod: this runs in the client entry (the home route's
 // validateSearch is never code-split), and zod alone was ~40% of that bundle.
 
-export type HomeOrder = 'asc' | 'desc'
+type HomeOrder = 'asc' | 'desc'
 
 /** What links may pass as the home page's search (and what the route yields). */
-export type HomeSearchInput = {
+type HomeSearchInput = {
   category?: string
   order?: HomeOrder
 }

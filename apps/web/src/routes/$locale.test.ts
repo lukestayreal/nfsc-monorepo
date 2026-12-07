@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/image', () => ({
-  urlFor: () => ({ url: () => 'https://cdn.example/x.jpg' }),
   imageUrl: () => 'https://cdn.example/x.jpg',
   shareImageUrl: () => 'https://cdn.example/share.jpg',
 }))

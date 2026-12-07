@@ -11,7 +11,7 @@ import {
 // With this published or draft _id
 // Or this schema type
 // With the same slug and language
-export async function isUniqueOtherThanLanguage(
+async function isUniqueOtherThanLanguage(
   slug: string,
   context: SlugValidationContext,
 ) {

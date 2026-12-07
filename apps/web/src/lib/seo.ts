@@ -9,8 +9,8 @@ import { shareImageUrl } from './image'
 import { langTag } from './locale'
 import { absoluteUrl, SITE_URL } from './site'
 
-export type MetaTag = Record<string, string>
-export type LinkTag = { rel: string; href: string; hrefLang?: string }
+type MetaTag = Record<string, string>
+type LinkTag = { rel: string; href: string; hrefLang?: string }
 
 // The post itself, without the page's neighbour fields.
 type Post = Omit<

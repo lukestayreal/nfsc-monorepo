@@ -8,7 +8,7 @@ const builder = createImageUrlBuilder({
   dataset: import.meta.env.VITE_SANITY_DATASET as string,
 })
 
-export const urlFor = (source: SanityImageSource) => builder.image(source)
+const urlFor = (source: SanityImageSource) => builder.image(source)
 
 // Resized, format-negotiated Sanity image URL. `w` should be ~2x the CSS
 // display width. Share images use shareImageUrl instead.
