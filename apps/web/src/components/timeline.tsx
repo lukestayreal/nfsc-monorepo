@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import clsx from 'clsx'
 import { useTranslations } from 'use-intl'
 import type {
@@ -12,7 +12,6 @@ import bannerZhImage from '@/images/banner-zh.webp'
 import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
 import { langTag } from '@/lib/locale'
-import { Card } from './Card'
 import Container from './container'
 import { CategoryBar } from './category-bar'
 
@@ -41,30 +40,51 @@ function Appearance({
   const shownTitle = stripLeadingDate(title, date)
 
   return (
-    <Card
-      as="article"
+    <article
       id={slug}
       lang={langTag(contentLang)}
       className={clsx(
-        '-mx-3 scroll-mt-44 rounded-xl px-3 py-3 transition-colors duration-700',
+        'group relative -mx-3 flex scroll-mt-44 flex-col items-start rounded-xl px-3 py-3 transition-colors duration-700',
         highlighted && 'bg-linear-to-r from-star/25 to-star/5 ring-1 ring-star-deep/60',
       )}
     >
-      <Card.Title
-        as="h3"
-        link={{ slug }}
-      >
-        {shownTitle}
-      </Card.Title>
-      <Card.Eyebrow
-        as="time"
+      <h3 className="w-full text-base/7 font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-flag-900">
+        {/* Hover wash; the link's overlay span makes the whole card clickable. */}
+        <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-linear-to-r from-flag-50 to-flag-50/0 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
+        <Link from="/$locale" to="/$locale/post/$slug" params={{ slug }}>
+          <span className="absolute -inset-x-4 -inset-y-3 z-20 sm:-inset-x-6 sm:rounded-2xl" />
+          <span className="relative z-10 flex items-start justify-between gap-3">
+            <span>{shownTitle}</span>
+            <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-flag-900" />
+          </span>
+        </Link>
+      </h3>
+      <time
         dateTime={date ?? undefined}
         lang={contentLang && langTag(locale)}
+        className="relative z-10 order-first mb-1 flex items-center text-sm text-zinc-500"
       >
         {displayMonthDay(locale, date)}
-      </Card.Eyebrow>
-      {showDescription && <Card.Description>{description}</Card.Description>}
-    </Card>
+      </time>
+      {showDescription && (
+        <p className="relative z-10 mt-1.5 line-clamp-3 text-sm/6 text-zinc-600">
+          {description}
+        </p>
+      )}
+    </article>
+  )
+}
+
+function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M6.75 5.75 9.25 8l-2.5 2.25"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 
