@@ -4,6 +4,7 @@ import 'dayjs/locale/zh-cn'
 import 'dayjs/locale/zh-tw'
 import 'dayjs/locale/ja'
 import 'dayjs/locale/ko'
+import 'dayjs/locale/es'
 import { LocaleEnum } from '@nfsc/content'
 
 dayjs.extend(utc)
@@ -21,6 +22,7 @@ const DATE_FORMAT: Record<
   [LocaleEnum.zhHant]: { dayjs: 'zh-tw', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '沒有日期' },
   [LocaleEnum.ja]: { dayjs: 'ja', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '日付なし' },
   [LocaleEnum.ko]: { dayjs: 'ko', format: 'YYYY년 M월 D일', monthDay: 'M월 D일', missing: '날짜 없음' },
+  [LocaleEnum.es]: { dayjs: 'es', format: 'D [de] MMMM [de] YYYY', monthDay: 'D MMM', missing: 'Sin fecha' },
 }
 
 export const displayDate = (locale: LocaleEnum, date: string | null) => {

@@ -16,6 +16,9 @@ describe('displayDate (UTC)', () => {
     expect(displayDate(LocaleEnum.ko, '2024-03-01T02:00:00Z')).toBe(
       '2024년 3월 1일',
     )
+    expect(displayDate(LocaleEnum.es, '2024-03-01T02:00:00Z')).toBe(
+      '1 de marzo de 2024',
+    )
   })
   it('siteDate year is the UTC year', () => {
     expect(siteDate('2024-01-01T02:00:00Z').year()).toBe(2024)
@@ -25,6 +28,7 @@ describe('displayDate (UTC)', () => {
     expect(displayDate(LocaleEnum.zhHant, null)).toBe('沒有日期')
     expect(displayDate(LocaleEnum.ja, null)).toBe('日付なし')
     expect(displayDate(LocaleEnum.ko, null)).toBe('날짜 없음')
+    expect(displayDate(LocaleEnum.es, null)).toBe('Sin fecha')
   })
 })
 
