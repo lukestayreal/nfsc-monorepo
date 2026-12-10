@@ -124,12 +124,12 @@ describe('page titles', () => {
   })
 
   it.each([
-    [LocaleEnum.en, 'About Miles | WiMG', 'Page not found | WiMG'],
-    [LocaleEnum.zh, '关于文贵 | WiMG', '页面不存在 | WiMG'],
-    [LocaleEnum.zhHant, '關於文貴 | WiMG', '頁面不存在 | WiMG'],
-    [LocaleEnum.ja, '郭文貴とは | WiMG', 'ページが見つかりません | WiMG'],
-    [LocaleEnum.ko, '궈원구이 소개 | WiMG', '페이지를 찾을 수 없습니다 | WiMG'],
-    [LocaleEnum.es, 'Sobre Miles | WiMG', 'Página no encontrada | WiMG'],
+    [LocaleEnum.en, 'About Mr. Guo | WiMG', 'Page not found | WiMG'],
+    [LocaleEnum.zh, '关于文贵先生 | WiMG', '页面不存在 | WiMG'],
+    [LocaleEnum.zhHant, '關於文貴先生 | WiMG', '頁面不存在 | WiMG'],
+    [LocaleEnum.ja, '郭氏について | WiMG', 'ページが見つかりません | WiMG'],
+    [LocaleEnum.ko, '궈원구이 씨 소개 | WiMG', '페이지를 찾을 수 없습니다 | WiMG'],
+    [LocaleEnum.es, 'Sobre el Sr. Guo | WiMG', 'Página no encontrada | WiMG'],
   ])('%s: about and 404 titles', (locale, about, notFound) => {
     expect(aboutTitle(locale)).toBe(about)
     expect(notFoundTitle(locale)).toBe(notFound)
