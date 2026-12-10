@@ -7,8 +7,6 @@ import type {
   CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
 import { LocaleEnum } from '@nfsc/content'
-import bannerEnImage from '@/images/banner-en.webp'
-import bannerZhImage from '@/images/banner-zh.webp'
 import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
 import { langTag } from '@/lib/locale'
@@ -126,28 +124,9 @@ export default function Timeline({
 
   return (
     <div className="bg-white [--filter-h:57px]">
-      {/* The banner art carries the title; on phones crop it to a short strip. */}
+      {/* No hero: the page opens straight on the timeline. */}
       <h1 className="sr-only">{title}</h1>
-      <div className="relative overflow-hidden bg-night lg:m-4 lg:rounded-2xl lg:shadow-flag">
-        <img
-          src={
-            locale === LocaleEnum.zh || locale === LocaleEnum.zhHant
-              ? bannerZhImage
-              : bannerEnImage
-          }
-          alt=""
-          width={1952}
-          height={998}
-          fetchPriority="high"
-          className="h-36 w-full object-cover sm:h-auto"
-        />
-        {/* Pull the banner's purple toward the flag's night blue. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-t from-flag-950/70 via-flag-900/25 to-flag-700/10 mix-blend-multiply"
-        />
-      </div>
-      <Container className="mt-2 sm:mt-6">
+      <Container className="pt-4 sm:pt-8">
         <CategoryBar categories={categories} active={category} order={order} />
         {postsGroupByYear.length === 0 ? (
           <p className="py-16 text-center text-sm text-zinc-500">{empty}</p>
