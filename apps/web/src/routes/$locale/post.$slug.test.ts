@@ -6,7 +6,6 @@ vi.mock('@/lib/content.functions', () => ({
   getPostPage: (...args: unknown[]) => getPostPage(...args),
 }))
 vi.mock('@/lib/image', () => ({
-  urlFor: () => ({ url: () => 'https://cdn.example/x.jpg' }),
   imageUrl: () => 'https://cdn.example/x.jpg',
   shareImageUrl: () => 'https://cdn.example/share.jpg',
 }))

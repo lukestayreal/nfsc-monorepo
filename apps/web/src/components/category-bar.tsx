@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { ArrowDownUp } from 'lucide-react'
 import { useTranslations } from 'use-intl'
-import type { CATEGORIES_QUERYResult } from '@nfsc/content'
+import type { CATEGORIES_QUERY_RESULT } from '@nfsc/content'
 
 // 44px tap area around a 36px pill.
 const chipLink = 'group inline-flex h-11 flex-none items-center'
@@ -22,7 +22,7 @@ export function CategoryBar({
   active,
   order,
 }: {
-  categories: CATEGORIES_QUERYResult
+  categories: CATEGORIES_QUERY_RESULT
   active: string | undefined
   order: 'asc' | 'desc'
 }) {

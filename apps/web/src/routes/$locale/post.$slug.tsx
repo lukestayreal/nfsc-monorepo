@@ -33,29 +33,30 @@ function PostPage() {
   const { post, previous, next, related, relatedCategory } =
     Route.useLoaderData()
 
-  const mainImageSize = imageDimensions(post?.mainImage)
+  const { author, categories, mainImage } = post
+  const mainImageSize = imageDimensions(mainImage)
   // Many posts have a one-line body identical to the title; don't repeat it.
   const showBody = !repeatsTitle(post.title, post.body)
 
   return (
     <ArticleLayout post={post} locale={locale}>
-      {(post?.author || (post?.categories?.length ?? 0) > 0) && (
+      {(author || (categories?.length ?? 0) > 0) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {post?.author && (
+          {author && (
             <div className="flex items-center gap-2 text-sm text-zinc-700">
-              {post?.author?.image && (
+              {author.image && (
                 <img
-                  src={imageUrl(post?.author?.image, 64)}
+                  src={imageUrl(author.image, 64)}
                   alt=""
                   width={24}
                   height={24}
                   className="size-6 rounded-full object-cover"
                 />
               )}
-              {post?.author?.name}
+              {author.name}
             </div>
           )}
-          {post?.categories?.map((category) => (
+          {categories?.map((category) => (
             <Link
               from="/$locale/post/$slug"
               key={category?.slug}
@@ -68,10 +69,10 @@ function PostPage() {
           ))}
         </div>
       )}
-      {post?.mainImage && (
+      {mainImage && (
         <img
-          src={imageUrl(post.mainImage, 1280)}
-          srcSet={imageSrcSet(post.mainImage, [640, 960, 1280])}
+          src={imageUrl(mainImage, 1280)}
+          srcSet={imageSrcSet(mainImage, [640, 960, 1280])}
           sizes="(min-width: 768px) 672px, calc(100vw - 2rem)"
           width={mainImageSize?.width ?? 1280}
           height={mainImageSize?.height ?? 720}

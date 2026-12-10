@@ -7,3 +7,9 @@
  * (`/en?category=x` is still the timeline).
  */
 export const exactPage = { exact: true, includeSearch: false } as const
+
+/** Site navigation, in the header and the footer. `label` is a `header.*` message. */
+export const NAV_LINKS = [
+  { to: '/$locale', label: 'home' },
+  { to: '/$locale/about-miles', label: 'aboutMilesGuo' },
+] as const

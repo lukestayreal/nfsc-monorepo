@@ -20,6 +20,10 @@ export const locales: LocaleEnum[] = [
 export const isLocale = (v: unknown): v is LocaleEnum =>
   typeof v === 'string' && (locales as string[]).includes(v)
 
+/** `v` if it is a supported locale, else the default one. */
+export const toLocale = (v: unknown): LocaleEnum =>
+  isLocale(v) ? v : defaultLocale
+
 /**
  * Locale whose content is shown when a document has no version in `locale`.
  * Traditional falls back to Simplified (then converted to Traditional) and

@@ -4,7 +4,6 @@ import { ogLocaleAlternates, pageLinks, postHead, siteHead } from './seo'
 import { SITE_URL } from './site'
 
 vi.mock('./image', () => ({
-  urlFor: () => ({ url: () => 'https://cdn.example/main.jpg' }),
   shareImageUrl: () => 'https://cdn.example/share.jpg',
 }))
 
