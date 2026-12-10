@@ -123,6 +123,46 @@
   }
 }
 
+/* Scroll-driven motion: progressive enhancement, off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Timeline cards fade up as they enter the viewport. */
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        translate: 0 12px;
+      }
+    }
+  }
+}
+/* Thin bar under the header that fills as the article is read. */
+.reading-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 2px;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--color-tone-400), var(--color-tone-900));
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes reading-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 /* Article body. No @tailwindcss/typography: these few rules are all the
    markdown bodies need. CJK text gets a looser line height. */
 @layer components {
