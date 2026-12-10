@@ -14,7 +14,7 @@
   },
   "header": {
     "home": "时间线",
-    "aboutMilesGuo": "关于文贵",
+    "aboutMilesGuo": "关于文贵先生",
     "aboutUs": "关于WiMG",
     "menu": "菜单",
     "navigation": "导航",
@@ -34,7 +34,8 @@
     "viewInTimeline": "在时间线中查看",
     "moreInCategory": "同分类更多",
     "seeAll": "全部",
-    "eventNavigation": "事件导航"
+    "eventNavigation": "事件导航",
+    "fallbackNotice": "此事件暂无简体中文版本，现显示{language}版本。"
   },
   "footer": {
     "openSource": "whoismilesguo.info 是开源项目",
@@ -48,9 +49,8 @@
     "all": "全部",
     "oldestFirst": "最早在前",
     "newestFirst": "最新在前",
-    "oldestShort": "最早",
-    "newestShort": "最新",
     "filter": "按分类筛选",
+    "fallbackNotice": "许多事件暂无简体中文版本，以{language}显示。",
     "yearCount": "{count} 条",
     "jumpToYear": "跳转到年份"
   },

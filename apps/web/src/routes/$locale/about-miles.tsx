@@ -7,7 +7,7 @@ import FeaturedPosts from '@/components/featuredPosts'
 import { PostList } from '@/components/post-list'
 import { getAboutMilesData } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
-import { pageLinks, siteHead } from '@/lib/seo'
+import { aboutTitle, pageLinks, siteHead } from '@/lib/seo'
 import { exactPage } from '@/lib/link'
 
 export const Route = createFileRoute('/$locale/about-miles')({
@@ -16,7 +16,11 @@ export const Route = createFileRoute('/$locale/about-miles')({
       data: { locale: params.locale },
     }),
   head: ({ params }) => ({
-    ...siteHead(params.locale, `/${params.locale}/about-miles`),
+    ...siteHead(
+      params.locale,
+      `/${params.locale}/about-miles`,
+      aboutTitle(params.locale),
+    ),
     links: pageLinks(params.locale, '/about-miles'),
   }),
   headers: pageHeaders,

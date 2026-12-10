@@ -14,7 +14,7 @@
   },
   "header": {
     "home": "연표",
-    "aboutMilesGuo": "궈원구이 소개",
+    "aboutMilesGuo": "궈원구이 씨 소개",
     "aboutUs": "WiMG 소개",
     "menu": "메뉴",
     "navigation": "내비게이션",
@@ -34,7 +34,8 @@
     "viewInTimeline": "연표에서 보기",
     "moreInCategory": "같은 카테고리의 글",
     "seeAll": "모두 보기",
-    "eventNavigation": "사건 내비게이션"
+    "eventNavigation": "사건 내비게이션",
+    "fallbackNotice": "이 사건은 아직 한국어로 제공되지 않아 {language} 버전을 표시합니다."
   },
   "footer": {
     "openSource": "whoismilesguo.info는 오픈 소스입니다",
@@ -48,9 +49,8 @@
     "all": "전체",
     "oldestFirst": "오래된 순",
     "newestFirst": "최신순",
-    "oldestShort": "오래된 순",
-    "newestShort": "최신순",
     "filter": "카테고리로 필터링",
+    "fallbackNotice": "많은 사건이 아직 한국어로 제공되지 않아 {language}로 표시됩니다.",
     "yearCount": "{count}건",
     "jumpToYear": "연도로 이동"
   },
