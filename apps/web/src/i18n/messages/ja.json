@@ -36,7 +36,7 @@
     "seeAll": "すべて見る",
     "eventNavigation": "出来事のナビゲーション",
     "fallbackNotice": "この出来事はまだ日本語版がありません。{language}版を表示しています。",
-    "supportingSources": "関連する裏付け"
+    "supportingSources": "裏付け資料"
   },
   "footer": {
     "openSource": "whoismilesguo.info はオープンソースです",
