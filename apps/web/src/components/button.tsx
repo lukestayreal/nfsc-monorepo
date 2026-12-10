@@ -4,9 +4,9 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react'
 
 const variantStyles = {
   primary:
-    'bg-sheen font-semibold text-white shadow-flag hover:brightness-125 active:brightness-100 active:text-white/70',
+    'bg-sheen font-semibold text-white shadow-card hover:brightness-125 active:brightness-100 active:text-white/70',
   secondary:
-    'bg-flag-50 font-medium text-flag-900 hover:bg-flag-100 active:bg-flag-100 active:text-flag-900/60',
+    'bg-tone-50 font-medium text-tone-900 hover:bg-tone-100 active:bg-tone-100 active:text-tone-900/60',
 }
 
 type ButtonAnchorProps = ComponentPropsWithoutRef<'a'> & {

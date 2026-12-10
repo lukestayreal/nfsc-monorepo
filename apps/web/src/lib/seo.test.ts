@@ -1,6 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { ogLocaleAlternates, pageLinks, postHead, siteHead } from './seo'
+import {
+  aboutTitle,
+  notFoundHead,
+  notFoundTitle,
+  ogLocaleAlternates,
+  pageLinks,
+  postHead,
+  siteHead,
+} from './seo'
 import { SITE_URL } from './site'
 
 vi.mock('./image', () => ({
@@ -102,6 +110,39 @@ const basePost = {
     { title: 'B', slug: 'b' },
   ],
 }
+
+describe('page titles', () => {
+  it('siteHead keeps <title>, og:title and twitter:title in step', () => {
+    const { meta } = siteHead(LocaleEnum.en, '/en/about-miles', 'About Miles | WiMG')
+    expect(meta).toContainEqual({ title: 'About Miles | WiMG' })
+    expect(find(meta, 'property', 'og:title')).toMatchObject({
+      content: 'About Miles | WiMG',
+    })
+    expect(find(meta, 'name', 'twitter:title')).toMatchObject({
+      content: 'About Miles | WiMG',
+    })
+  })
+
+  it.each([
+    [LocaleEnum.en, 'About Mr. Guo | WiMG', 'Page not found | WiMG'],
+    [LocaleEnum.zh, '关于文贵先生 | WiMG', '页面不存在 | WiMG'],
+    [LocaleEnum.zhHant, '關於文貴先生 | WiMG', '頁面不存在 | WiMG'],
+    [LocaleEnum.ja, '郭氏について | WiMG', 'ページが見つかりません | WiMG'],
+    [LocaleEnum.ko, '궈원구이 씨 소개 | WiMG', '페이지를 찾을 수 없습니다 | WiMG'],
+    [LocaleEnum.es, 'Sobre el Sr. Guo | WiMG', 'Página no encontrada | WiMG'],
+  ])('%s: about and 404 titles', (locale, about, notFound) => {
+    expect(aboutTitle(locale)).toBe(about)
+    expect(notFoundTitle(locale)).toBe(notFound)
+  })
+
+  it('notFoundHead sets only the three title tags', () => {
+    expect(notFoundHead(LocaleEnum.en).meta).toEqual([
+      { title: 'Page not found | WiMG' },
+      { name: 'twitter:title', content: 'Page not found | WiMG' },
+      { property: 'og:title', content: 'Page not found | WiMG' },
+    ])
+  })
+})
 
 describe('postHead', () => {
   it('uses title, excerpt, category keywords and share image', () => {

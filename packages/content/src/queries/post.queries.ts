@@ -27,6 +27,7 @@ export const ALL_POSTS_QUERY = defineQuery(`*[
   language,
   publishedAt,
   excerpt,
+  "categories": categories[]->slug.current,
   author->{
     name,
     image,
@@ -46,6 +47,7 @@ export const CATEGORY_POST = defineQuery(`*[
   language,
   publishedAt,
   excerpt,
+  "categories": categories[]->slug.current,
   author->{
     name,
     image,

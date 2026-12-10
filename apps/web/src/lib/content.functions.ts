@@ -22,6 +22,11 @@ import {
 import { sanityClient } from './sanity.server'
 import { forLocale } from './hant.server'
 import { cacheRpcResponse } from './rpc-cache.server'
+import {
+  FEATURED_COUNT,
+  LATEST_COUNT,
+  latestExcludingFeatured,
+} from './about'
 
 // Typegen marks Sanity asset `media` as `unknown`, which fails TanStack's
 // serializability check. Narrow `unknown` to `null` at the server-fn boundary.
@@ -93,18 +98,21 @@ export const getPostPage = createServerFn({ method: 'GET' })
     })
   })
 
-// About page: featured posts (3) and latest posts (5).
+// About page: featured posts and the latest posts that aren't featured.
+// Latest is over-fetched by FEATURED_COUNT (in parallel) so LATEST_COUNT
+// remain after dropping the featured ones.
 export const getAboutMilesData = createServerFn({ method: 'GET' })
   .validator(localeInput)
   .handler(async ({ data: { locale } }) => {
-    const [featuredPosts, posts] = await Promise.all([
+    const [featuredPosts, latest] = await Promise.all([
       fetchLocalized<FEATURED_POSTS_QUERY_RESULT>(FEATURED_POSTS_QUERY, locale, {
-        quantity: 3,
+        quantity: FEATURED_COUNT,
       }),
       fetchLocalized<ALL_POSTS_QUERY_RESULT>(ALL_POSTS_QUERY, locale, {
-        quantity: 5,
+        quantity: LATEST_COUNT + FEATURED_COUNT,
       }),
     ])
+    const posts = latestExcludingFeatured(latest, featuredPosts)
     cacheRpcResponse()
     return forLocale(locale, { featuredPosts, posts })
   })

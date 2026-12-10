@@ -31,7 +31,7 @@ function NeighbourCard({
       to="/$locale/post/$slug"
       params={{ slug: post.slug }}
       rel={isNext ? 'next' : 'prev'}
-      className={`group flex min-h-16 flex-col rounded-2xl bg-white p-4 shadow-flag-soft ring-1 ring-flag-900/10 transition hover:-translate-y-0.5 hover:ring-flag-900/30 ${isNext ? 'items-end text-right' : ''}`}
+      className={`group flex min-h-16 flex-col rounded-xl border border-tone-100 bg-white p-4 shadow-card-soft transition duration-300 hover:-translate-y-0.5 hover:border-tone-200 hover:shadow-card ${isNext ? 'items-end text-right' : ''}`}
     >
       <span className="flex items-center gap-1 text-xs font-medium text-zinc-500">
         {!isNext && <ChevronLeft className="size-3.5" aria-hidden="true" />}
@@ -41,7 +41,7 @@ function NeighbourCard({
       <span className="mt-1 text-xs text-zinc-500">
         {displayDate(locale, post.publishedAt)}
       </span>
-      <span className="mt-1 line-clamp-3 text-sm/6 font-semibold text-zinc-900">
+      <span className="mt-1 line-clamp-3 text-sm/6 font-medium text-zinc-900 group-hover:text-tone-950">
         {post.title}
       </span>
     </Link>
@@ -73,7 +73,7 @@ export function PostNavigation({
     >
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-flag-900/20 to-transparent"
+        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-tone-900/20 to-transparent"
       />
       {(previous || next) && (
         <div className="grid grid-cols-2 gap-3">
@@ -87,7 +87,7 @@ export function PostNavigation({
         to="/$locale"
         hash={slug}
         activeOptions={exactPage}
-        className="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-sheen text-sm font-semibold text-white shadow-flag transition hover:brightness-125"
+        className="mt-3 flex h-11 items-center justify-center gap-2 rounded-xl border border-tone-200 bg-white text-sm font-medium text-tone-900 shadow-card-soft transition hover:border-tone-300 hover:bg-tone-50"
       >
         <ListTree className="size-4" aria-hidden="true" />
         {t('viewInTimeline')}
@@ -104,32 +104,30 @@ export function PostNavigation({
                 from="/$locale/post/$slug"
                 to="/$locale"
                 search={{ category: relatedCategory }}
-                className="inline-flex h-11 items-center text-sm font-medium text-flag-700 hover:text-flag-900"
+                className="inline-flex h-11 items-center text-sm font-medium text-tone-700 hover:text-tone-900"
               >
                 {t('seeAll')}
                 <ChevronRight className="size-4" aria-hidden="true" />
               </Link>
             )}
           </div>
-          <ul className="mt-1 divide-y divide-zinc-100">
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {relatedPosts.map((post) => (
               <li key={post.slug}>
                 <Link
                   from="/$locale/post/$slug"
                   to="/$locale/post/$slug"
                   params={{ slug: post.slug ?? '' }}
-                  className="group flex items-center gap-3 py-3"
+                  className="group flex h-full flex-col rounded-xl border border-tone-100 bg-linear-to-b from-tone-50/60 to-white p-4 transition duration-300 hover:-translate-y-0.5 hover:border-tone-200 hover:shadow-card-soft"
                 >
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-zinc-500">
-                      {displayDate(locale, post.publishedAt)}
-                    </span>
-                    <span className="mt-0.5 line-clamp-2 text-sm/6 font-medium text-zinc-900 group-hover:text-flag-900 group-hover:underline">
-                      {post.title}
-                    </span>
+                  <span className="text-xs text-zinc-500 tabular-nums">
+                    {displayDate(locale, post.publishedAt)}
+                  </span>
+                  <span className="mt-1 line-clamp-3 flex-1 text-sm/6 font-medium text-zinc-900 group-hover:text-tone-950">
+                    {post.title}
                   </span>
                   <ChevronRight
-                    className="size-4 flex-none text-zinc-400"
+                    className="mt-2 size-4 self-end text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-tone-900"
                     aria-hidden="true"
                   />
                 </Link>
