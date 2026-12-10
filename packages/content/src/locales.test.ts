@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { fallbackLocale, isLocale, LocaleEnum, servedLocales } from './locales'
+import {
+  fallbackLocale,
+  isLocale,
+  LocaleEnum,
+  servedLocales,
+  toLocale,
+} from './locales'
 
 describe('isLocale', () => {
   it.each(['en', 'zh', 'zh-hant', 'ja', 'ko', 'es'])('accepts %s', (v) => {
@@ -7,6 +13,15 @@ describe('isLocale', () => {
   })
   it.each(['fr', 'zh-Hant', 'zh-tw', '', undefined])('rejects %s', (v) => {
     expect(isLocale(v)).toBe(false)
+  })
+})
+
+describe('toLocale', () => {
+  it('keeps a supported locale', () => {
+    expect(toLocale('zh-hant')).toBe(LocaleEnum.zhHant)
+  })
+  it.each(['fr', 'EN', '', null, undefined, 1])('defaults %s to en', (v) => {
+    expect(toLocale(v)).toBe(LocaleEnum.en)
   })
 })
 

@@ -5,7 +5,7 @@ import { LocaleEnum, locales } from '@nfsc/content'
 import { useLocale } from '@/i18n/useLocale'
 import { langTag, localeCookie } from '@/lib/locale'
 import { BrandMark } from './brand-mark'
-import { exactPage } from '@/lib/link'
+import { exactPage, NAV_LINKS } from '@/lib/link'
 
 const LANGUAGES: Record<LocaleEnum, { short: string; name: string }> = {
   [LocaleEnum.en]: { short: 'EN', name: 'English' },
@@ -139,14 +139,6 @@ export function Header() {
   const t = useTranslations('header')
   useAutoHideHeader()
 
-  const navigation: {
-    name: string
-    to: '/$locale' | '/$locale/about-miles'
-  }[] = [
-    { name: t('home'), to: '/$locale' },
-    { name: t('aboutMilesGuo'), to: '/$locale/about-miles' },
-  ]
-
   return (
     <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
       {/* Hairline: the flag blue fading out at both ends. */}
@@ -167,15 +159,15 @@ export function Header() {
           <BrandMark />
           WiMG
         </Link>
-        {navigation.map((item) => (
+        {NAV_LINKS.map((item) => (
           <Link
             params={{ locale }}
-            key={item.name}
+            key={item.to}
             to={item.to}
             activeOptions={exactPage}
             className="inline-flex h-11 items-center whitespace-nowrap px-2 text-sm font-medium text-zinc-600 transition hover:text-flag-900 data-[status=active]:text-flag-900 data-[status=active]:underline data-[status=active]:decoration-star-deep data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
           >
-            {item.name}
+            {t(item.label)}
           </Link>
         ))}
         <div className="ml-1">

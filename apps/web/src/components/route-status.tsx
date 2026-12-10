@@ -4,7 +4,7 @@ import {
   useRouter,
   type ErrorComponentProps,
 } from '@tanstack/react-router'
-import { defaultLocale, isLocale } from '@nfsc/content'
+import { toLocale } from '@nfsc/content'
 import { messages } from '@/i18n/messages'
 import { isVersionSkewError, reloadOnceForSkew } from '@/lib/skew'
 
@@ -12,7 +12,7 @@ import { isVersionSkewError, reloadOnceForSkew } from '@/lib/skew'
 // locale layout's IntlProvider.
 function useStatusText() {
   const { locale } = useParams({ strict: false })
-  const loc = isLocale(locale) ? locale : defaultLocale
+  const loc = toLocale(locale)
   return { locale: loc, t: messages[loc].status }
 }
 
