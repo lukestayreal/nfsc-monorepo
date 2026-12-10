@@ -9,6 +9,7 @@ import {
   LocaleEnum,
   fallbackLocale,
   POST_PAGE_QUERY,
+  RELATED_SITES_QUERY,
   SITEMAP_POSTS_QUERY,
   type ALL_POSTS_QUERY_RESULT,
   type CATEGORIES_QUERY_RESULT,
@@ -16,17 +17,14 @@ import {
   type FEATURED_POSTS_QUERY_RESULT,
   type FEED_POSTS_QUERY_RESULT,
   type POST_PAGE_QUERY_RESULT,
+  type RELATED_SITES_QUERY_RESULT,
   type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'
 // Server-only modules: only reached from handlers (stripped from the client).
 import { sanityClient } from './sanity.server'
 import { forLocale } from './hant.server'
 import { cacheRpcResponse } from './rpc-cache.server'
-import {
-  FEATURED_COUNT,
-  LATEST_COUNT,
-  latestExcludingFeatured,
-} from './about'
+import { FEATURED_COUNT, LATEST_COUNT, latestExcludingFeatured } from './about'
 
 // Typegen marks Sanity asset `media` as `unknown`, which fails TanStack's
 // serializability check. Narrow `unknown` to `null` at the server-fn boundary.
@@ -98,23 +96,29 @@ export const getPostPage = createServerFn({ method: 'GET' })
     })
   })
 
-// About page: featured posts and the latest posts that aren't featured.
+// About page: featured posts, the latest posts that aren't featured, and
+// related external sites.
 // Latest is over-fetched by FEATURED_COUNT (in parallel) so LATEST_COUNT
 // remain after dropping the featured ones.
 export const getAboutMilesData = createServerFn({ method: 'GET' })
   .validator(localeInput)
   .handler(async ({ data: { locale } }) => {
-    const [featuredPosts, latest] = await Promise.all([
-      fetchLocalized<FEATURED_POSTS_QUERY_RESULT>(FEATURED_POSTS_QUERY, locale, {
-        quantity: FEATURED_COUNT,
-      }),
+    const [featuredPosts, latest, relatedSites] = await Promise.all([
+      fetchLocalized<FEATURED_POSTS_QUERY_RESULT>(
+        FEATURED_POSTS_QUERY,
+        locale,
+        {
+          quantity: FEATURED_COUNT,
+        },
+      ),
       fetchLocalized<ALL_POSTS_QUERY_RESULT>(ALL_POSTS_QUERY, locale, {
         quantity: LATEST_COUNT + FEATURED_COUNT,
       }),
+      fetchLocalized<RELATED_SITES_QUERY_RESULT>(RELATED_SITES_QUERY, locale),
     ])
     const posts = latestExcludingFeatured(latest, featuredPosts)
     cacheRpcResponse()
-    return forLocale(locale, { featuredPosts, posts })
+    return forLocale(locale, { featuredPosts, posts, relatedSites })
   })
 
 export const getFeedPosts = createServerFn({ method: 'GET' })

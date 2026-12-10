@@ -35,7 +35,8 @@
     "moreInCategory": "同分類更多",
     "seeAll": "全部",
     "eventNavigation": "事件導覽",
-    "fallbackNotice": "此事件暫無繁體中文版本，現顯示{language}版本。"
+    "fallbackNotice": "此事件暫無繁體中文版本，現顯示{language}版本。",
+    "supportingSources": "相關佐證"
   },
   "footer": {
     "openSource": "whoismilesguo.info 是開源專案",
@@ -55,7 +56,15 @@
     "jumpToYear": "跳轉到年份"
   },
   "about": {
-    "viewTimeline": "查看完整時間線"
+    "viewTimeline": "查看完整時間線",
+    "relatedSites": "相關網站",
+    "relatedSitesNote": "以下為外部網站，僅供參考，觀點歸原作者所有。",
+    "topics": {
+      "virusOrigin": "病毒來源",
+      "vaccine": "疫苗安全",
+      "news": "新聞",
+      "other": "其他"
+    }
   },
   "status": {
     "loading": "載入中…",

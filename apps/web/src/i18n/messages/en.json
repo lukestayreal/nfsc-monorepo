@@ -35,7 +35,8 @@
     "moreInCategory": "More in this category",
     "seeAll": "See all",
     "eventNavigation": "Event navigation",
-    "fallbackNotice": "This event isn't available in English yet — showing the {language} version."
+    "fallbackNotice": "This event isn't available in English yet — showing the {language} version.",
+    "supportingSources": "Supporting sources"
   },
   "footer": {
     "openSource": "whoismilesguo.info is open source",
@@ -55,7 +56,15 @@
     "jumpToYear": "Jump to year"
   },
   "about": {
-    "viewTimeline": "View the full timeline"
+    "viewTimeline": "View the full timeline",
+    "relatedSites": "Related sites",
+    "relatedSitesNote": "External sites, listed for reference. Their views are their own.",
+    "topics": {
+      "virusOrigin": "Virus origin",
+      "vaccine": "Vaccine safety",
+      "news": "News",
+      "other": "Other"
+    }
   },
   "status": {
     "loading": "Loading…",

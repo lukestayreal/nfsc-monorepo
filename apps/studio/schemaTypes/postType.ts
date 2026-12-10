@@ -102,6 +102,17 @@ export const postType = defineType({
       type: 'markdown',
     }),
     defineField({
+      name: 'supportingSources',
+      title: 'Supporting sources',
+      description:
+        'Related sites that back up this post. Shown under the body as supporting evidence.',
+      type: 'array',
+      of: [
+        defineArrayMember({ type: 'reference', to: { type: 'relatedSite' } }),
+      ],
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
       name: 'isFeatured',
       title: 'Is Featured',
       type: 'boolean',

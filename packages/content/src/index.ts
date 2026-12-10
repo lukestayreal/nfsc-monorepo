@@ -1,4 +1,5 @@
 export * from './locales'
 export * from './queries/post.queries'
 export * from './queries/category.queries'
+export * from './queries/relatedSite.queries'
 export * from './types'
