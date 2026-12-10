@@ -2,7 +2,12 @@
   "homePage": {
     "title": "궈원구이(마일스 궈)는 누구인가?",
     "readMore": "더 보기",
-    "subtitle": "안녕하세요, {firstName}님"
+    "subtitle": "안녕하세요, {firstName}님",
+    "eyebrow": "독립 정리 · 공개 자료",
+    "intro": "공개된 사건을 시간순으로 정리한 기록입니다.",
+    "statEntries": "건의 기록",
+    "statSpan": "기간",
+    "statTopics": "주제"
   },
   "metadata": {
     "description": "궈원구이(마일스 궈)는 중국 정부의 부패와 인권 침해를 폭로한 것으로 알려진 중국의 저명한 사업가이자 정치 활동가입니다."
@@ -47,7 +52,8 @@
     "oldestShort": "오래된 순",
     "newestShort": "최신순",
     "filter": "카테고리로 필터링",
-    "fallbackNotice": "많은 사건이 아직 한국어로 제공되지 않아 {language}로 표시됩니다."
+    "fallbackNotice": "많은 사건이 아직 한국어로 제공되지 않아 {language}로 표시됩니다.",
+    "yearCount": "{count}건"
   },
   "about": {
     "viewTimeline": "전체 연표 보기"

@@ -2,7 +2,12 @@
   "homePage": {
     "title": "Who is Miles Guo?",
     "readMore": "Read more",
-    "subtitle": "Hello {firstName}"
+    "subtitle": "Hello {firstName}",
+    "eyebrow": "Independent · Public record",
+    "intro": "A chronological record of public events.",
+    "statEntries": "Entries",
+    "statSpan": "Years covered",
+    "statTopics": "Topics"
   },
   "metadata": {
     "description": "Miles Guo is a prominent Chinese businessman and political activist known for exposing corruption and human rights abuses within the Chinese government."
@@ -47,7 +52,8 @@
     "oldestShort": "Oldest",
     "newestShort": "Newest",
     "filter": "Filter by category",
-    "fallbackNotice": "Many events aren't available in English yet and are shown in {language}."
+    "fallbackNotice": "Many events aren't available in English yet and are shown in {language}.",
+    "yearCount": "{count, plural, one {# entry} other {# entries}}"
   },
   "about": {
     "viewTimeline": "View the full timeline"

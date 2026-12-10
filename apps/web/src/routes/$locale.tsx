@@ -1,10 +1,8 @@
 import { createFileRoute, notFound, Outlet } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
 import { useTranslations } from 'use-intl'
 import { isLocale, toLocale } from '@nfsc/content'
 import { ButtonLink } from '@/components/button'
-import Layout from '@/components/layout'
-import { IntlProvider } from '@/i18n/IntlProvider'
+import { EnsureLocaleShell, LocaleShell } from '@/components/locale-shell'
 import { useLocale } from '@/i18n/useLocale'
 import { siteHead } from '@/lib/seo'
 import { pageHeaders } from '@/lib/cache'
@@ -35,32 +33,22 @@ export const Route = createFileRoute('/$locale')({
   notFoundComponent: NotFound,
 })
 
-function Shell({ children }: { children: ReactNode }) {
-  // The default locale when the param is not a locale (404).
-  const locale = toLocale(Route.useParams().locale)
-  return (
-    <IntlProvider locale={locale}>
-      <div className="flex w-full">
-        <Layout>{children}</Layout>
-      </div>
-    </IntlProvider>
-  )
-}
-
 function LocaleLayout() {
   return (
-    <Shell>
+    <LocaleShell>
       <Outlet />
-    </Shell>
+    </LocaleShell>
   )
 }
 
-// Rendered in place of LocaleLayout, so it supplies its own intl + layout shell.
+// An unknown locale (/fr) renders this in place of LocaleLayout, so it needs
+// its own intl + layout shell; a missing page under a valid locale (/zh/nope)
+// renders it inside LocaleLayout's Outlet, which already has one.
 function NotFound() {
   return (
-    <Shell>
+    <EnsureLocaleShell>
       <NotFoundContent />
-    </Shell>
+    </EnsureLocaleShell>
   )
 }
 
@@ -68,8 +56,11 @@ function NotFoundContent() {
   const t = useTranslations('notFound')
   const locale = useLocale()
   return (
-    <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
-      <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
+    <div className="relative isolate flex flex-col items-center justify-center overflow-hidden px-4 py-32 text-center">
+      <div aria-hidden="true" className="bg-hero absolute inset-0 -z-10" />
+      <h1 className="text-ink font-serif text-7xl font-bold tracking-tight sm:text-8xl">
+        404
+      </h1>
       <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
       <ButtonLink
         to="/$locale"

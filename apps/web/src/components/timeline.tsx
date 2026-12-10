@@ -6,9 +6,7 @@ import type {
   ALL_POSTS_QUERY_RESULT,
   CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
-import { LocaleEnum, fallbackLocale } from '@nfsc/content'
-import bannerEnImage from '@/images/banner-en.webp'
-import bannerZhImage from '@/images/banner-zh.webp'
+import { fallbackLocale, type LocaleEnum } from '@nfsc/content'
 import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
 import {
@@ -28,6 +26,7 @@ function Appearance({
   slug,
   highlighted,
   language,
+  tags,
 }: {
   title: string
   description: string
@@ -37,6 +36,8 @@ function Appearance({
   highlighted: boolean
   /** The post's own language, when it differs from the page (a fallback). */
   language?: string | null
+  /** Category titles shown beside the date. */
+  tags: string[]
 }) {
   const contentLang = fallbackLanguage(language, locale)
   // Many excerpts just repeat the title; show them only when they add something.
@@ -49,30 +50,47 @@ function Appearance({
       id={slug}
       lang={langTag(contentLang)}
       className={clsx(
-        'group relative -mx-3 flex scroll-mt-44 flex-col items-start rounded-xl px-3 py-3 transition-colors duration-700',
-        highlighted && 'bg-linear-to-r from-star/25 to-star/5 ring-1 ring-star-deep/60',
+        'group reveal relative -mx-3 flex scroll-mt-44 flex-col items-start rounded-xl border px-3 py-3 transition duration-300 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-tone-400',
+        highlighted
+          ? 'border-tone-300 bg-linear-to-r from-tone-100 to-white shadow-card-soft'
+          : 'border-transparent hover:border-tone-200/80 hover:bg-linear-to-r hover:from-tone-50 hover:to-white hover:shadow-card-soft',
       )}
     >
-      <h3 className="w-full text-base/7 font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-flag-900">
-        {/* Hover wash; the link's overlay span makes the whole card clickable. */}
-        <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-linear-to-r from-flag-50 to-flag-50/0 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
-        <Link from="/$locale" to="/$locale/post/$slug" params={{ slug }}>
-          <span className="absolute -inset-x-4 -inset-y-3 z-20 sm:-inset-x-6 sm:rounded-2xl" />
+      <h3 className="w-full text-[0.9375rem]/7 font-medium text-zinc-900 transition-colors group-hover:text-tone-950">
+        <Link
+          from="/$locale"
+          to="/$locale/post/$slug"
+          params={{ slug }}
+          className="outline-none"
+        >
+          {/* Makes the whole card clickable. */}
+          <span className="absolute inset-0 z-20 rounded-xl" />
           <span className="relative z-10 flex items-start justify-between gap-3">
             <span>{shownTitle}</span>
-            <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-flag-900" />
+            <ChevronRightIcon className="mt-1.5 size-4 flex-none stroke-zinc-300 transition group-hover:translate-x-0.5 group-hover:stroke-tone-900" />
           </span>
         </Link>
       </h3>
-      <time
-        dateTime={date ?? undefined}
-        lang={contentLang && langTag(locale)}
-        className="relative z-10 order-first mb-1 flex items-center text-sm text-zinc-500"
-      >
-        {displayMonthDay(locale, date)}
-      </time>
+      <div className="relative z-10 order-first mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
+        <time
+          dateTime={date ?? undefined}
+          lang={contentLang && langTag(locale)}
+          className="tabular-nums"
+        >
+          {displayMonthDay(locale, date)}
+        </time>
+        {tags.map((tag) => (
+          <span
+            key={tag}
+            lang={langTag(locale)}
+            className="rounded-full bg-tone-50 px-2 py-0.5 text-[0.6875rem] font-medium text-tone-700 ring-1 ring-tone-100 ring-inset"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
       {showDescription && (
-        <p className="relative z-10 mt-1.5 line-clamp-3 text-sm/6 text-zinc-600">
+        <p className="relative z-10 mt-1 line-clamp-3 text-sm/6 text-zinc-600">
           {description}
         </p>
       )}
@@ -90,6 +108,55 @@ function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
         strokeLinejoin="round"
       />
     </svg>
+  )
+}
+
+/** Typographic hero: title, one line of context, and what the record holds. */
+function Hero({
+  entries,
+  span,
+  topics,
+}: {
+  entries: number
+  span: string
+  topics: number
+}) {
+  const t = useTranslations('homePage')
+  const stats = [
+    { label: t('statEntries'), value: entries },
+    { label: t('statSpan'), value: span },
+    { label: t('statTopics'), value: topics },
+  ].filter((s) => s.value)
+
+  return (
+    <div className="relative isolate overflow-hidden border-b border-zinc-100">
+      <div aria-hidden="true" className="bg-hero absolute inset-0 -z-10" />
+      <div className="mx-auto max-w-3xl px-4 pt-14 pb-12 text-center sm:px-8 sm:pt-20 sm:pb-16">
+        <p className="inline-flex items-center rounded-full border border-tone-200 bg-white/70 px-3 py-1 text-xs font-medium text-tone-700 backdrop-blur">
+          {t('eyebrow')}
+        </p>
+        <h1 className="text-ink mt-5 pb-1 font-serif text-4xl font-bold tracking-tight sm:text-6xl">
+          {t('title')}
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-base text-zinc-600 sm:text-lg">
+          {t('intro')}
+        </p>
+        {stats.length > 0 && (
+          <dl className="mt-8 flex justify-center gap-8 sm:gap-14">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col items-center">
+                <dt className="order-last mt-1 text-xs text-zinc-500">
+                  {s.label}
+                </dt>
+                <dd className="text-2xl font-semibold tracking-tight text-tone-950 tabular-nums sm:text-3xl">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -112,7 +179,6 @@ export default function Timeline({
   const hash = useLocation({ select: (l) => l.hash })
   const [highlight, setHighlight] = useState<string>()
   useEffect(() => setHighlight(hash || undefined), [hash])
-  const title = t('homePage.title')
   const empty = t('category.noPostsDescription')
   // One quiet line when most events are shown in another language (e.g. /es).
   const fallbackNote = mostlyFallback(posts, locale)
@@ -120,6 +186,14 @@ export default function Timeline({
         language: languageName(fallbackLocale(locale), locale),
       })
     : undefined
+
+  const categoryTitles = useMemo(
+    () =>
+      new Map(
+        categories.flatMap((c) => (c.slug && c.title ? [[c.slug, c.title]] : [])),
+      ),
+    [categories],
+  )
 
   const postsGroupByYear = useMemo(() => {
     const groups: { year: number; posts: typeof posts }[] = []
@@ -135,30 +209,20 @@ export default function Timeline({
     return groups
   }, [posts, order])
 
+  const years = postsGroupByYear.map((g) => g.year)
+  const span = years.length
+    ? `${Math.min(...years)}–${Math.max(...years)}`
+    : ''
+
   return (
     <div className="bg-white [--filter-h:57px]">
-      {/* The banner art carries the title; on phones crop it to a short strip. */}
-      <h1 className="sr-only">{title}</h1>
-      <div className="relative overflow-hidden bg-night lg:m-4 lg:rounded-2xl lg:shadow-flag">
-        <img
-          src={
-            locale === LocaleEnum.zh || locale === LocaleEnum.zhHant
-              ? bannerZhImage
-              : bannerEnImage
-          }
-          alt=""
-          width={1952}
-          height={998}
-          fetchPriority="high"
-          className="h-36 w-full object-cover sm:h-auto"
-        />
-        {/* Pull the banner's purple toward the flag's night blue. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-t from-flag-950/70 via-flag-900/25 to-flag-700/10 mix-blend-multiply"
-        />
-      </div>
-      <Container className="mt-2 sm:mt-6">
+      <Hero
+        entries={posts.length}
+        span={span}
+        // Under a filter the topic count would contradict the filtered list.
+        topics={category ? 0 : categories.length}
+      />
+      <Container className="mt-2 sm:mt-4">
         <CategoryBar categories={categories} active={category} order={order} />
         {fallbackNote && (
           <p className="mt-3 max-w-3xl text-sm text-zinc-500">{fallbackNote}</p>
@@ -170,30 +234,35 @@ export default function Timeline({
             {/* The rail: one line behind every year and event dot. */}
             <span
               aria-hidden="true"
-              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-linear-to-b from-flag-700 via-flag-200 to-flag-100"
+              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-linear-to-b from-tone-700 via-tone-200 to-tone-100"
             />
             {postsGroupByYear.map((item) => (
               <section
                 key={item.year}
                 aria-labelledby={`year-${item.year}`}
-                className="relative pb-4"
+                className="relative pb-6"
               >
                 <h2
                   id={`year-${item.year}`}
-                  className="sticky top-[var(--year-top)] z-30 -ml-1 flex items-center gap-4 bg-white/95 pt-4 pb-1 pl-1 text-xl font-bold tracking-tight backdrop-blur transition-[top] duration-200 [--year-top:calc(3.5rem+var(--filter-h))] in-data-[header=hidden]:[--year-top:var(--filter-h)]"
+                  className="sticky top-[var(--year-top)] z-30 -ml-1 flex items-baseline gap-4 bg-white/90 pt-4 pb-2 pl-1 backdrop-blur transition-[top] duration-200 [--year-top:calc(3.5rem+var(--filter-h))] in-data-[header=hidden]:[--year-top:var(--filter-h)]"
                 >
                   <span
                     aria-hidden="true"
-                    className="relative size-3.5 flex-none rounded-full bg-linear-to-br from-flag-600 to-flag-950 shadow-flag ring-4 ring-white"
+                    className="relative top-px size-3.5 flex-none self-center rounded-full bg-linear-to-br from-tone-600 to-tone-950 shadow-card ring-4 ring-white"
                   />
-                  <span className="text-ink">{item.year}</span>
+                  <span className="text-ink font-serif text-2xl font-bold tracking-tight">
+                    {item.year}
+                  </span>
+                  <span className="text-xs font-medium text-zinc-400">
+                    {t('timeline.yearCount', { count: item.posts.length })}
+                  </span>
                 </h2>
-                <ol className="pl-7">
+                <ol className="space-y-1 pl-7">
                   {item.posts.map((post) => (
                     <li key={post.slug} className="relative">
                       <span
                         aria-hidden="true"
-                        className="absolute top-[1.15rem] -left-[25px] size-2 rounded-full bg-flag-300 ring-4 ring-white"
+                        className="absolute top-[1.35rem] -left-[25px] size-2 rounded-full bg-tone-300 ring-4 ring-white"
                       />
                       <Appearance
                         slug={post.slug ?? ''}
@@ -203,6 +272,15 @@ export default function Timeline({
                         locale={locale}
                         highlighted={!!post.slug && post.slug === highlight}
                         language={post.language}
+                        tags={
+                          // Under a category filter every post shares that
+                          // tag, so it would only repeat the active chip.
+                          (post.categories ?? [])
+                            .filter((slug) => slug && slug !== category)
+                            .map((slug) => categoryTitles.get(slug!))
+                            .filter((title): title is string => !!title)
+                            .slice(0, 2)
+                        }
                       />
                     </li>
                   ))}
