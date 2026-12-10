@@ -80,7 +80,7 @@ export function ArticleLayout({
                 lang={contentLang && langTag(locale)}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
-                <span className="h-4 w-0.5 rounded-full bg-linear-to-b from-tone-300 to-tone-700" />
+                <span className="size-1.5 rounded-full bg-tone-400" />
                 <span className="ml-3">
                   {displayDate(locale, post.publishedAt)}
                 </span>
