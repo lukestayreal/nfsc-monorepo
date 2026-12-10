@@ -185,13 +185,14 @@ describe('ogLocaleAlternates', () => {
       'zh_TW',
       'ja_JP',
       'ko_KR',
+      'es_ES',
     ])
     expect(ogLocaleAlternates(LocaleEnum.en)).not.toContain('en_US')
   })
 })
 
 describe('pageLinks', () => {
-  it('home: canonical, all five alternates, x-default to the redirecting root', () => {
+  it('home: canonical, all six alternates, x-default to the redirecting root', () => {
     expect(pageLinks(LocaleEnum.ja, '')).toEqual([
       { rel: 'canonical', href: `${SITE_URL}/ja` },
       { rel: 'alternate', hrefLang: 'en', href: `${SITE_URL}/en` },
@@ -199,6 +200,7 @@ describe('pageLinks', () => {
       { rel: 'alternate', hrefLang: 'zh-Hant', href: `${SITE_URL}/zh-hant` },
       { rel: 'alternate', hrefLang: 'ja', href: `${SITE_URL}/ja` },
       { rel: 'alternate', hrefLang: 'ko', href: `${SITE_URL}/ko` },
+      { rel: 'alternate', hrefLang: 'es', href: `${SITE_URL}/es` },
       { rel: 'alternate', hrefLang: 'x-default', href: `${SITE_URL}/` },
     ])
   })

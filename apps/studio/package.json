@@ -11,7 +11,7 @@
   "dependencies": {
     "@nfsc/content": "workspace:*",
     "@sanity/document-internationalization": "^7.0.1",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/vision": "^6.27.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -21,9 +21,9 @@
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3",
-    "@types/node": "^20.19.43"
+    "typescript": "^5.9.3"
   }
 }
