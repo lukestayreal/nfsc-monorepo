@@ -399,7 +399,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/queries/category.queries.ts
 // Variable: CATEGORIES_QUERY
-// Query: *[_type=='category']|order(title asc){    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug":slug.current  }
+// Query: *[_type=='category' && count(*[_type=='post' && references(^._id)]) > 0]|order(title asc){    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug":slug.current  }
 export type CATEGORIES_QUERY_RESULT = Array<{
   title: string | null;
   slug: string | null;
