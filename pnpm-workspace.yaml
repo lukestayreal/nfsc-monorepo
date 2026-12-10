@@ -1,12 +1,12 @@
 packages:
   - apps/*
   - packages/*
-ignoredBuiltDependencies:
-  - esbuild
-  - unrs-resolver
-onlyBuiltDependencies:
-  - '@vercel/speed-insights'
-  - sharp
+autoInstallPeers: true
+allowBuilds:
+  '@vercel/speed-insights': true
+  sharp: true
+  esbuild: false
+  unrs-resolver: false
 overrides:
   # next still lands in the lockfile as an auto-installed peer of
   # @vercel/analytics / @vercel/speed-insights and pins postcss 8.4.x, which has
