@@ -19,23 +19,44 @@ type LinkedSite = Site & { url: string }
 const withUrl = (sites: Site[] | null | undefined) =>
   (sites ?? []).filter((s): s is LinkedSite => !!s?.url)
 
-const peopleLine = (people: Site['people']) =>
-  people
-    ?.filter((p) => p.name)
-    .map((p) => (p.role ? `${p.name}, ${p.role}` : p.name))
-    .join(' · ')
+/**
+ * "Name role · Name role": the role is set apart by colour, not punctuation,
+ * so it reads the same in every language.
+ */
+const People = ({
+  people,
+  className,
+}: {
+  people: Site['people']
+  className?: string
+}) => {
+  const named = people?.filter((p) => p.name) ?? []
+  if (!named.length) return null
+  return (
+    <p className={className}>
+      {named.map((p, i) => (
+        <span key={i}>
+          {i > 0 && <span className="text-zinc-300"> · </span>}
+          <span className="text-zinc-700">{p.name}</span>
+          {p.role && <span className="text-zinc-500"> {p.role}</span>}
+        </span>
+      ))}
+    </p>
+  )
+}
 
 const ExternalName = ({ site }: { site: LinkedSite }) => (
   <a
     href={site.url}
     target="_blank"
     rel="noopener noreferrer nofollow"
-    className="group inline-flex items-start gap-1.5 font-medium text-zinc-900 no-underline hover:text-tone-950"
+    className="group font-medium text-zinc-900 no-underline hover:text-tone-950"
   >
     {site.name}
+    {/* Inline so it follows the last word when a long name wraps. */}
     <ExternalLinkIcon
       aria-hidden="true"
-      className="mt-1 size-3.5 flex-none text-zinc-300 group-hover:text-tone-900"
+      className="ml-1.5 inline-block size-3.5 -translate-y-px align-middle text-zinc-300 group-hover:text-tone-900"
     />
   </a>
 )
@@ -66,11 +87,7 @@ export const RelatedSites = ({
             className="rounded-2xl border border-zinc-100 p-5 transition hover:border-tone-200"
           >
             <ExternalName site={site} />
-            {!!site.people?.length && (
-              <p className="mt-1 text-sm text-zinc-600">
-                {peopleLine(site.people)}
-              </p>
-            )}
+            <People people={site.people} className="mt-1 text-sm" />
             {site.description && (
               <p className="mt-2 text-sm/6 text-zinc-600">{site.description}</p>
             )}
@@ -119,17 +136,15 @@ export const SupportingSources = ({
         {t('supportingSources')}
       </h2>
       <ul className="mt-3 space-y-3 text-sm">
-        {list.map((site) => {
-          const detail = [peopleLine(site.people), site.description]
-            .filter(Boolean)
-            .join(' — ')
-          return (
-            <li key={site._id}>
-              <ExternalName site={site} />
-              {detail && <p className="mt-0.5 text-zinc-500">{detail}</p>}
-            </li>
-          )
-        })}
+        {list.map((site) => (
+          <li key={site._id}>
+            <ExternalName site={site} />
+            <People people={site.people} className="mt-0.5" />
+            {site.description && (
+              <p className="mt-0.5 text-zinc-500">{site.description}</p>
+            )}
+          </li>
+        ))}
       </ul>
       <p className="mt-3 text-xs text-zinc-400">{tAbout('relatedSitesNote')}</p>
     </aside>
