@@ -15,14 +15,14 @@ export default function FeaturedPosts({
   }
 
   return (
-    <div className="mt-10">
-      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
+    <div className="mt-12">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {featuredPosts?.map((post) => (
           <div
             key={post?.slug}
-            className="group relative flex flex-col rounded-3xl bg-white p-2 shadow-flag-soft ring-1 ring-flag-900/10 transition hover:-translate-y-1 hover:shadow-flag"
+            className="group relative flex flex-col rounded-2xl border border-tone-100 bg-white p-1.5 shadow-card-soft transition duration-300 hover:-translate-y-0.5 hover:border-tone-200 hover:shadow-card"
           >
-            <div className="overflow-hidden rounded-2xl">
+            <div className="overflow-hidden rounded-xl">
               {post?.mainImage && (
                 <img
                   alt={post?.mainImage?.alt || post?.title || ''}
@@ -30,15 +30,15 @@ export default function FeaturedPosts({
                   loading="lazy"
                   width={800}
                   height={800}
-                  className="aspect-auto w-full rounded-2xl object-cover duration-500 group-hover:scale-110"
+                  className="w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
               )}
             </div>
-            <div className="flex flex-1 flex-col p-8">
-              <p className="text-sm/5 text-gray-700">
+            <div className="flex flex-1 flex-col px-4 pt-4 pb-5">
+              <p className="text-xs text-zinc-500 tabular-nums">
                 {displayDate(locale, post?.publishedAt)}
               </p>
-              <div className="mt-2 text-base/7 font-semibold text-flag-950">
+              <div className="mt-1.5 line-clamp-3 text-[0.9375rem]/7 font-medium text-zinc-900 group-hover:text-tone-950">
                 <Link
                   from="/$locale"
                   to="/$locale/post/$slug"
@@ -48,11 +48,11 @@ export default function FeaturedPosts({
                   {post?.title}
                 </Link>
               </div>
-              <div className="mt-2 flex-1 text-sm/6 text-gray-500">
+              <div className="mt-2 line-clamp-3 flex-1 text-sm/6 text-zinc-500">
                 {post?.excerpt}
               </div>
               {post?.author && (
-                <div className="mt-6 flex items-center gap-3">
+                <div className="mt-4 flex items-center gap-2 text-sm">
                   {post?.author?.image && (
                     <img
                       src={imageUrl(post?.author?.image, 100)}
@@ -63,7 +63,7 @@ export default function FeaturedPosts({
                       className="aspect-square size-6 rounded-full object-cover"
                     />
                   )}
-                  <p className="text-gray-700">{post?.author?.name}</p>
+                  <p className="text-zinc-600">{post?.author?.name}</p>
                 </div>
               )}
             </div>

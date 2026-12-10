@@ -22,4 +22,14 @@ describe('about-miles route head', () => {
       'https://www.example.test/zh/about-miles',
     )
   })
+
+  it.each([
+    ['en', 'About Miles | WiMG'],
+    ['zh', '关于文贵 | WiMG'],
+  ])('%s: own localized title, og:title in step', (locale, title) => {
+    const { meta } = head({ locale })
+    expect(meta).toContainEqual({ title })
+    expect(meta?.find((m) => m.property === 'og:title')?.content).toBe(title)
+    expect(meta?.find((m) => m.name === 'twitter:title')?.content).toBe(title)
+  })
 })

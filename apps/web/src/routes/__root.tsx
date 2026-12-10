@@ -34,6 +34,14 @@ export const Route = createRootRoute({
         rel: 'stylesheet',
         href: 'https://api.fontshare.com/css?f%5B%5D=switzer@400,500,600,700&display=swap',
       },
+      // Serif for headings and years: reads as a record, not a campaign.
+      // Google Fonts serves CJK in unicode-range slices, so a page only
+      // downloads the glyphs it shows.
+      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap',
+      },
     ],
   }),
   // So a 404 the router answers above any leaf (unknown /{locale}) is never

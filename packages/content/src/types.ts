@@ -436,13 +436,14 @@ export type FEATURED_POSTS_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: ALL_POSTS_QUERY
-// Query: *[  _type == "post" && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc)[0...$quantity]{  title,  "slug": slug.current,  language,  publishedAt,  excerpt,  author->{    name,    image,  },}
+// Query: *[  _type == "post" && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc)[0...$quantity]{  title,  "slug": slug.current,  language,  publishedAt,  excerpt,  "categories": categories[]->slug.current,  author->{    name,    image,  },}
 export type ALL_POSTS_QUERY_RESULT = Array<{
   title: string | null;
   slug: string | null;
   language: string | null;
   publishedAt: string | null;
   excerpt: string | null;
+  categories: Array<string | null> | null;
   author: {
     name: string | null;
     image: {
@@ -457,13 +458,14 @@ export type ALL_POSTS_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: CATEGORY_POST
-// Query: *[  _type == "post"  && select(defined($categorySlug) => $categorySlug in categories[]->slug.current, true)  && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc){  title,  "slug": slug.current,  language,  publishedAt,  excerpt,  author->{    name,    image,  },}
+// Query: *[  _type == "post"  && select(defined($categorySlug) => $categorySlug in categories[]->slug.current, true)  && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc){  title,  "slug": slug.current,  language,  publishedAt,  excerpt,  "categories": categories[]->slug.current,  author->{    name,    image,  },}
 export type CATEGORY_POST_RESULT = Array<{
   title: string | null;
   slug: string | null;
   language: string | null;
   publishedAt: string | null;
   excerpt: string | null;
+  categories: Array<string | null> | null;
   author: {
     name: string | null;
     image: {

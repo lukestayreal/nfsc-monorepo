@@ -12,11 +12,11 @@
     "typegen": "sanity typegen generate"
   },
   "dependencies": {
-    "groq": "^6.27.0"
+    "groq": "^7.0.0"
   },
   "devDependencies": {
-    "sanity": "^6.27.0",
-    "typescript": "^5.9.3",
+    "sanity": "^7.0.0",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
 }
