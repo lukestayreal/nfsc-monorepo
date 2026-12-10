@@ -11,8 +11,11 @@ its title says 6/16).
 ## Decided with the maintainer
 
 - Two independent, optional fields on `post`, each a fixed list:
-  - **time zone** — 纽约时间 / 北京时间 / 台湾时间 (keys newYork/beijing/taipei → IANA
-    `America/New_York`, `Asia/Shanghai`, `Asia/Taipei`; DST handled).
+  - **time zone** — 纽约时间 / 北京时间 / 台湾时间 / 香港时间 (keys
+    newYork/beijing/taipei/hongKong → IANA `America/New_York`,
+    `Asia/Shanghai`, `Asia/Taipei`, `Asia/Hong_Kong`; DST handled).
+    香港时间 has the same offset as 北京时间; it exists so Hong Kong events
+    read "香港时间 · 香港".
   - **city** — 纽约, 华盛顿, 北京, 台北, 香港.
   They do not have to match (an event in Washington shown in New York time).
 - Labels for both live in the web app's six message files, so editors pick

@@ -107,6 +107,7 @@ export const postType = defineType({
           { title: 'New York 纽约时间', value: 'newYork' },
           { title: 'Beijing 北京时间', value: 'beijing' },
           { title: 'Taiwan 台湾时间', value: 'taipei' },
+          { title: 'Hong Kong 香港时间', value: 'hongKong' },
         ],
       },
     }),

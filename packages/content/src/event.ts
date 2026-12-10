@@ -5,6 +5,7 @@ export const EVENT_TIME_ZONES = {
   newYork: 'America/New_York',
   beijing: 'Asia/Shanghai',
   taipei: 'Asia/Taipei',
+  hongKong: 'Asia/Hong_Kong',
 } as const
 
 export type EventTimeZone = keyof typeof EVENT_TIME_ZONES

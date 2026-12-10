@@ -68,7 +68,8 @@
     "timeZone": {
       "newYork": "hora de Nueva York",
       "beijing": "hora de Pekín",
-      "taipei": "hora de Taiwán"
+      "taipei": "hora de Taiwán",
+      "hongKong": "hora de Hong Kong"
     },
     "city": {
       "newYork": "Nueva York",

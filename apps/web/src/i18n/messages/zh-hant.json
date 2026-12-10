@@ -68,7 +68,8 @@
     "timeZone": {
       "newYork": "紐約時間",
       "beijing": "北京時間",
-      "taipei": "台灣時間"
+      "taipei": "台灣時間",
+      "hongKong": "香港時間"
     },
     "city": {
       "newYork": "紐約",

@@ -227,7 +227,7 @@ export type Post = {
   happenedAt?: string;
   happenedAtPrecision?: DatetimePrecision;
   publishedAt?: string;
-  timeZone?: "newYork" | "beijing" | "taipei";
+  timeZone?: "newYork" | "beijing" | "taipei" | "hongKong";
   city?: "newYork" | "washington" | "beijing" | "taipei" | "hongKong";
   body?: Markdown;
   isFeatured?: boolean;
@@ -415,7 +415,7 @@ export type FEATURED_POSTS_QUERY_RESULT = Array<{
   slug: string | null;
   language: string | null;
   publishedAt: string | null;
-  timeZone: "beijing" | "newYork" | "taipei" | null;
+  timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   mainImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -445,7 +445,7 @@ export type ALL_POSTS_QUERY_RESULT = Array<{
   slug: string | null;
   language: string | null;
   publishedAt: string | null;
-  timeZone: "beijing" | "newYork" | "taipei" | null;
+  timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   city: "beijing" | "hongKong" | "newYork" | "taipei" | "washington" | null;
   happenedAtPrecision: DatetimePrecision | null;
   excerpt: string | null;
@@ -470,7 +470,7 @@ export type CATEGORY_POST_RESULT = Array<{
   slug: string | null;
   language: string | null;
   publishedAt: string | null;
-  timeZone: "beijing" | "newYork" | "taipei" | null;
+  timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   city: "beijing" | "hongKong" | "newYork" | "taipei" | "washington" | null;
   happenedAtPrecision: DatetimePrecision | null;
   excerpt: string | null;
@@ -504,7 +504,7 @@ export type POST_PAGE_QUERY_RESULT = {
   language: string | null;
   languages: Array<string | null>;
   publishedAt: string | null;
-  timeZone: "beijing" | "newYork" | "taipei" | null;
+  timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   city: "beijing" | "hongKong" | "newYork" | "taipei" | "washington" | null;
   happenedAtPrecision: DatetimePrecision | null;
   title: string | null;
@@ -538,19 +538,19 @@ export type POST_PAGE_QUERY_RESULT = {
     title: string | null;
     slug: string;
     publishedAt: string | null;
-    timeZone: "beijing" | "newYork" | "taipei" | null;
+    timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   } | null;
   next: {
     title: string | null;
     slug: string;
     publishedAt: string | null;
-    timeZone: "beijing" | "newYork" | "taipei" | null;
+    timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   } | null;
   related: Array<{
     title: string | null;
     slug: string;
     publishedAt: string | null;
-    timeZone: "beijing" | "newYork" | "taipei" | null;
+    timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
   }>;
 } | null;
 

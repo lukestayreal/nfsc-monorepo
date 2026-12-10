@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Time-zone keys → IANA: `newYork` → `America/New_York`, `beijing` → `Asia/Shanghai`, `taipei` → `Asia/Taipei`. Sanity stores the key (spec amended: keys, not IANA names, so message keys stay simple).
+- Time-zone keys → IANA: `newYork` → `America/New_York`, `beijing` → `Asia/Shanghai`, `taipei` → `Asia/Taipei`, `hongKong` → `Asia/Hong_Kong`. Sanity stores the key (spec amended: keys, not IANA names, so message keys stay simple).
 - City keys: `newYork`, `washington`, `beijing`, `taipei`, `hongKong`.
 - Both fields optional. No time zone → UTC, exactly as today.
 - Hour:minute shown only when `happenedAtPrecision == 'time'`, format `HH:mm`.

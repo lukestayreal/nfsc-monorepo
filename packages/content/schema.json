@@ -1256,6 +1256,10 @@
             {
               "type": "string",
               "value": "taipei"
+            },
+            {
+              "type": "string",
+              "value": "hongKong"
             }
           ]
         },

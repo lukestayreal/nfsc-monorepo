@@ -90,6 +90,7 @@ describe('event time zone', () => {
     expect(displayTime(founded, 'newYork')).toBe('09:24')
     expect(displayTime(founded, 'beijing')).toBe('21:24')
     expect(displayTime(founded, 'taipei')).toBe('21:24')
+    expect(displayTime(founded, 'hongKong')).toBe('21:24')
     expect(displayTime('2020-01-10T14:00:00Z', 'newYork')).toBe('09:00')
   })
   it('falls back to UTC without a zone or with an unknown one', () => {
