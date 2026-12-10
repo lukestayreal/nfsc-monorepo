@@ -51,7 +51,8 @@
     "newestFirst": "Más recientes primero",
     "filter": "Filtrar por categoría",
     "fallbackNotice": "Muchos eventos aún no están disponibles en español y se muestran en {language}.",
-    "yearCount": "{count, plural, one {# entrada} other {# entradas}}"
+    "yearCount": "{count, plural, one {# entrada} other {# entradas}}",
+    "jumpToYear": "Ir al año"
   },
   "about": {
     "viewTimeline": "Ver la cronología completa"

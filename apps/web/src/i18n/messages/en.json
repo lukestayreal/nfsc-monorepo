@@ -51,7 +51,8 @@
     "newestFirst": "Newest first",
     "filter": "Filter by category",
     "fallbackNotice": "Many events aren't available in English yet and are shown in {language}.",
-    "yearCount": "{count, plural, one {# entry} other {# entries}}"
+    "yearCount": "{count, plural, one {# entry} other {# entries}}",
+    "jumpToYear": "Jump to year"
   },
   "about": {
     "viewTimeline": "View the full timeline"

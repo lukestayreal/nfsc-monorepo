@@ -111,6 +111,77 @@ function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+/**
+ * Desktop year index beside the timeline: jump to a year, and see which year
+ * is on screen. Scrolls with buttons, not #hashes, since the hash already
+ * means "highlight this event".
+ */
+function YearNav({ years }: { years: number[] }) {
+  const t = useTranslations('timeline')
+  const [active, setActive] = useState<number>()
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      // The year whose section starts above 40% of the viewport, last wins.
+      const line = window.innerHeight * 0.4
+      let current = years[0]
+      for (const year of years) {
+        const el = document.getElementById(`y-${year}`)
+        if (el && el.getBoundingClientRect().top <= line) current = year
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [years])
+
+  if (years.length < 2) return null
+  return (
+    <nav
+      aria-label={t('jumpToYear')}
+      className="absolute inset-y-0 right-0 hidden w-28 lg:block"
+    >
+      <ol className="sticky top-[calc(var(--year-top)+0.5rem)] flex flex-col gap-0.5 border-l border-tone-100 transition-[top] duration-200 [--year-top:calc(3.5rem+var(--filter-h))] in-data-[header=hidden]:[--year-top:var(--filter-h)]">
+        {years.map((year) => {
+          const isActive = year === active
+          return (
+            <li key={year}>
+              <button
+                type="button"
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() =>
+                  document
+                    .getElementById(`y-${year}`)
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className={clsx(
+                  '-ml-px flex h-8 w-full items-center border-l-2 pl-4 text-left text-sm tabular-nums transition',
+                  isActive
+                    ? 'border-tone-900 font-semibold text-tone-950'
+                    : 'border-transparent text-zinc-400 hover:border-tone-300 hover:text-zinc-700',
+                )}
+              >
+                {year}
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
+  )
+}
+
 /** Typographic hero: title, one line of context, and what the record holds. */
 function Hero({
   entries,
@@ -230,7 +301,9 @@ export default function Timeline({
         {postsGroupByYear.length === 0 ? (
           <p className="py-16 text-center text-sm text-zinc-500">{empty}</p>
         ) : (
-          <div className="relative mt-4 max-w-3xl">
+          <div className="relative mt-4">
+            <YearNav years={years} />
+            <div className="relative max-w-3xl">
             {/* The rail: one line behind every year and event dot. */}
             <span
               aria-hidden="true"
@@ -239,8 +312,10 @@ export default function Timeline({
             {postsGroupByYear.map((item) => (
               <section
                 key={item.year}
+                id={`y-${item.year}`}
                 aria-labelledby={`year-${item.year}`}
-                className="relative pb-6"
+                // Clears the header and the filter bar when jumped to.
+                className="relative scroll-mt-28 pb-6"
               >
                 <h2
                   id={`year-${item.year}`}
@@ -287,6 +362,7 @@ export default function Timeline({
                 </ol>
               </section>
             ))}
+            </div>
           </div>
         )}
       </Container>

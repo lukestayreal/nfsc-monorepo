@@ -51,7 +51,8 @@
     "newestFirst": "최신순",
     "filter": "카테고리로 필터링",
     "fallbackNotice": "많은 사건이 아직 한국어로 제공되지 않아 {language}로 표시됩니다.",
-    "yearCount": "{count}건"
+    "yearCount": "{count}건",
+    "jumpToYear": "연도로 이동"
   },
   "about": {
     "viewTimeline": "전체 연표 보기"

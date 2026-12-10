@@ -24,8 +24,8 @@ describe('about-miles route head', () => {
   })
 
   it.each([
-    ['en', 'About Miles | WiMG'],
-    ['zh', '关于文贵 | WiMG'],
+    ['en', 'About Mr. Guo | WiMG'],
+    ['zh', '关于文贵先生 | WiMG'],
   ])('%s: own localized title, og:title in step', (locale, title) => {
     const { meta } = head({ locale })
     expect(meta).toContainEqual({ title })
