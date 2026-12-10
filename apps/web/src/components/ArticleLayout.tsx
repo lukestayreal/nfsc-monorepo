@@ -3,7 +3,7 @@ import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
 import { displayDate } from '@/lib/date'
-import { langTag } from '@/lib/locale'
+import { fallbackLanguage, langTag, languageName } from '@/lib/locale'
 import { exactPage } from '@/lib/link'
 
 function ArrowLeftIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -34,8 +34,7 @@ export function ArticleLayout({
 }) {
   const t = useTranslations('post')
   // A fallback post (e.g. English on /ja) keeps its own lang.
-  const contentLang =
-    post.language && post.language !== locale ? post.language : undefined
+  const contentLang = fallbackLanguage(post.language, locale)
   const router = useRouter()
   const canGoBack = useCanGoBack()
 
@@ -86,6 +85,16 @@ export function ArticleLayout({
                 </span>
               </time>
             </header>
+            {contentLang && (
+              <p
+                lang={langTag(locale)}
+                className="mt-6 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-600 ring-1 ring-zinc-900/5"
+              >
+                {t('fallbackNotice', {
+                  language: languageName(contentLang, locale),
+                })}
+              </p>
+            )}
             <div className="prose mt-6">{children}</div>
           </article>
         </div>

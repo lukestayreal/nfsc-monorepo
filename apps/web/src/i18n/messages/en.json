@@ -29,7 +29,8 @@
     "viewInTimeline": "View in timeline",
     "moreInCategory": "More in this category",
     "seeAll": "See all",
-    "eventNavigation": "Event navigation"
+    "eventNavigation": "Event navigation",
+    "fallbackNotice": "This event isn't available in English yet — showing the {language} version."
   },
   "footer": {
     "openSource": "whoismilesguo.info is open source",
@@ -45,7 +46,8 @@
     "newestFirst": "Newest first",
     "oldestShort": "Oldest",
     "newestShort": "Newest",
-    "filter": "Filter by category"
+    "filter": "Filter by category",
+    "fallbackNotice": "Many events aren't available in English yet and are shown in {language}."
   },
   "about": {
     "viewTimeline": "View the full timeline"

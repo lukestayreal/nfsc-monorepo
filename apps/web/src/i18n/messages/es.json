@@ -29,7 +29,8 @@
     "viewInTimeline": "Ver en la cronología",
     "moreInCategory": "Más en esta categoría",
     "seeAll": "Ver todo",
-    "eventNavigation": "Navegación entre eventos"
+    "eventNavigation": "Navegación entre eventos",
+    "fallbackNotice": "Este evento aún no está disponible en español; se muestra la versión en {language}."
   },
   "footer": {
     "openSource": "whoismilesguo.info es de código abierto",
@@ -45,7 +46,8 @@
     "newestFirst": "Más recientes primero",
     "oldestShort": "Antiguos",
     "newestShort": "Recientes",
-    "filter": "Filtrar por categoría"
+    "filter": "Filtrar por categoría",
+    "fallbackNotice": "Muchos eventos aún no están disponibles en español y se muestran en {language}."
   },
   "about": {
     "viewTimeline": "Ver la cronología completa"

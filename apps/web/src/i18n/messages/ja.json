@@ -29,7 +29,8 @@
     "viewInTimeline": "タイムラインで見る",
     "moreInCategory": "同じカテゴリーの記事",
     "seeAll": "すべて見る",
-    "eventNavigation": "出来事のナビゲーション"
+    "eventNavigation": "出来事のナビゲーション",
+    "fallbackNotice": "この出来事はまだ日本語版がありません。{language}版を表示しています。"
   },
   "footer": {
     "openSource": "whoismilesguo.info はオープンソースです",
@@ -45,7 +46,8 @@
     "newestFirst": "新しい順",
     "oldestShort": "古い順",
     "newestShort": "新しい順",
-    "filter": "カテゴリーで絞り込む"
+    "filter": "カテゴリーで絞り込む",
+    "fallbackNotice": "多くの出来事はまだ日本語版がなく、{language}で表示しています。"
   },
   "about": {
     "viewTimeline": "タイムライン全体を見る"
