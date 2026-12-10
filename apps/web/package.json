@@ -21,12 +21,12 @@
     "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.89.0",
     "opencc-js": "^1.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "use-intl": "^4.15.2",
+    "use-intl": "^4.16.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -38,8 +38,8 @@
     "nitro": "3.0.261103-rc",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3",
-    "vite": "^8.4.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }
