@@ -87,7 +87,7 @@ export function PostNavigation({
         to="/$locale"
         hash={slug}
         activeOptions={exactPage}
-        className="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-sheen text-sm font-semibold text-white shadow-card transition hover:brightness-125"
+        className="mt-3 flex h-11 items-center justify-center gap-2 rounded-xl border border-tone-200 bg-white text-sm font-medium text-tone-900 shadow-card-soft transition hover:border-tone-300 hover:bg-tone-50"
       >
         <ListTree className="size-4" aria-hidden="true" />
         {t('viewInTimeline')}

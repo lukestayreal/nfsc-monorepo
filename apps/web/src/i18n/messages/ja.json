@@ -2,7 +2,12 @@
   "homePage": {
     "title": "郭文貴（マイルズ・グオ）とは？",
     "readMore": "続きを読む",
-    "subtitle": "こんにちは、{firstName}さん"
+    "subtitle": "こんにちは、{firstName}さん",
+    "eyebrow": "独立編集・公開資料",
+    "intro": "公開された出来事を時系列でまとめた記録です。",
+    "statEntries": "件の記録",
+    "statSpan": "期間",
+    "statTopics": "テーマ"
   },
   "metadata": {
     "description": "郭文貴（マイルズ・グオ）は、中国政府の腐敗と人権侵害を告発したことで知られる中国の著名な実業家・政治活動家です。"
@@ -45,7 +50,8 @@
     "newestFirst": "新しい順",
     "oldestShort": "古い順",
     "newestShort": "新しい順",
-    "filter": "カテゴリーで絞り込む"
+    "filter": "カテゴリーで絞り込む",
+    "yearCount": "{count} 件"
   },
   "about": {
     "viewTimeline": "タイムライン全体を見る"

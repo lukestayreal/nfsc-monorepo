@@ -139,7 +139,7 @@ export function Header() {
   useAutoHideHeader()
 
   return (
-    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full bg-white/90 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/70">
       {/* Hairline fading out at both ends. */}
       <span
         aria-hidden="true"

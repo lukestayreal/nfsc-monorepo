@@ -74,6 +74,16 @@
 @utility bg-wash {
   background-image: var(--gradient-wash);
 }
+/* Home hero: a slate glow from the top over a faint ledger grid that fades
+   out toward the edges. */
+@utility bg-hero {
+  background-image:
+    radial-gradient(70% 90% at 50% 0%, var(--color-tone-100), transparent 70%),
+    linear-gradient(to right, oklch(0.24 0.025 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.24 0.025 255 / 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  mask-image: radial-gradient(90% 100% at 50% 0%, #000 40%, transparent 100%);
+}
 /* Headings only: dark enough end to end to keep AA contrast on white. */
 @utility text-ink {
   background-image: var(--gradient-ink);
