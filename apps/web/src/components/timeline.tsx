@@ -45,14 +45,19 @@ function Appearance({
       id={slug}
       lang={langTag(contentLang)}
       className={clsx(
-        'group relative -mx-3 flex scroll-mt-44 flex-col items-start rounded-xl border px-3 py-3 transition duration-300',
+        'group reveal relative -mx-3 flex scroll-mt-44 flex-col items-start rounded-xl border px-3 py-3 transition duration-300 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-tone-400',
         highlighted
           ? 'border-tone-300 bg-linear-to-r from-tone-100 to-white shadow-card-soft'
           : 'border-transparent hover:border-tone-200/80 hover:bg-linear-to-r hover:from-tone-50 hover:to-white hover:shadow-card-soft',
       )}
     >
       <h3 className="w-full text-[0.9375rem]/7 font-medium text-zinc-900 transition-colors group-hover:text-tone-950">
-        <Link from="/$locale" to="/$locale/post/$slug" params={{ slug }}>
+        <Link
+          from="/$locale"
+          to="/$locale/post/$slug"
+          params={{ slug }}
+          className="outline-none"
+        >
           {/* Makes the whole card clickable. */}
           <span className="absolute inset-0 z-20 rounded-xl" />
           <span className="relative z-10 flex items-start justify-between gap-3">
@@ -200,7 +205,12 @@ export default function Timeline({
 
   return (
     <div className="bg-white [--filter-h:57px]">
-      <Hero entries={posts.length} span={span} topics={categories.length} />
+      <Hero
+        entries={posts.length}
+        span={span}
+        // Under a filter the topic count would contradict the filtered list.
+        topics={category ? 0 : categories.length}
+      />
       <Container className="mt-2 sm:mt-4">
         <CategoryBar categories={categories} active={category} order={order} />
         {postsGroupByYear.length === 0 ? (

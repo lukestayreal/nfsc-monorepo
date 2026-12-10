@@ -36,7 +36,7 @@ describe('buildFeed', () => {
 
   it('builds a zh feed', () => {
     const zh = buildFeed(posts, LocaleEnum.zh)
-    expect(zh).toContain('<title>谁是郭文贵? | WiMG</title>')
+    expect(zh).toContain('<title>谁是郭文贵？ | WiMG</title>')
     expect(zh).toContain('<language>zh</language>')
     expect(zh).toContain(`<link>${siteUrl}/zh/post/first</link>`)
     expect(zh).toContain(`/feed.xml?lang=zh`)

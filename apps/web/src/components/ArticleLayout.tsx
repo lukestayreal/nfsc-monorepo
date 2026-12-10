@@ -70,6 +70,8 @@ export function ArticleLayout({
               {t('backToTimeline')}
             </Link>
           )}
+          {/* Reading progress; CSS scroll-driven, absent where unsupported. */}
+          <div aria-hidden="true" className="reading-progress" />
           <article lang={langTag(contentLang)}>
             <header className="flex flex-col">
               <h1 className="mt-3 font-serif text-[1.625rem]/[1.4] font-bold tracking-tight text-tone-950 sm:text-4xl/tight lg:text-5xl/tight">
