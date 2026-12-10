@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
 import {
   cookieLocale,
+  fallbackLanguage,
   langTag,
+  languageName,
+  mostlyFallback,
   localeCookie,
   pickLocale,
   preferredLocale,
@@ -76,5 +79,51 @@ describe('preferredLocale', () => {
     expect(
       preferredLocale(req({ cookie: 'locale=xx', 'accept-language': 'ja,en;q=0.5' })),
     ).toBe(LocaleEnum.ja)
+  })
+})
+
+describe('fallbackLanguage', () => {
+  it.each([
+    ['en', LocaleEnum.es, 'en'],
+    ['en', LocaleEnum.ja, 'en'],
+    ['en', LocaleEnum.ko, 'en'],
+    ['es', LocaleEnum.es, undefined],
+    ['en', LocaleEnum.en, undefined],
+    ['zh', LocaleEnum.zh, undefined],
+    // Traditional shows converted Simplified posts: by design, not a fallback.
+    ['zh', LocaleEnum.zhHant, undefined],
+    ['zh-hant', LocaleEnum.zhHant, undefined],
+    [null, LocaleEnum.es, undefined],
+    [undefined, LocaleEnum.es, undefined],
+  ])('%j on %s → %j', (language, locale, expected) => {
+    expect(fallbackLanguage(language, locale)).toBe(expected)
+  })
+})
+
+describe('mostlyFallback', () => {
+  const posts = (...languages: string[]) => languages.map((language) => ({ language }))
+  it('is true when every post is a fallback', () => {
+    expect(mostlyFallback(posts('en', 'en'), LocaleEnum.es)).toBe(true)
+  })
+  it('is true when more than half are', () => {
+    expect(mostlyFallback(posts('en', 'en', 'ja'), LocaleEnum.ja)).toBe(true)
+  })
+  it('is false at half or less', () => {
+    expect(mostlyFallback(posts('en', 'ja'), LocaleEnum.ja)).toBe(false)
+  })
+  it('is false for converted Traditional and for no posts', () => {
+    expect(mostlyFallback(posts('zh', 'zh-hant'), LocaleEnum.zhHant)).toBe(false)
+    expect(mostlyFallback([], LocaleEnum.es)).toBe(false)
+  })
+})
+
+describe('languageName', () => {
+  it.each([
+    ['en', LocaleEnum.es, 'inglés'],
+    ['en', LocaleEnum.ja, '英語'],
+    ['en', LocaleEnum.ko, '영어'],
+    ['en', LocaleEnum.en, 'English'],
+  ])('%s in %s → %s', (language, locale, expected) => {
+    expect(languageName(language, locale)).toBe(expected)
   })
 })

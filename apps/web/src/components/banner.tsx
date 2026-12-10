@@ -1,16 +1,14 @@
 import { useTranslations } from 'use-intl'
-import { BrandMark } from './brand-mark'
 
 export default function Banner() {
   const t = useTranslations('homePage')
 
   return (
-    <div className="mt-10 flex flex-col items-center justify-center gap-5 text-center">
-      <p className="inline-flex items-center gap-2 text-sm font-semibold text-flag-900">
-        <BrandMark />
-        WiMG
+    <div className="flex flex-col items-center justify-center pt-12 text-center sm:pt-16">
+      <p className="inline-flex items-center rounded-full border border-tone-200 bg-white/70 px-3 py-1 text-xs font-medium text-tone-700 backdrop-blur">
+        {t('eyebrow')}
       </p>
-      <h1 className="text-ink pb-1 text-3xl font-bold tracking-tight sm:text-5xl">
+      <h1 className="text-ink mt-5 pb-1 font-serif text-4xl font-bold tracking-tight sm:text-5xl">
         {t('title')}
       </h1>
     </div>

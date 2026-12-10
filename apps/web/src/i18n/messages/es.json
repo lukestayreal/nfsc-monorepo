@@ -2,7 +2,12 @@
   "homePage": {
     "title": "¿Quién es Miles Guo?",
     "readMore": "Leer más",
-    "subtitle": "Hola, {firstName}"
+    "subtitle": "Hola, {firstName}",
+    "eyebrow": "Independiente · Registro público",
+    "intro": "Un registro cronológico de hechos públicos.",
+    "statEntries": "Entradas",
+    "statSpan": "Periodo",
+    "statTopics": "Temas"
   },
   "metadata": {
     "description": "Miles Guo es un destacado empresario y activista político chino, conocido por denunciar la corrupción y las violaciones de derechos humanos dentro del Gobierno chino."
@@ -29,7 +34,8 @@
     "viewInTimeline": "Ver en la cronología",
     "moreInCategory": "Más en esta categoría",
     "seeAll": "Ver todo",
-    "eventNavigation": "Navegación entre eventos"
+    "eventNavigation": "Navegación entre eventos",
+    "fallbackNotice": "Este evento aún no está disponible en español; se muestra la versión en {language}."
   },
   "footer": {
     "openSource": "whoismilesguo.info es de código abierto",
@@ -43,7 +49,9 @@
     "all": "Todo",
     "oldestFirst": "Más antiguos primero",
     "newestFirst": "Más recientes primero",
-    "filter": "Filtrar por categoría"
+    "filter": "Filtrar por categoría",
+    "fallbackNotice": "Muchos eventos aún no están disponibles en español y se muestran en {language}.",
+    "yearCount": "{count, plural, one {# entrada} other {# entradas}}"
   },
   "about": {
     "viewTimeline": "Ver la cronología completa"

@@ -9,7 +9,7 @@ const chipLink = 'group inline-flex h-11 flex-none items-center'
 const chip =
   'inline-flex h-9 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition'
 const chipIdle =
-  'bg-flag-50 text-flag-900/80 group-hover:bg-flag-100 group-hover:text-flag-900'
+  'bg-tone-50 text-tone-900/80 group-hover:bg-tone-100 group-hover:text-tone-900'
 const chipActive = 'bg-sheen text-white shadow-flag'
 
 /**
@@ -125,7 +125,7 @@ export function CategoryBar({
           aria-label={orderLabel}
           // Icon-only (44×44) on phones so it never squeezes the chips or
           // gets cut short; the full label joins it from `sm` up.
-          className="hover:text-flag-900 mr-2 inline-flex h-11 min-w-11 flex-none items-center justify-center gap-1.5 border-l border-zinc-100 px-2 text-xs font-medium whitespace-nowrap text-zinc-600 sm:mr-0 sm:pl-3"
+          className="hover:text-tone-900 mr-2 inline-flex h-11 min-w-11 flex-none items-center justify-center gap-1.5 border-l border-zinc-100 px-2 text-xs font-medium whitespace-nowrap text-zinc-600 sm:mr-0 sm:pl-3"
         >
           <OrderIcon className="size-5 sm:size-4" aria-hidden="true" />
           <span className="hidden sm:inline">{orderLabel}</span>

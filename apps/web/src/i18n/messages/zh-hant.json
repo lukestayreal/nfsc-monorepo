@@ -1,8 +1,13 @@
 {
   "homePage": {
-    "title": "誰是郭文貴?",
+    "title": "誰是郭文貴？",
     "readMore": "了解更多",
-    "subtitle": "你好 {firstName}"
+    "subtitle": "你好 {firstName}",
+    "eyebrow": "獨立整理 · 公開資料",
+    "intro": "按時間整理的公開事件記錄。",
+    "statEntries": "條記錄",
+    "statSpan": "時間跨度",
+    "statTopics": "個主題"
   },
   "metadata": {
     "description": "郭文貴是中國著名的商人和政治活動家，他以揭露中國政府腐敗和人權侵犯而聞名。"
@@ -29,7 +34,8 @@
     "viewInTimeline": "在時間線中查看",
     "moreInCategory": "同分類更多",
     "seeAll": "全部",
-    "eventNavigation": "事件導覽"
+    "eventNavigation": "事件導覽",
+    "fallbackNotice": "此事件暫無繁體中文版本，現顯示{language}版本。"
   },
   "footer": {
     "openSource": "whoismilesguo.info 是開源專案",
@@ -43,7 +49,9 @@
     "all": "全部",
     "oldestFirst": "最早在前",
     "newestFirst": "最新在前",
-    "filter": "按分類篩選"
+    "filter": "按分類篩選",
+    "fallbackNotice": "許多事件暫無繁體中文版本，以{language}顯示。",
+    "yearCount": "{count} 條"
   },
   "about": {
     "viewTimeline": "查看完整時間線"
