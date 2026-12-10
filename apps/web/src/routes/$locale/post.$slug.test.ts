@@ -27,16 +27,18 @@ describe('post route loader', () => {
     })
   })
 
-  it('head falls back to a not-found title with the locale description', () => {
+  it('head falls back to the localized 404 title tags', () => {
     const head = (
       Route.options.head as (ctx: unknown) => {
         meta: Record<string, string>[]
         links: Record<string, string>[]
       }
-    )({ params: { locale: 'en', slug: 'x' }, loaderData: undefined })
-    expect(head.meta[0]).toEqual({ title: 'Post not found' })
-    expect(head.meta[1].name).toBe('description')
-    expect(head.meta[1].content).toBeTruthy()
+    )({ params: { locale: 'zh', slug: 'x' }, loaderData: undefined })
+    expect(head.meta).toEqual([
+      { title: '页面不存在 | WiMG' },
+      { name: 'twitter:title', content: '页面不存在 | WiMG' },
+      { property: 'og:title', content: '页面不存在 | WiMG' },
+    ])
   })
 
   it('head sets og:url to the post path', () => {

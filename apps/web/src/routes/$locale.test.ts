@@ -7,10 +7,12 @@ vi.mock('@/lib/image', () => ({
 
 import { Route } from './$locale'
 
-const head = (params: Record<string, string>) =>
+const head = (params: Record<string, string>, matches: unknown[] = []) =>
   (Route.options.head as (ctx: unknown) => { meta?: Record<string, string>[] })(
-    { params },
+    { params, matches },
   )
+const title = (meta?: Record<string, string>[]) =>
+  meta?.find((m) => 'title' in m)?.title
 
 describe('$locale route head', () => {
   // The home page (?category=...) inherits this, so og:url never has a query.
@@ -18,6 +20,31 @@ describe('$locale route head', () => {
     const { meta } = head({ locale: 'en' })
     expect(meta?.find((m) => m.property === 'og:url')?.content).toBe(
       'https://www.example.test/en',
+    )
+  })
+})
+
+describe('$locale route head on a 404', () => {
+  it('keeps the home title when nothing is missing', () => {
+    expect(title(head({ locale: 'en' }, [{ status: 'success' }]).meta)).toMatch(
+      /^Miles Guo - /,
+    )
+  })
+
+  it.each([
+    ['a thrown notFound()', { status: 'notFound' }],
+    ['no matching route', { status: 'success', _notFound: true }],
+  ])('uses the localized 404 title for %s', (_, match) => {
+    const { meta } = head({ locale: 'ja' }, [match])
+    expect(title(meta)).toBe('ページが見つかりません | WiMG')
+    expect(meta?.find((m) => m.property === 'og:title')?.content).toBe(
+      'ページが見つかりません | WiMG',
+    )
+  })
+
+  it('unknown locale: English 404 title', () => {
+    expect(title(head({ locale: 'fr' }, [{ status: 'notFound' }]).meta)).toBe(
+      'Page not found | WiMG',
     )
   })
 })

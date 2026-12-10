@@ -3,13 +3,17 @@ export const PAGE_CACHE_CONTROL =
 
 const NOT_FOUND_CACHE_CONTROL = 'no-store'
 
+type MatchStatus = { status?: string; _notFound?: unknown }
+
+/** True when some match is a 404 (a thrown notFound() or no matching route). */
+export const hasNotFound = (matches?: ReadonlyArray<MatchStatus>) =>
+  !!matches?.some((m) => m.status === 'notFound' || m._notFound)
+
 /** Route `headers` helper: cache pages at the CDN, but never 404s or errors. */
-export function pageHeaders(ctx?: {
-  matches?: ReadonlyArray<{ status?: string; _notFound?: unknown }>
-}) {
-  const uncacheable = ctx?.matches?.some(
-    (m) => m.status === 'notFound' || m.status === 'error' || m._notFound,
-  )
+export function pageHeaders(ctx?: { matches?: ReadonlyArray<MatchStatus> }) {
+  const uncacheable =
+    hasNotFound(ctx?.matches) ||
+    !!ctx?.matches?.some((m) => m.status === 'error')
   return {
     'cache-control': uncacheable ? NOT_FOUND_CACHE_CONTROL : PAGE_CACHE_CONTROL,
   }

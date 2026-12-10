@@ -106,21 +106,33 @@ function imageMeta(url: string, alt: string): MetaTag[] {
   ]
 }
 
+/** Browser/share title of a page other than home or a post. */
+export const pageTitle = (page: string) => `${page} | ${SITE_NAME}`
+
+/** The title tags, kept in step: <title>, og:title and twitter:title. */
+const titleMeta = (title: string): MetaTag[] => [
+  { title },
+  { name: 'twitter:title', content: title },
+  { property: 'og:title', content: title },
+]
+
+/**
+ * Site-wide tags for a page in `locale`. `title` defaults to the home page's;
+ * other pages pass their own, e.g. pageTitle(...).
+ */
 export function siteHead(
   locale: LocaleEnum,
   path: string,
+  title: string = SITE_TITLE[locale],
 ): { meta: MetaTag[] } {
-  const title = SITE_TITLE[locale]
   const description = messages[locale].metadata.description
 
   return {
     meta: [
-      { title },
+      ...titleMeta(title),
       { name: 'description', content: description },
       { name: 'keywords', content: keywords.join(', ') },
-      { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
-      { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       ...baseMeta(locale, path, 'website'),
       ...imageMeta(`${SITE_URL}${SITE_IMAGE[locale]}`, SITE_IMAGE_ALT[locale]),
@@ -128,12 +140,18 @@ export function siteHead(
   }
 }
 
-/** Head of a post page whose slug matched nothing. */
+export const aboutTitle = (locale: LocaleEnum) =>
+  pageTitle(messages[locale].header.aboutMilesGuo)
+
+export const notFoundTitle = (locale: LocaleEnum) =>
+  pageTitle(messages[locale].notFound.title)
+
+/**
+ * Title tags of a 404. Only the title: the rest comes from the $locale
+ * route's siteHead, and a leaf's tags win over its parent's.
+ */
 export const notFoundHead = (locale: LocaleEnum) => ({
-  meta: [
-    { title: 'Post not found' },
-    { name: 'description', content: messages[locale].metadata.description },
-  ],
+  meta: titleMeta(notFoundTitle(locale)),
 })
 
 export function postHead(
