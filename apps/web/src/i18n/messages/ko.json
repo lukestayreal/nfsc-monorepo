@@ -51,7 +51,8 @@
     "oldestShort": "오래된 순",
     "newestShort": "최신순",
     "filter": "카테고리로 필터링",
-    "yearCount": "{count}건"
+    "yearCount": "{count}건",
+    "jumpToYear": "연도로 이동"
   },
   "about": {
     "viewTimeline": "전체 연표 보기"

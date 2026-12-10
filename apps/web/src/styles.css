@@ -167,9 +167,9 @@
    markdown bodies need. CJK text gets a looser line height. */
 @layer components {
   .prose {
-    color: var(--color-zinc-700);
-    font-size: 1rem;
-    line-height: 1.7;
+    color: var(--color-zinc-800);
+    font-size: 1.0625rem;
+    line-height: 1.75;
     overflow-wrap: break-word;
   }
   :lang(zh) .prose,
@@ -221,10 +221,34 @@
   .markdown li + li {
     margin-top: 0.5em;
   }
+  /* Quotes read as cited material: a tinted card with a slate rule. */
   .markdown blockquote {
-    border-left: 3px solid var(--color-tone-300);
-    padding-left: 1em;
-    color: var(--color-zinc-600);
+    border-left: 3px solid var(--color-tone-400);
+    border-radius: 0 0.75rem 0.75rem 0;
+    background: linear-gradient(90deg, var(--color-tone-50), transparent);
+    padding: 0.75em 1em;
+    color: var(--color-zinc-700);
+  }
+  .markdown strong {
+    color: var(--color-tone-950);
+    font-weight: 600;
+  }
+  .markdown hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-tone-200), transparent);
+    margin-block: 2em;
+  }
+  .md-figure {
+    display: block;
+  }
+  .md-caption {
+    display: block;
+    margin-top: 0.5em;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-zinc-500);
+    text-align: center;
   }
   .markdown img {
     border-radius: 0.75rem;

@@ -51,7 +51,8 @@
     "oldestShort": "最早",
     "newestShort": "最新",
     "filter": "按分类筛选",
-    "yearCount": "{count} 条"
+    "yearCount": "{count} 条",
+    "jumpToYear": "跳转到年份"
   },
   "about": {
     "viewTimeline": "查看完整时间线"

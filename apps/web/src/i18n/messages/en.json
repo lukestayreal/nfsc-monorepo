@@ -51,7 +51,8 @@
     "oldestShort": "Oldest",
     "newestShort": "Newest",
     "filter": "Filter by category",
-    "yearCount": "{count, plural, one {# entry} other {# entries}}"
+    "yearCount": "{count, plural, one {# entry} other {# entries}}",
+    "jumpToYear": "Jump to year"
   },
   "about": {
     "viewTimeline": "View the full timeline"

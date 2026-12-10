@@ -51,7 +51,8 @@
     "oldestShort": "古い順",
     "newestShort": "新しい順",
     "filter": "カテゴリーで絞り込む",
-    "yearCount": "{count} 件"
+    "yearCount": "{count} 件",
+    "jumpToYear": "年へ移動"
   },
   "about": {
     "viewTimeline": "タイムライン全体を見る"

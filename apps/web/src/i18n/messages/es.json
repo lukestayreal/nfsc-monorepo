@@ -51,7 +51,8 @@
     "oldestShort": "Antiguos",
     "newestShort": "Recientes",
     "filter": "Filtrar por categoría",
-    "yearCount": "{count, plural, one {# entrada} other {# entradas}}"
+    "yearCount": "{count, plural, one {# entrada} other {# entradas}}",
+    "jumpToYear": "Ir al año"
   },
   "about": {
     "viewTimeline": "Ver la cronología completa"
