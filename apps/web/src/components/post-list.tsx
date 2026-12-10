@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRightIcon } from 'lucide-react'
 import { useTranslations } from 'use-intl'
-import type { CATEGORY_POSTResult, LocaleEnum } from '@nfsc/content'
+import type { CATEGORY_POST_RESULT, LocaleEnum } from '@nfsc/content'
 import { imageUrl } from '@/lib/image'
 import { displayDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
@@ -10,7 +10,7 @@ export const PostList = ({
   posts,
   locale,
 }: {
-  posts: CATEGORY_POSTResult
+  posts: CATEGORY_POST_RESULT
   locale: LocaleEnum
 }) => {
   const t = useTranslations('post')

@@ -68,7 +68,7 @@ export function langTag(locale: string | null | undefined) {
 }
 
 /** Cookie holding the language a visitor picked in the switcher. */
-export const LOCALE_COOKIE = 'locale'
+const LOCALE_COOKIE = 'locale'
 const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 export function localeCookie(locale: LocaleEnum): string {

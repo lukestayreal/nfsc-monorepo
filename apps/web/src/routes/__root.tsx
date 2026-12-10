@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-router'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
-import { defaultLocale, isLocale } from '@nfsc/content'
+import { toLocale } from '@nfsc/content'
 import { useEffect, type ReactNode } from 'react'
 import { reloadOnceForSkew } from '@/lib/skew'
 import { langTag } from '@/lib/locale'
@@ -61,8 +61,7 @@ function useReloadOnStaleChunk() {
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
-  const params = useParams({ strict: false })
-  const locale = isLocale(params.locale) ? params.locale : defaultLocale
+  const locale = toLocale(useParams({ strict: false }).locale)
   useReloadOnStaleChunk()
   return (
     <html

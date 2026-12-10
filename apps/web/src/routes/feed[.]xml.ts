@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { defaultLocale, isLocale } from '@nfsc/content'
+import { toLocale } from '@nfsc/content'
 import { cachedResponse } from '@/lib/cache'
 import { getFeedPosts } from '@/lib/content.functions'
 import { buildFeed } from '@/lib/feed'
@@ -9,9 +9,7 @@ export const Route = createFileRoute('/feed.xml')({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const url = new URL(request.url)
-        const lang = url.searchParams.get('lang')
-        const locale = isLocale(lang) ? lang : defaultLocale
+        const locale = toLocale(new URL(request.url).searchParams.get('lang'))
         const posts = await getFeedPosts({ data: { locale } })
         return cachedResponse(
           buildFeed(posts, locale),

@@ -10,15 +10,15 @@ import {
   fallbackLocale,
   POST_PAGE_QUERY,
   SITEMAP_POSTS_QUERY,
-  type ALL_POSTS_QUERYResult,
-  type CATEGORIES_QUERYResult,
-  type CATEGORY_POSTResult,
-  type FEATURED_POSTS_QUERYResult,
-  type FEED_POSTS_QUERYResult,
+  type ALL_POSTS_QUERY_RESULT,
+  type CATEGORIES_QUERY_RESULT,
+  type CATEGORY_POST_RESULT,
+  type FEATURED_POSTS_QUERY_RESULT,
+  type FEED_POSTS_QUERY_RESULT,
   type POST_PAGE_QUERY_RESULT,
   type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'
-// Server-only module: only referenced inside handlers (stripped from the client).
+// Server-only modules: only reached from handlers (stripped from the client).
 import { sanityClient } from './sanity.server'
 import { forLocale } from './hant.server'
 import { cacheRpcResponse } from './rpc-cache.server'
@@ -34,37 +34,37 @@ type Serializable<T> = unknown extends T
       : T
 
 const localeSchema = z.enum(LocaleEnum)
-
-// GROQ params: posts without a version in `language` show their `fallback` one.
-const langParams = (locale: LocaleEnum) => ({
-  language: locale,
-  fallback: fallbackLocale(locale),
-})
 const localeInput = z.object({ locale: localeSchema })
+
+/**
+ * Fetch a localized query. GROQ params: posts without a version in
+ * `language` show their `fallback` one.
+ */
+const fetchLocalized = <T>(
+  query: string,
+  locale: LocaleEnum,
+  params: Record<string, unknown> = {},
+) =>
+  sanityClient.fetch<Serializable<T>>(query, {
+    ...params,
+    language: locale,
+    fallback: fallbackLocale(locale),
+  })
 
 export const getTimelineData = createServerFn({ method: 'GET' })
   .validator(
     z.object({ locale: localeSchema, category: z.string().optional() }),
   )
-  .handler(async ({ data }) => {
-    const { locale, category } = data
+  .handler(async ({ data: { locale, category } }) => {
     const [posts, categories] = await Promise.all([
       category
-        ? sanityClient.fetch<Serializable<CATEGORY_POSTResult>>(CATEGORY_POST, {
+        ? fetchLocalized<CATEGORY_POST_RESULT>(CATEGORY_POST, locale, {
             categorySlug: category,
-            ...langParams(locale),
           })
-        : sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(
-            ALL_POSTS_QUERY,
-            {
-              quantity: 100,
-              ...langParams(locale),
-            },
-          ),
-      sanityClient.fetch<Serializable<CATEGORIES_QUERYResult>>(
-        CATEGORIES_QUERY,
-        langParams(locale),
-      ),
+        : fetchLocalized<ALL_POSTS_QUERY_RESULT>(ALL_POSTS_QUERY, locale, {
+            quantity: 100,
+          }),
+      fetchLocalized<CATEGORIES_QUERY_RESULT>(CATEGORIES_QUERY, locale),
     ])
     cacheRpcResponse()
     return forLocale(locale, { posts, categories })
@@ -72,12 +72,12 @@ export const getTimelineData = createServerFn({ method: 'GET' })
 
 export const getPostPage = createServerFn({ method: 'GET' })
   .validator(z.object({ locale: localeSchema, slug: z.string().min(1) }))
-  .handler(async ({ data }) => {
-    const { locale, slug } = data
+  .handler(async ({ data: { locale, slug } }) => {
     // One round trip: the post and its previous/next/related.
-    const page = await sanityClient.fetch<Serializable<POST_PAGE_QUERY_RESULT>>(
+    const page = await fetchLocalized<POST_PAGE_QUERY_RESULT>(
       POST_PAGE_QUERY,
-      { slug, ...langParams(locale) },
+      locale,
+      { slug },
     )
     if (!page) return null
     const { previous, next, related, relatedCategory, ...post } = page
@@ -96,19 +96,13 @@ export const getPostPage = createServerFn({ method: 'GET' })
 // About page: featured posts (3) and latest posts (5).
 export const getAboutMilesData = createServerFn({ method: 'GET' })
   .validator(localeInput)
-  .handler(async ({ data }) => {
-    const { locale } = data
+  .handler(async ({ data: { locale } }) => {
     const [featuredPosts, posts] = await Promise.all([
-      sanityClient.fetch<Serializable<FEATURED_POSTS_QUERYResult>>(
-        FEATURED_POSTS_QUERY,
-        {
-          quantity: 3,
-          ...langParams(locale),
-        },
-      ),
-      sanityClient.fetch<Serializable<ALL_POSTS_QUERYResult>>(ALL_POSTS_QUERY, {
+      fetchLocalized<FEATURED_POSTS_QUERY_RESULT>(FEATURED_POSTS_QUERY, locale, {
+        quantity: 3,
+      }),
+      fetchLocalized<ALL_POSTS_QUERY_RESULT>(ALL_POSTS_QUERY, locale, {
         quantity: 5,
-        ...langParams(locale),
       }),
     ])
     cacheRpcResponse()
@@ -117,13 +111,10 @@ export const getAboutMilesData = createServerFn({ method: 'GET' })
 
 export const getFeedPosts = createServerFn({ method: 'GET' })
   .validator(localeInput)
-  .handler(async ({ data }) =>
+  .handler(async ({ data: { locale } }) =>
     forLocale(
-      data.locale,
-      await sanityClient.fetch<Serializable<FEED_POSTS_QUERYResult>>(
-        FEED_POSTS_QUERY,
-        langParams(data.locale),
-      ),
+      locale,
+      await fetchLocalized<FEED_POSTS_QUERY_RESULT>(FEED_POSTS_QUERY, locale),
     ),
   )
 

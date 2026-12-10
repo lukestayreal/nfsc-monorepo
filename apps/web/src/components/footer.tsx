@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import { BrandMark } from './brand-mark'
-import { exactPage } from '@/lib/link'
+import { exactPage, NAV_LINKS } from '@/lib/link'
 import { useLocale } from '@/i18n/useLocale'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -34,22 +34,17 @@ export default function Footer() {
           WiMG
         </span>
         <nav className="flex items-center gap-2" aria-label="Footer">
-          <Link
-            params={{ locale }}
-            to="/$locale"
-            activeOptions={exactPage}
-            className={linkClass}
-          >
-            {t('header.home')}
-          </Link>
-          <Link
-            params={{ locale }}
-            to="/$locale/about-miles"
-            activeOptions={exactPage}
-            className={linkClass}
-          >
-            {t('header.aboutMilesGuo')}
-          </Link>
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              params={{ locale }}
+              to={item.to}
+              activeOptions={exactPage}
+              className={linkClass}
+            >
+              {t(`header.${item.label}`)}
+            </Link>
+          ))}
           <a
             href="https://github.com/lukestayreal/nfsc-monorepo/tree/main/apps/web"
             className={linkClass}

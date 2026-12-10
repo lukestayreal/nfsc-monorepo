@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, Outlet } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useTranslations } from 'use-intl'
-import { defaultLocale, isLocale } from '@nfsc/content'
+import { isLocale, toLocale } from '@nfsc/content'
 import { ButtonLink } from '@/components/button'
 import Layout from '@/components/layout'
 import { IntlProvider } from '@/i18n/IntlProvider'
@@ -27,7 +27,7 @@ export const Route = createFileRoute('/$locale')({
   // `/{locale}` even with ?category=.
   // On a 404 for an unknown locale this still runs, with the raw param.
   head: ({ params }) => {
-    const locale = shellLocale(params.locale)
+    const locale = toLocale(params.locale)
     return siteHead(locale, `/${locale}`)
   },
   headers: pageHeaders,
@@ -35,13 +35,9 @@ export const Route = createFileRoute('/$locale')({
   notFoundComponent: NotFound,
 })
 
-/** The route's locale, or the default one when the param is not a locale (404). */
-function shellLocale(param: unknown) {
-  return isLocale(param) ? param : defaultLocale
-}
-
 function Shell({ children }: { children: ReactNode }) {
-  const locale = shellLocale(Route.useParams().locale)
+  // The default locale when the param is not a locale (404).
+  const locale = toLocale(Route.useParams().locale)
   return (
     <IntlProvider locale={locale}>
       <div className="flex w-full">
@@ -72,19 +68,17 @@ function NotFoundContent() {
   const t = useTranslations('notFound')
   const locale = useLocale()
   return (
-    <>
-      <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
-        <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
-        <ButtonLink
-          to="/$locale"
-          params={{ locale }}
-          activeOptions={exactPage}
-          className="mt-8"
-        >
-          {t('backHome')}
-        </ButtonLink>
-      </div>
-    </>
+    <div className="flex flex-col items-center justify-center px-4 py-32 text-center">
+      <h1 className="text-4xl font-bold tracking-tight text-flag-900">404</h1>
+      <p className="mt-4 text-base text-zinc-600">{t('title')}</p>
+      <ButtonLink
+        to="/$locale"
+        params={{ locale }}
+        activeOptions={exactPage}
+        className="mt-8"
+      >
+        {t('backHome')}
+      </ButtonLink>
+    </div>
   )
 }
