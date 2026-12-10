@@ -40,7 +40,7 @@ export function ArticleLayout({
   const canGoBack = useCanGoBack()
 
   const backClass =
-    'group mb-6 inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-full bg-white pr-4 pl-3 text-sm font-medium text-zinc-600 shadow-flag-soft ring-1 ring-flag-900/10 transition hover:text-flag-900 hover:ring-flag-900/25 xl:absolute xl:top-0 xl:right-full xl:mr-8 xl:mb-0'
+    'group mb-6 inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-full bg-white pr-4 pl-3 text-sm font-medium text-zinc-600 shadow-card-soft ring-1 ring-tone-900/10 transition hover:text-tone-900 hover:ring-tone-900/25 xl:absolute xl:top-0 xl:right-full xl:mr-8 xl:mb-0'
   const backIcon = (
     <ArrowLeftIcon className="h-4 w-4 stroke-current transition group-hover:-translate-x-0.5" />
   )
@@ -72,7 +72,7 @@ export function ArticleLayout({
           )}
           <article lang={langTag(contentLang)}>
             <header className="flex flex-col">
-              <h1 className="mt-3 text-[1.625rem]/[1.4] font-bold tracking-tight text-flag-950 sm:text-4xl/tight lg:text-5xl/tight">
+              <h1 className="mt-3 font-serif text-[1.625rem]/[1.4] font-bold tracking-tight text-tone-950 sm:text-4xl/tight lg:text-5xl/tight">
                 {post.title}
               </h1>
               <time
@@ -80,7 +80,7 @@ export function ArticleLayout({
                 lang={contentLang && langTag(locale)}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
-                <span className="h-4 w-0.5 rounded-full bg-star-gradient" />
+                <span className="h-4 w-0.5 rounded-full bg-linear-to-b from-tone-300 to-tone-700" />
                 <span className="ml-3">
                   {displayDate(locale, post.publishedAt)}
                 </span>

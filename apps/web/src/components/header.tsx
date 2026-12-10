@@ -4,7 +4,6 @@ import { useTranslations } from 'use-intl'
 import { LocaleEnum, locales } from '@nfsc/content'
 import { useLocale } from '@/i18n/useLocale'
 import { langTag, localeCookie } from '@/lib/locale'
-import { BrandMark } from './brand-mark'
 import { exactPage, NAV_LINKS } from '@/lib/link'
 
 const LANGUAGES: Record<LocaleEnum, { short: string; name: string }> = {
@@ -48,7 +47,7 @@ function LocaleMenu() {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-flag-50 hover:text-flag-900 hover:ring-flag-200"
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 transition hover:bg-tone-50 hover:text-tone-900 hover:ring-tone-200"
       >
         {LANGUAGES[locale].short}
         <svg
@@ -91,7 +90,7 @@ function LocaleMenu() {
                   document.cookie = localeCookie(l)
                   setOpen(false)
                 }}
-                className="flex h-11 items-center px-4 text-sm text-zinc-700 transition hover:bg-flag-50 hover:text-flag-900 aria-[current=true]:font-semibold aria-[current=true]:text-flag-900"
+                className="flex h-11 items-center px-4 text-sm text-zinc-700 transition hover:bg-tone-50 hover:text-tone-900 aria-[current=true]:font-semibold aria-[current=true]:text-tone-900"
               >
                 {LANGUAGES[l].name}
               </Link>
@@ -141,10 +140,10 @@ export function Header() {
 
   return (
     <header className="sticky inset-x-0 top-0 z-50 transition-transform duration-200 in-data-[header=hidden]:-translate-y-full bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
-      {/* Hairline: the flag blue fading out at both ends. */}
+      {/* Hairline fading out at both ends. */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-flag-900/25 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-tone-900/25 to-transparent"
       />
       <nav
         aria-label="Global"
@@ -154,9 +153,8 @@ export function Header() {
           params={{ locale }}
           to="/$locale"
           activeOptions={exactPage}
-          className="mr-auto -ml-2 inline-flex h-11 items-center gap-2 px-2 text-base font-bold tracking-tight text-flag-900"
+          className="mr-auto -ml-2 inline-flex h-11 items-center gap-2 px-2 text-base font-bold tracking-tight text-tone-900"
         >
-          <BrandMark />
           WiMG
         </Link>
         {NAV_LINKS.map((item) => (
@@ -165,7 +163,7 @@ export function Header() {
             key={item.to}
             to={item.to}
             activeOptions={exactPage}
-            className="inline-flex h-11 items-center whitespace-nowrap px-2 text-sm font-medium text-zinc-600 transition hover:text-flag-900 data-[status=active]:text-flag-900 data-[status=active]:underline data-[status=active]:decoration-star-deep data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
+            className="inline-flex h-11 items-center whitespace-nowrap px-2 text-sm font-medium text-zinc-600 transition hover:text-tone-900 data-[status=active]:text-tone-900 data-[status=active]:underline data-[status=active]:decoration-tone-900 data-[status=active]:decoration-[3px] data-[status=active]:underline-offset-8"
           >
             {t(item.label)}
           </Link>

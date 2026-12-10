@@ -45,17 +45,17 @@ function Appearance({
       lang={langTag(contentLang)}
       className={clsx(
         'group relative -mx-3 flex scroll-mt-44 flex-col items-start rounded-xl px-3 py-3 transition-colors duration-700',
-        highlighted && 'bg-linear-to-r from-star/25 to-star/5 ring-1 ring-star-deep/60',
+        highlighted && 'bg-linear-to-r from-tone-100 to-tone-50/0 ring-1 ring-tone-300',
       )}
     >
-      <h3 className="w-full text-base/7 font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-flag-900">
+      <h3 className="w-full font-serif text-base/7 font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-tone-900">
         {/* Hover wash; the link's overlay span makes the whole card clickable. */}
-        <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-linear-to-r from-flag-50 to-flag-50/0 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
+        <div className="absolute -inset-x-4 -inset-y-3 z-0 scale-95 bg-linear-to-r from-tone-50 to-tone-50/0 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 sm:-inset-x-6 sm:rounded-2xl" />
         <Link from="/$locale" to="/$locale/post/$slug" params={{ slug }}>
           <span className="absolute -inset-x-4 -inset-y-3 z-20 sm:-inset-x-6 sm:rounded-2xl" />
           <span className="relative z-10 flex items-start justify-between gap-3">
             <span>{shownTitle}</span>
-            <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-flag-900" />
+            <ChevronRightIcon className="mt-1 size-4 flex-none stroke-zinc-400 transition group-hover:translate-x-0.5 group-hover:stroke-tone-900" />
           </span>
         </Link>
       </h3>
@@ -128,7 +128,7 @@ export default function Timeline({
     <div className="bg-white [--filter-h:57px]">
       {/* The banner art carries the title; on phones crop it to a short strip. */}
       <h1 className="sr-only">{title}</h1>
-      <div className="relative overflow-hidden bg-night lg:m-4 lg:rounded-2xl lg:shadow-flag">
+      <div className="relative overflow-hidden bg-night lg:m-4 lg:rounded-2xl lg:shadow-card">
         <img
           src={
             locale === LocaleEnum.zh || locale === LocaleEnum.zhHant
@@ -141,10 +141,10 @@ export default function Timeline({
           fetchPriority="high"
           className="h-36 w-full object-cover sm:h-auto"
         />
-        {/* Pull the banner's purple toward the flag's night blue. */}
+        {/* Cool the banner art toward the slate palette. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-t from-flag-950/70 via-flag-900/25 to-flag-700/10 mix-blend-multiply"
+          className="absolute inset-0 bg-linear-to-t from-tone-950/70 via-tone-900/25 to-tone-700/10 mix-blend-multiply"
         />
       </div>
       <Container className="mt-2 sm:mt-6">
@@ -156,7 +156,7 @@ export default function Timeline({
             {/* The rail: one line behind every year and event dot. */}
             <span
               aria-hidden="true"
-              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-linear-to-b from-flag-700 via-flag-200 to-flag-100"
+              className="absolute top-3 bottom-0 left-[6px] w-0.5 bg-linear-to-b from-tone-700 via-tone-200 to-tone-100"
             />
             {postsGroupByYear.map((item) => (
               <section
@@ -170,16 +170,16 @@ export default function Timeline({
                 >
                   <span
                     aria-hidden="true"
-                    className="relative size-3.5 flex-none rounded-full bg-linear-to-br from-flag-600 to-flag-950 shadow-flag ring-4 ring-white"
+                    className="relative size-3.5 flex-none rounded-full bg-linear-to-br from-tone-600 to-tone-950 shadow-card ring-4 ring-white"
                   />
-                  <span className="text-ink">{item.year}</span>
+                  <span className="text-ink font-serif">{item.year}</span>
                 </h2>
                 <ol className="pl-7">
                   {item.posts.map((post) => (
                     <li key={post.slug} className="relative">
                       <span
                         aria-hidden="true"
-                        className="absolute top-[1.15rem] -left-[25px] size-2 rounded-full bg-flag-300 ring-4 ring-white"
+                        className="absolute top-[1.15rem] -left-[25px] size-2 rounded-full bg-tone-300 ring-4 ring-white"
                       />
                       <Appearance
                         slug={post.slug ?? ''}
