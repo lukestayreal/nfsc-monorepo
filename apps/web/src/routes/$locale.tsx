@@ -6,8 +6,8 @@ import { ButtonLink } from '@/components/button'
 import Layout from '@/components/layout'
 import { IntlProvider } from '@/i18n/IntlProvider'
 import { useLocale } from '@/i18n/useLocale'
-import { siteHead } from '@/lib/seo'
-import { pageHeaders } from '@/lib/cache'
+import { notFoundTitle, siteHead } from '@/lib/seo'
+import { hasNotFound, pageHeaders } from '@/lib/cache'
 import { exactPage } from '@/lib/link'
 
 export const Route = createFileRoute('/$locale')({
@@ -26,9 +26,14 @@ export const Route = createFileRoute('/$locale')({
   // Also the home page's tags: `/$locale/` has no head(), so og:url stays
   // `/{locale}` even with ?category=.
   // On a 404 for an unknown locale this still runs, with the raw param.
-  head: ({ params }) => {
+  // A 404 renders this route's notFoundComponent, so it sets the 404 title.
+  head: ({ params, matches }) => {
     const locale = toLocale(params.locale)
-    return siteHead(locale, `/${locale}`)
+    return siteHead(
+      locale,
+      `/${locale}`,
+      hasNotFound(matches) ? notFoundTitle(locale) : undefined,
+    )
   },
   headers: pageHeaders,
   component: LocaleLayout,
