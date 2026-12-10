@@ -6,10 +6,15 @@ import type {
   ALL_POSTS_QUERY_RESULT,
   CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
-import type { LocaleEnum } from '@nfsc/content'
+import { fallbackLocale, type LocaleEnum } from '@nfsc/content'
 import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
-import { langTag } from '@/lib/locale'
+import {
+  fallbackLanguage,
+  langTag,
+  languageName,
+  mostlyFallback,
+} from '@/lib/locale'
 import Container from './container'
 import { CategoryBar } from './category-bar'
 
@@ -34,7 +39,7 @@ function Appearance({
   /** Category titles shown beside the date. */
   tags: string[]
 }) {
-  const contentLang = language && language !== locale ? language : undefined
+  const contentLang = fallbackLanguage(language, locale)
   // Many excerpts just repeat the title; show them only when they add something.
   const showDescription = !repeatsTitle(title, description)
   // The year heading and the date above the title already say when.
@@ -175,6 +180,12 @@ export default function Timeline({
   const [highlight, setHighlight] = useState<string>()
   useEffect(() => setHighlight(hash || undefined), [hash])
   const empty = t('category.noPostsDescription')
+  // One quiet line when most events are shown in another language (e.g. /es).
+  const fallbackNote = mostlyFallback(posts, locale)
+    ? t('timeline.fallbackNotice', {
+        language: languageName(fallbackLocale(locale), locale),
+      })
+    : undefined
 
   const categoryTitles = useMemo(
     () =>
@@ -213,6 +224,9 @@ export default function Timeline({
       />
       <Container className="mt-2 sm:mt-4">
         <CategoryBar categories={categories} active={category} order={order} />
+        {fallbackNote && (
+          <p className="mt-3 max-w-3xl text-sm text-zinc-500">{fallbackNote}</p>
+        )}
         {postsGroupByYear.length === 0 ? (
           <p className="py-16 text-center text-sm text-zinc-500">{empty}</p>
         ) : (

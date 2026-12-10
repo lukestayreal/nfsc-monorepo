@@ -94,3 +94,38 @@ export function cookieLocale(
 export const preferredLocale = (request: Request): LocaleEnum =>
   cookieLocale(request.headers.get('cookie')) ??
   pickLocale(request.headers.get('accept-language'))
+
+/**
+ * The post's own language when it is shown in place of a missing `locale`
+ * version (e.g. English on /es), else undefined. Traditional pages show
+ * Simplified posts converted to Traditional, which is not a fallback.
+ */
+export function fallbackLanguage(
+  language: string | null | undefined,
+  locale: LocaleEnum,
+): string | undefined {
+  if (!language || language === locale) return undefined
+  if (locale === LocaleEnum.zhHant && language === LocaleEnum.zh) return undefined
+  return language
+}
+
+/** True when more than half of `posts` are fallbacks for `locale`. */
+export const mostlyFallback = (
+  posts: readonly { language?: string | null }[],
+  locale: LocaleEnum,
+): boolean =>
+  posts.filter((p) => fallbackLanguage(p.language, locale)).length * 2 >
+  posts.length
+
+/** `language`'s name written in `locale`, e.g. "inglés" for en on /es. */
+export function languageName(language: string, locale: LocaleEnum): string {
+  try {
+    return (
+      new Intl.DisplayNames([langTag(locale)], { type: 'language' }).of(
+        langTag(language),
+      ) ?? language
+    )
+  } catch {
+    return language
+  }
+}

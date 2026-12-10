@@ -34,7 +34,8 @@
     "viewInTimeline": "在时间线中查看",
     "moreInCategory": "同分类更多",
     "seeAll": "全部",
-    "eventNavigation": "事件导航"
+    "eventNavigation": "事件导航",
+    "fallbackNotice": "此事件暂无简体中文版本，现显示{language}版本。"
   },
   "footer": {
     "openSource": "whoismilesguo.info 是开源项目",
@@ -51,6 +52,7 @@
     "oldestShort": "最早",
     "newestShort": "最新",
     "filter": "按分类筛选",
+    "fallbackNotice": "许多事件暂无简体中文版本，以{language}显示。",
     "yearCount": "{count} 条"
   },
   "about": {
