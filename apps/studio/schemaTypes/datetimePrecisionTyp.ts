@@ -4,6 +4,7 @@ export const DatetimePrecision = [
   { title: 'Year', value: 'year' },
   { title: 'Month', value: 'month' },
   { title: 'Date', value: 'date' },
+  { title: 'Time (show hour:minute)', value: 'time' },
 ]
 
 export const DatetimePrecisionType = defineType({

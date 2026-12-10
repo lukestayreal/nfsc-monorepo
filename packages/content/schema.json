@@ -16,6 +16,10 @@
         {
           "type": "string",
           "value": "date"
+        },
+        {
+          "type": "string",
+          "value": "time"
         }
       ]
     }
@@ -1233,6 +1237,56 @@
         "type": "objectAttribute",
         "value": {
           "type": "string"
+        },
+        "optional": true
+      },
+      "timeZone": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "newYork"
+            },
+            {
+              "type": "string",
+              "value": "beijing"
+            },
+            {
+              "type": "string",
+              "value": "taipei"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "city": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "newYork"
+            },
+            {
+              "type": "string",
+              "value": "washington"
+            },
+            {
+              "type": "string",
+              "value": "beijing"
+            },
+            {
+              "type": "string",
+              "value": "taipei"
+            },
+            {
+              "type": "string",
+              "value": "hongKong"
+            }
+          ]
         },
         "optional": true
       },
