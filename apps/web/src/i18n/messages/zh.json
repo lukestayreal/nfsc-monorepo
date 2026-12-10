@@ -63,5 +63,19 @@
     "errorBody": "页面加载失败，请重试。",
     "retry": "重试",
     "backHome": "返回时间线"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "纽约时间",
+      "beijing": "北京时间",
+      "taipei": "台湾时间"
+    },
+    "city": {
+      "newYork": "纽约",
+      "washington": "华盛顿",
+      "beijing": "北京",
+      "taipei": "台北",
+      "hongKong": "香港"
+    }
   }
 }

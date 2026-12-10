@@ -63,5 +63,19 @@
     "errorBody": "페이지를 불러오지 못했습니다. 다시 시도해 주세요.",
     "retry": "다시 시도",
     "backHome": "연표로 돌아가기"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "뉴욕 시간",
+      "beijing": "베이징 시간",
+      "taipei": "대만 시간"
+    },
+    "city": {
+      "newYork": "뉴욕",
+      "washington": "워싱턴",
+      "beijing": "베이징",
+      "taipei": "타이베이",
+      "hongKong": "홍콩"
+    }
   }
 }
