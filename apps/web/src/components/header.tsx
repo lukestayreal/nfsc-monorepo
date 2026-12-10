@@ -4,7 +4,6 @@ import { useTranslations } from 'use-intl'
 import { LocaleEnum, locales } from '@nfsc/content'
 import { useLocale } from '@/i18n/useLocale'
 import { langTag, localeCookie } from '@/lib/locale'
-import { BrandMark } from './brand-mark'
 import { exactPage, NAV_LINKS } from '@/lib/link'
 
 const LANGUAGES: Record<LocaleEnum, { short: string; name: string }> = {
@@ -156,7 +155,6 @@ export function Header() {
           activeOptions={exactPage}
           className="mr-auto -ml-2 inline-flex h-11 items-center gap-2 px-2 text-base font-bold tracking-tight text-flag-900"
         >
-          <BrandMark />
           WiMG
         </Link>
         {NAV_LINKS.map((item) => (

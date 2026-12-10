@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
-import { BrandMark } from './brand-mark'
 import { exactPage, NAV_LINKS } from '@/lib/link'
 import { useLocale } from '@/i18n/useLocale'
 
@@ -30,7 +29,6 @@ export default function Footer() {
       <div aria-hidden="true" className="starfield absolute inset-0 opacity-70" />
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-10 sm:flex-row sm:justify-between sm:px-8">
         <span className="inline-flex items-center gap-2 text-base font-bold tracking-tight">
-          <BrandMark className="ring-1 ring-white/15" />
           WiMG
         </span>
         <nav className="flex items-center gap-2" aria-label="Footer">
