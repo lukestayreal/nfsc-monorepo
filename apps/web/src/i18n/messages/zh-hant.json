@@ -49,8 +49,6 @@
     "all": "全部",
     "oldestFirst": "最早在前",
     "newestFirst": "最新在前",
-    "oldestShort": "最早",
-    "newestShort": "最新",
     "filter": "按分類篩選",
     "fallbackNotice": "許多事件暫無繁體中文版本，以{language}顯示。",
     "yearCount": "{count} 條"

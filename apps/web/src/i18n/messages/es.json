@@ -49,8 +49,6 @@
     "all": "Todo",
     "oldestFirst": "Más antiguos primero",
     "newestFirst": "Más recientes primero",
-    "oldestShort": "Antiguos",
-    "newestShort": "Recientes",
     "filter": "Filtrar por categoría",
     "fallbackNotice": "Muchos eventos aún no están disponibles en español y se muestran en {language}.",
     "yearCount": "{count, plural, one {# entrada} other {# entradas}}"

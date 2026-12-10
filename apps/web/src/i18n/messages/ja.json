@@ -49,8 +49,6 @@
     "all": "すべて",
     "oldestFirst": "古い順",
     "newestFirst": "新しい順",
-    "oldestShort": "古い順",
-    "newestShort": "新しい順",
     "filter": "カテゴリーで絞り込む",
     "fallbackNotice": "多くの出来事はまだ日本語版がなく、{language}で表示しています。",
     "yearCount": "{count} 件"
