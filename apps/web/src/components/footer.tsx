@@ -16,7 +16,7 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 const linkClass =
-  'inline-flex h-11 items-center px-2 text-sm text-flag-100/75 transition hover:text-white'
+  'inline-flex h-11 items-center px-2 text-sm text-tone-100/75 transition hover:text-white'
 
 export default function Footer() {
   const t = useTranslations()
@@ -26,7 +26,6 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-16 overflow-hidden bg-night text-white">
-      <div aria-hidden="true" className="starfield absolute inset-0 opacity-70" />
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-10 sm:flex-row sm:justify-between sm:px-8">
         <span className="inline-flex items-center gap-2 text-base font-bold tracking-tight">
           WiMG
@@ -51,11 +50,11 @@ export default function Footer() {
             GitHub
           </a>
         </nav>
-        <p className="text-center text-sm text-flag-200/70">
+        <p className="text-center text-sm text-tone-200/70">
           {t('footer.openSource')}
         </p>
       </div>
-      <p className="relative mx-auto max-w-3xl border-t border-white/10 px-4 py-5 text-center text-xs/5 text-flag-200/60 sm:px-8">
+      <p className="relative mx-auto max-w-3xl border-t border-white/10 px-4 py-5 text-center text-xs/5 text-tone-200/60 sm:px-8">
         {t('footer.disclaimer')}
       </p>
     </footer>
