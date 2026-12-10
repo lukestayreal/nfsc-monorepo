@@ -43,8 +43,6 @@
     "all": "Todo",
     "oldestFirst": "Más antiguos primero",
     "newestFirst": "Más recientes primero",
-    "oldestShort": "Antiguos",
-    "newestShort": "Recientes",
     "filter": "Filtrar por categoría"
   },
   "about": {

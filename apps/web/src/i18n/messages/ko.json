@@ -43,8 +43,6 @@
     "all": "전체",
     "oldestFirst": "오래된 순",
     "newestFirst": "최신순",
-    "oldestShort": "오래된 순",
-    "newestShort": "최신순",
     "filter": "카테고리로 필터링"
   },
   "about": {
