@@ -37,8 +37,11 @@ const People = ({
       {named.map((p, i) => (
         <span key={i}>
           {i > 0 && <span className="text-zinc-300"> · </span>}
-          <span className="text-zinc-700">{p.name}</span>
-          {p.role && <span className="text-zinc-500"> {p.role}</span>}
+          {/* One unit, so a role never wraps away from its name. */}
+          <span className="inline-block">
+            <span className="text-zinc-700">{p.name}</span>
+            {p.role && <span className="text-zinc-500"> {p.role}</span>}
+          </span>
         </span>
       ))}
     </p>
