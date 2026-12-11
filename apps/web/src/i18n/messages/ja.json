@@ -34,7 +34,8 @@
     "moreInCategory": "同じカテゴリーの記事",
     "seeAll": "すべて見る",
     "eventNavigation": "出来事のナビゲーション",
-    "fallbackNotice": "この出来事はまだ日本語版がありません。{language}版を表示しています。"
+    "fallbackNotice": "この出来事はまだ日本語版がありません。{language}版を表示しています。",
+    "supportingSources": "裏付け資料"
   },
   "footer": {
     "openSource": "whoismilesguo.info はオープンソースです",
@@ -54,7 +55,15 @@
     "jumpToYear": "年へ移動"
   },
   "about": {
-    "viewTimeline": "タイムライン全体を見る"
+    "viewTimeline": "タイムライン全体を見る",
+    "relatedSites": "関連サイト",
+    "relatedSitesNote": "外部サイトを参考として掲載しています。見解は各サイトのものです。",
+    "topics": {
+      "virusOrigin": "ウイルスの起源",
+      "vaccine": "ワクチンの安全性",
+      "news": "ニュース",
+      "other": "その他"
+    }
   },
   "status": {
     "loading": "読み込み中…",

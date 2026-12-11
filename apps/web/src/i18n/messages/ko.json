@@ -34,7 +34,8 @@
     "moreInCategory": "같은 카테고리의 글",
     "seeAll": "모두 보기",
     "eventNavigation": "사건 내비게이션",
-    "fallbackNotice": "이 사건은 아직 한국어로 제공되지 않아 {language} 버전을 표시합니다."
+    "fallbackNotice": "이 사건은 아직 한국어로 제공되지 않아 {language} 버전을 표시합니다.",
+    "supportingSources": "관련 근거"
   },
   "footer": {
     "openSource": "whoismilesguo.info는 오픈 소스입니다",
@@ -54,7 +55,15 @@
     "jumpToYear": "연도로 이동"
   },
   "about": {
-    "viewTimeline": "전체 연표 보기"
+    "viewTimeline": "전체 연표 보기",
+    "relatedSites": "관련 사이트",
+    "relatedSitesNote": "참고용으로 소개하는 외부 사이트이며, 내용은 각 사이트의 견해입니다.",
+    "topics": {
+      "virusOrigin": "바이러스 기원",
+      "vaccine": "백신 안전성",
+      "news": "뉴스",
+      "other": "기타"
+    }
   },
   "status": {
     "loading": "불러오는 중…",

@@ -34,7 +34,8 @@
     "moreInCategory": "Más en esta categoría",
     "seeAll": "Ver todo",
     "eventNavigation": "Navegación entre eventos",
-    "fallbackNotice": "Este evento aún no está disponible en español; se muestra la versión en {language}."
+    "fallbackNotice": "Este evento aún no está disponible en español; se muestra la versión en {language}.",
+    "supportingSources": "Fuentes de respaldo"
   },
   "footer": {
     "openSource": "whoismilesguo.info es de código abierto",
@@ -54,7 +55,15 @@
     "jumpToYear": "Ir al año"
   },
   "about": {
-    "viewTimeline": "Ver la cronología completa"
+    "viewTimeline": "Ver la cronología completa",
+    "relatedSites": "Sitios relacionados",
+    "relatedSitesNote": "Sitios externos, a modo de referencia. Las opiniones son de sus autores.",
+    "topics": {
+      "virusOrigin": "Origen del virus",
+      "vaccine": "Seguridad de las vacunas",
+      "news": "Noticias",
+      "other": "Otros"
+    }
   },
   "status": {
     "loading": "Cargando…",
