@@ -20,7 +20,6 @@
     "switchLanguage": "言語を切り替える"
   },
   "category": {
-    "allCategories": "すべてのカテゴリー",
     "noPosts": "記事がありません",
     "noPostsDescription": "このカテゴリーにはまだ記事がありません。"
   },
@@ -45,7 +44,6 @@
     "backHome": "タイムラインに戻る"
   },
   "timeline": {
-    "all": "すべて",
     "oldestFirst": "古い順",
     "newestFirst": "新しい順",
     "filter": "カテゴリーで絞り込む",

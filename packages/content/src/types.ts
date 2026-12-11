@@ -399,7 +399,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/queries/category.queries.ts
 // Variable: CATEGORIES_QUERY
-// Query: *[_type=='category' && count(*[_type=='post' && references(^._id)]) > 0]|order(title asc){    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug":slug.current  }
+// Query: *[_type=='category' && count(*[_type=='post' && references(^._id)]) > 0]|order(select(slug.current == $first => 0, 1), title asc){    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug":slug.current  }
 export type CATEGORIES_QUERY_RESULT = Array<{
   title: string | null;
   slug: string | null;
@@ -477,6 +477,11 @@ export type CATEGORY_POST_RESULT = Array<{
     } | null;
   } | null;
 }>;
+
+// Source: src/queries/post.queries.ts
+// Variable: POST_COUNT_QUERY
+// Query: count(*[  _type == "post" && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))])
+export type POST_COUNT_QUERY_RESULT = number;
 
 // Source: src/queries/post.queries.ts
 // Variable: FEED_POSTS_QUERY

@@ -20,7 +20,6 @@
     "switchLanguage": "언어 변경"
   },
   "category": {
-    "allCategories": "모든 카테고리",
     "noPosts": "글이 없습니다",
     "noPostsDescription": "이 카테고리에는 아직 글이 없습니다."
   },
@@ -45,7 +44,6 @@
     "backHome": "연표로 돌아가기"
   },
   "timeline": {
-    "all": "전체",
     "oldestFirst": "오래된 순",
     "newestFirst": "최신순",
     "filter": "카테고리로 필터링",

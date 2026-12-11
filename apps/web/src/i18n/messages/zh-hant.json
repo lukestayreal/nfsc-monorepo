@@ -20,7 +20,6 @@
     "switchLanguage": "切換語言"
   },
   "category": {
-    "allCategories": "全部分類",
     "noPosts": "暫無文章",
     "noPostsDescription": "這個分類下還沒有文章。"
   },
@@ -45,7 +44,6 @@
     "backHome": "返回時間線"
   },
   "timeline": {
-    "all": "全部",
     "oldestFirst": "最早在前",
     "newestFirst": "最新在前",
     "filter": "按分類篩選",

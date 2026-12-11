@@ -6,8 +6,10 @@ import {
   CATEGORY_POST,
   FEATURED_POSTS_QUERY,
   FEED_POSTS_QUERY,
+  FIRST_CATEGORY,
   LocaleEnum,
   fallbackLocale,
+  POST_COUNT_QUERY,
   POST_PAGE_QUERY,
   SITEMAP_POSTS_QUERY,
   type ALL_POSTS_QUERY_RESULT,
@@ -15,6 +17,7 @@ import {
   type CATEGORY_POST_RESULT,
   type FEATURED_POSTS_QUERY_RESULT,
   type FEED_POSTS_QUERY_RESULT,
+  type POST_COUNT_QUERY_RESULT,
   type POST_PAGE_QUERY_RESULT,
   type SITEMAP_POSTS_QUERY_RESULT,
 } from '@nfsc/content'
@@ -61,18 +64,28 @@ export const getTimelineData = createServerFn({ method: 'GET' })
     z.object({ locale: localeSchema, category: z.string().optional() }),
   )
   .handler(async ({ data: { locale, category } }) => {
-    const [posts, categories] = await Promise.all([
-      category
-        ? fetchLocalized<CATEGORY_POST_RESULT>(CATEGORY_POST, locale, {
-            categorySlug: category,
-          })
-        : fetchLocalized<ALL_POSTS_QUERY_RESULT>(ALL_POSTS_QUERY, locale, {
-            quantity: 100,
-          }),
-      fetchLocalized<CATEGORIES_QUERY_RESULT>(CATEGORIES_QUERY, locale),
+    // No "All" view: without a category the timeline opens on FIRST_CATEGORY.
+    const fetchPosts = (categorySlug: string) =>
+      fetchLocalized<CATEGORY_POST_RESULT>(CATEGORY_POST, locale, {
+        categorySlug,
+      })
+    const active = category ?? FIRST_CATEGORY
+    let [posts, categories, total] = await Promise.all([
+      fetchPosts(active),
+      fetchLocalized<CATEGORIES_QUERY_RESULT>(CATEGORIES_QUERY, locale, {
+        first: FIRST_CATEGORY,
+      }),
+      fetchLocalized<POST_COUNT_QUERY_RESULT>(POST_COUNT_QUERY, locale),
     ])
+    // FIRST_CATEGORY renamed or emptied: open on whichever comes first.
+    let activeCategory = active
+    const fallback = categories[0]?.slug
+    if (!category && fallback && !categories.some((c) => c.slug === active)) {
+      activeCategory = fallback
+      posts = await fetchPosts(fallback)
+    }
     cacheRpcResponse()
-    return forLocale(locale, { posts, categories })
+    return forLocale(locale, { posts, categories, activeCategory, total })
   })
 
 export const getPostPage = createServerFn({ method: 'GET' })

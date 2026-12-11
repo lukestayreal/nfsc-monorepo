@@ -20,7 +20,6 @@
     "switchLanguage": "Cambiar idioma"
   },
   "category": {
-    "allCategories": "Todas las categorías",
     "noPosts": "No se encontraron publicaciones",
     "noPostsDescription": "Todavía no hay publicaciones en esta categoría."
   },
@@ -45,7 +44,6 @@
     "backHome": "Volver a la cronología"
   },
   "timeline": {
-    "all": "Todo",
     "oldestFirst": "Más antiguos primero",
     "newestFirst": "Más recientes primero",
     "filter": "Filtrar por categoría",

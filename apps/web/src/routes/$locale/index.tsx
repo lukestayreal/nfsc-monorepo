@@ -8,7 +8,7 @@ import { pageLinks } from '@/lib/seo'
 export const Route = createFileRoute('/$locale/')({
   validateSearch: validateHomeSearch,
   // Keep the chosen sort order on every link back to the timeline
-  // (category chips, "All"), without each link copying it by hand.
+  // (category chips), without each link copying it by hand.
   search: { middlewares: [retainSearchParams(['order'])] },
   // Only what the loader uses: `order` is applied client-side, so toggling it
   // must not refetch.
@@ -28,15 +28,16 @@ export const Route = createFileRoute('/$locale/')({
 
 function HomePage() {
   const { locale } = Route.useParams()
-  const { order = 'asc', category } = Route.useSearch()
-  const { posts, categories } = Route.useLoaderData()
+  const { order = 'asc' } = Route.useSearch()
+  const { posts, categories, activeCategory, total } = Route.useLoaderData()
   return (
     <Timeline
       posts={posts}
       locale={locale}
       order={order}
       categories={categories}
-      category={category}
+      category={activeCategory}
+      total={total}
     />
   )
 }

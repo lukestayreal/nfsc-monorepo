@@ -20,7 +20,6 @@
     "switchLanguage": "Change language"
   },
   "category": {
-    "allCategories": "All categories",
     "noPosts": "No posts found",
     "noPostsDescription": "There are no posts in this category yet."
   },
@@ -45,7 +44,6 @@
     "backHome": "Back to timeline"
   },
   "timeline": {
-    "all": "All",
     "oldestFirst": "Oldest first",
     "newestFirst": "Newest first",
     "filter": "Filter by category",

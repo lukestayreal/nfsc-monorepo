@@ -13,8 +13,8 @@ const chipIdle =
 const chipActive = 'bg-sheen text-white shadow-flag'
 
 /**
- * Timeline filters: "All" + one chip per category (scrolls sideways on
- * phones), and an order toggle. Sticky below the header; slides up to the
+ * Timeline filters: one chip per category, exactly one always selected
+ * (scrolls sideways on phones), and an order toggle. Sticky below the header; slides up to the
  * top when the header auto-hides.
  */
 export function CategoryBar({
@@ -23,7 +23,7 @@ export function CategoryBar({
   order,
 }: {
   categories: CATEGORIES_QUERY_RESULT
-  active: string | undefined
+  active: string
   order: 'asc' | 'desc'
 }) {
   const t = useTranslations('timeline')
@@ -82,22 +82,7 @@ export function CategoryBar({
           // scrolls sideways.
           className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_var(--fade-start),black_calc(100%-var(--fade-end)),transparent)] py-1 pr-4 pl-4 [--fade-end:0px] [--fade-start:0px] data-more-end:[--fade-end:3rem] data-more-start:[--fade-start:3rem] sm:pl-0 [&::-webkit-scrollbar]:hidden"
         >
-          <Link
-            from="/$locale/"
-            to="."
-            // `order` is kept by the route's retainSearchParams middleware.
-            search={{ category: undefined }}
-            // Without this the router also marks "All" current when a
-            // category is selected (its search is a subset of the URL's).
-            activeOptions={{ explicitUndefined: true }}
-            aria-current={active ? undefined : 'page'}
-            className={chipLink}
-          >
-            <span className={`${chip} ${active ? chipIdle : chipActive}`}>
-              {t('all')}
-            </span>
-          </Link>
-          {categories.map((category) => {
+          {categories.map((category, i) => {
             if (!category.slug) return null
             const slug = category.slug
             const isActive = slug === active
@@ -106,7 +91,13 @@ export function CategoryBar({
                 from="/$locale/"
                 key={slug}
                 to="."
-                search={{ category: slug }}
+                // The first category is the timeline's default view: link it
+                // to the bare home URL so it has one address. `order` is kept
+                // by the route's retainSearchParams middleware.
+                search={{ category: i === 0 ? undefined : slug }}
+                // Without this the router also marks the first chip current
+                // whenever another is selected (its search is a subset).
+                activeOptions={{ explicitUndefined: true }}
                 aria-current={isActive ? 'page' : undefined}
                 className={chipLink}
               >
