@@ -185,17 +185,14 @@ function YearNav({ years }: { years: number[] }) {
 /** Typographic hero: title, one line of context, and what the record holds. */
 function Hero({
   entries,
-  span,
   topics,
 }: {
   entries: number
-  span: string
   topics: number
 }) {
   const t = useTranslations('homePage')
   const stats = [
     { label: t('statEntries'), value: entries },
-    { label: t('statSpan'), value: span },
     { label: t('statTopics'), value: topics },
   ].filter((s) => s.value)
 
@@ -281,15 +278,11 @@ export default function Timeline({
   }, [posts, order])
 
   const years = postsGroupByYear.map((g) => g.year)
-  const span = years.length
-    ? `${Math.min(...years)}–${Math.max(...years)}`
-    : ''
 
   return (
     <div className="bg-white [--filter-h:57px]">
       <Hero
         entries={posts.length}
-        span={span}
         // Under a filter the topic count would contradict the filtered list.
         topics={category ? 0 : categories.length}
       />
