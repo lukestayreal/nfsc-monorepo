@@ -7,7 +7,8 @@ import type {
   CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
 import { fallbackLocale, type LocaleEnum } from '@nfsc/content'
-import { displayMonthDay, siteDate, stripLeadingDate } from '@/lib/date'
+import { displayMonthDay, stripLeadingDate } from '@/lib/date'
+import { groupPostsByYear } from '@/lib/timeline'
 import { repeatsTitle } from '@/lib/redundant'
 import {
   fallbackLanguage,
@@ -263,19 +264,10 @@ export default function Timeline({
     [categories],
   )
 
-  const postsGroupByYear = useMemo(() => {
-    const groups: { year: number; posts: typeof posts }[] = []
-    const sign = order === 'asc' ? 1 : -1
-    for (const post of [...posts].sort(
-      (p1, p2) => sign * siteDate(p1.publishedAt).diff(p2.publishedAt),
-    )) {
-      const year = siteDate(post.publishedAt).year()
-      const last = groups[groups.length - 1]
-      if (last?.year === year) last.posts.push(post)
-      else groups.push({ year, posts: [post] })
-    }
-    return groups
-  }, [posts, order])
+  const postsGroupByYear = useMemo(
+    () => groupPostsByYear(posts, order),
+    [posts, order],
+  )
 
   const years = postsGroupByYear.map((g) => g.year)
 
