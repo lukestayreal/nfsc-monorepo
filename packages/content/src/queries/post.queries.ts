@@ -54,14 +54,6 @@ export const CATEGORY_POST = defineQuery(`*[
   },
 }`)
 
-// How many posts the timeline holds across every category (the hero stat).
-export const POST_COUNT_QUERY = defineQuery(`count(*[
-  _type == "post" && (language == $language || (
-    language == $fallback
-    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)
-  ))
-])`)
-
 export const FEED_POSTS_QUERY = defineQuery(`*[
   _type == "post" && (language == $language || (
     language == $fallback

@@ -1,9 +1,6 @@
 import { defineQuery } from 'groq'
 
-/**
- * The category listed first in the timeline filters, and the one the
- * timeline opens on (there is no "All" view).
- */
+/** The category listed first in the timeline filters. */
 export const FIRST_CATEGORY = 'covid-19-virus-vaccine'
 
 // Categories with no posts are left out, so an empty one stays hidden from

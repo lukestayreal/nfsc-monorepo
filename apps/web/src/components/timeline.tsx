@@ -234,15 +234,12 @@ export default function Timeline({
   order,
   categories,
   category,
-  total,
 }: {
   posts: ALL_POSTS_QUERY_RESULT
   locale: LocaleEnum
   order: 'asc' | 'desc'
   categories: CATEGORIES_QUERY_RESULT
-  category: string
-  /** Posts across every category: the hero describes the whole record. */
-  total: number
+  category: string | undefined
 }) {
   const t = useTranslations()
   // Highlight the event linked from an article ("view in timeline"). Set after
@@ -285,8 +282,9 @@ export default function Timeline({
   return (
     <div className="bg-white [--filter-h:57px]">
       <Hero
-        entries={total}
-        topics={categories.length}
+        entries={posts.length}
+        // Under a filter the topic count would contradict the filtered list.
+        topics={category ? 0 : categories.length}
       />
       <Container className="mt-2 sm:mt-4">
         <CategoryBar categories={categories} active={category} order={order} />

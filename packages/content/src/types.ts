@@ -479,11 +479,6 @@ export type CATEGORY_POST_RESULT = Array<{
 }>;
 
 // Source: src/queries/post.queries.ts
-// Variable: POST_COUNT_QUERY
-// Query: count(*[  _type == "post" && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))])
-export type POST_COUNT_QUERY_RESULT = number;
-
-// Source: src/queries/post.queries.ts
 // Variable: FEED_POSTS_QUERY
 // Query: *[  _type == "post" && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))]|order(publishedAt desc)[0...50]{  title,  "slug": slug.current,  publishedAt,  excerpt}
 export type FEED_POSTS_QUERY_RESULT = Array<{

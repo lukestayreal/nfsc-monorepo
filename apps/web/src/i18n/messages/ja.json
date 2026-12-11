@@ -49,7 +49,8 @@
     "filter": "カテゴリーで絞り込む",
     "fallbackNotice": "多くの出来事はまだ日本語版がなく、{language}で表示しています。",
     "yearCount": "{count} 件",
-    "jumpToYear": "年へ移動"
+    "jumpToYear": "年へ移動",
+    "clearFilter": "絞り込みを解除"
   },
   "about": {
     "viewTimeline": "タイムライン全体を見る"
