@@ -6,6 +6,7 @@ import {
   CATEGORY_POST,
   FEATURED_POSTS_QUERY,
   FEED_POSTS_QUERY,
+  FIRST_CATEGORY,
   LocaleEnum,
   fallbackLocale,
   POST_PAGE_QUERY,
@@ -69,7 +70,9 @@ export const getTimelineData = createServerFn({ method: 'GET' })
         : fetchLocalized<ALL_POSTS_QUERY_RESULT>(ALL_POSTS_QUERY, locale, {
             quantity: 100,
           }),
-      fetchLocalized<CATEGORIES_QUERY_RESULT>(CATEGORIES_QUERY, locale),
+      fetchLocalized<CATEGORIES_QUERY_RESULT>(CATEGORIES_QUERY, locale, {
+        first: FIRST_CATEGORY,
+      }),
     ])
     cacheRpcResponse()
     return forLocale(locale, { posts, categories })

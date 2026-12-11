@@ -20,7 +20,6 @@
     "switchLanguage": "Change language"
   },
   "category": {
-    "allCategories": "All categories",
     "noPosts": "No posts found",
     "noPostsDescription": "There are no posts in this category yet."
   },
@@ -45,13 +44,13 @@
     "backHome": "Back to timeline"
   },
   "timeline": {
-    "all": "All",
     "oldestFirst": "Oldest first",
     "newestFirst": "Newest first",
     "filter": "Filter by category",
     "fallbackNotice": "Many events aren't available in English yet and are shown in {language}.",
     "yearCount": "{count, plural, one {# entry} other {# entries}}",
-    "jumpToYear": "Jump to year"
+    "jumpToYear": "Jump to year",
+    "clearFilter": "Clear filter"
   },
   "about": {
     "viewTimeline": "View the full timeline"

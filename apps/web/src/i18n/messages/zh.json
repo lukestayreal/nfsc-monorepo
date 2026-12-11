@@ -20,7 +20,6 @@
     "switchLanguage": "切换语言"
   },
   "category": {
-    "allCategories": "全部分类",
     "noPosts": "暂无文章",
     "noPostsDescription": "这个分类下还没有文章。"
   },
@@ -45,13 +44,13 @@
     "backHome": "返回时间线"
   },
   "timeline": {
-    "all": "全部",
     "oldestFirst": "最早在前",
     "newestFirst": "最新在前",
     "filter": "按分类筛选",
     "fallbackNotice": "许多事件暂无简体中文版本，以{language}显示。",
     "yearCount": "{count} 条",
-    "jumpToYear": "跳转到年份"
+    "jumpToYear": "跳转到年份",
+    "clearFilter": "取消筛选"
   },
   "about": {
     "viewTimeline": "查看完整时间线"
