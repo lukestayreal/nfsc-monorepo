@@ -33,7 +33,7 @@ posts stay consistent.
 | CCP | 中共 | el PCCh |
 | New Federal State of China (NFSC) | 新中国联邦 | Nuevo Estado Federal de China (NFSC) |
 | Whistleblower Movement | 爆料革命 | Movimiento de Denuncia |
-| Himalaya Exchange & Coin | 喜联储 & 喜币 | Himalaya Exchange y Himalaya Coin |
+| CCP Persecution (category) | 中共迫害 | Persecución del PCCh |
 | Covid-19 Virus & Vaccine | 新冠病毒 & 疫苗 | Virus y vacuna de la COVID-19 |
 | new coronavirus | 新冠病毒 | el nuevo coronavirus |
 | CCP virus / Fauci pandemic | 中共病毒 / 福奇大流行 | el virus del PCCh / la pandemia de Fauci |

@@ -33,4 +33,4 @@ Hand-written zh-hant documents win over the conversion (`hant.server.ts`).
 
 Kept as they are (already Taiwan usage or proper names): 川普、海湖莊園、
 國際刑警組織、紅色/藍色通緝令、美國之音、華為、雪梨酒店、新冠病毒、
-朱利安尼、納瓦羅、喜聯儲、喜幣、爆料革命、新中國聯邦。
+朱利安尼、納瓦羅、中共迫害、爆料革命、新中國聯邦。
