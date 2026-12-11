@@ -61,5 +61,20 @@
     "errorBody": "This page couldn't be loaded. Please try again.",
     "retry": "Try again",
     "backHome": "Back to timeline"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "New York time",
+      "beijing": "Beijing time",
+      "taipei": "Taiwan time",
+      "hongKong": "Hong Kong time"
+    },
+    "city": {
+      "newYork": "New York",
+      "washington": "Washington",
+      "beijing": "Beijing",
+      "taipei": "Taipei",
+      "hongKong": "Hong Kong"
+    }
   }
 }

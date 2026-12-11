@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
-import { displayDate, displayMonthDay, siteDate, stripLeadingDate } from './date'
+import {
+  displayDate,
+  displayMonthDay,
+  displayTime,
+  eventDate,
+  siteDate,
+  stripLeadingDate,
+} from './date'
 
 describe('displayDate (UTC)', () => {
   it('formats near-midnight UTC as the UTC day regardless of TZ', () => {
@@ -65,5 +72,46 @@ describe('stripLeadingDate', () => {
     expect(stripLeadingDate('GTV上线', day)).toBe('GTV上线')
     expect(stripLeadingDate('2017年4月18日', day)).toBe('2017年4月18日')
     expect(stripLeadingDate('“4.19断播门” 直播中断', day)).toBe('“4.19断播门” 直播中断')
+  })
+})
+
+describe('event time zone', () => {
+  // NFSC was founded on June 4, 2020 in New York: 13:24Z on the 4th, and a
+  // second record of the same moment stored as 01:23Z on the 5th.
+  const founded = '2020-06-04T13:24:00.000Z'
+  const foundedLate = '2020-06-05T01:23:00.000Z'
+
+  it('shows the local date of the zone', () => {
+    expect(displayDate(LocaleEnum.zh, foundedLate, 'newYork')).toBe('2020年6月4日')
+    expect(displayMonthDay(LocaleEnum.zh, foundedLate, 'newYork')).toBe('6月4日')
+    expect(displayDate(LocaleEnum.zh, foundedLate, 'beijing')).toBe('2020年6月5日')
+  })
+  it('shows the local hour:minute, with daylight saving', () => {
+    expect(displayTime(founded, 'newYork')).toBe('09:24')
+    expect(displayTime(founded, 'beijing')).toBe('21:24')
+    expect(displayTime(founded, 'taipei')).toBe('21:24')
+    expect(displayTime(founded, 'hongKong')).toBe('21:24')
+    expect(displayTime('2020-01-10T14:00:00Z', 'newYork')).toBe('09:00')
+  })
+  it('falls back to UTC without a zone or with an unknown one', () => {
+    expect(displayDate(LocaleEnum.zh, foundedLate)).toBe('2020年6月5日')
+    expect(displayDate(LocaleEnum.zh, foundedLate, null)).toBe('2020年6月5日')
+    expect(displayDate(LocaleEnum.zh, foundedLate, 'mars')).toBe('2020年6月5日')
+    expect(displayTime(founded, 'mars')).toBe('13:24')
+  })
+  it('keeps the missing-date text', () => {
+    expect(displayDate(LocaleEnum.zh, null, 'newYork')).toBe('没有日期')
+    expect(displayMonthDay(LocaleEnum.zh, null, 'newYork')).toBe('没有日期')
+    expect(displayTime(null, 'newYork')).toBe('')
+  })
+  it('groups by the local year', () => {
+    expect(eventDate('2021-01-01T02:00:00Z', 'newYork').year()).toBe(2020)
+    expect(eventDate('2021-01-01T02:00:00Z').year()).toBe(2021)
+  })
+  it('strips a leading date that matches the local day', () => {
+    const title = '2017年6月16日，郭文贵先生爆料王岐山家族'
+    expect(stripLeadingDate(title, '2017-06-17T01:03:00.000Z', 'newYork')).toBe(
+      '郭文贵先生爆料王岐山家族',
+    )
   })
 })

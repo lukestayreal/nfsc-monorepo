@@ -36,7 +36,7 @@ export default function FeaturedPosts({
             </div>
             <div className="flex flex-1 flex-col px-4 pt-4 pb-5">
               <p className="text-xs text-zinc-500 tabular-nums">
-                {displayDate(locale, post?.publishedAt)}
+                {displayDate(locale, post?.publishedAt, post?.timeZone)}
               </p>
               <div className="mt-1.5 line-clamp-3 text-[0.9375rem]/7 font-medium text-zinc-900 group-hover:text-tone-950">
                 <Link

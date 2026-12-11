@@ -61,5 +61,20 @@
     "errorBody": "ページを読み込めませんでした。もう一度お試しください。",
     "retry": "再試行",
     "backHome": "タイムラインに戻る"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "ニューヨーク時間",
+      "beijing": "北京時間",
+      "taipei": "台湾時間",
+      "hongKong": "香港時間"
+    },
+    "city": {
+      "newYork": "ニューヨーク",
+      "washington": "ワシントン",
+      "beijing": "北京",
+      "taipei": "台北",
+      "hongKong": "香港"
+    }
   }
 }

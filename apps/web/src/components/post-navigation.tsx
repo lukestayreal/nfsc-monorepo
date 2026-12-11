@@ -9,6 +9,7 @@ type BriefPost = {
   slug: string | null
   title: string | null
   publishedAt: string | null
+  timeZone?: string | null
 }
 
 function NeighbourCard({
@@ -39,7 +40,7 @@ function NeighbourCard({
         {isNext && <ChevronRight className="size-3.5" aria-hidden="true" />}
       </span>
       <span className="mt-1 text-xs text-zinc-500">
-        {displayDate(locale, post.publishedAt)}
+        {displayDate(locale, post.publishedAt, post.timeZone)}
       </span>
       <span className="mt-1 line-clamp-3 text-sm/6 font-medium text-zinc-900 group-hover:text-tone-950">
         {post.title}
@@ -121,7 +122,7 @@ export function PostNavigation({
                   className="group flex h-full flex-col rounded-xl border border-tone-100 bg-linear-to-b from-tone-50/60 to-white p-4 transition duration-300 hover:-translate-y-0.5 hover:border-tone-200 hover:shadow-card-soft"
                 >
                   <span className="text-xs text-zinc-500 tabular-nums">
-                    {displayDate(locale, post.publishedAt)}
+                    {displayDate(locale, post.publishedAt, post.timeZone)}
                   </span>
                   <span className="mt-1 line-clamp-3 flex-1 text-sm/6 font-medium text-zinc-900 group-hover:text-tone-950">
                     {post.title}

@@ -9,6 +9,7 @@ export const FEATURED_POSTS_QUERY =
     'slug':slug.current,
     language,
     publishedAt,
+    timeZone,
     mainImage,
     excerpt,
     author->{
@@ -26,6 +27,9 @@ export const ALL_POSTS_QUERY = defineQuery(`*[
   "slug": slug.current,
   language,
   publishedAt,
+  timeZone,
+  city,
+  happenedAtPrecision,
   excerpt,
   "categories": categories[]->slug.current,
   author->{
@@ -46,6 +50,9 @@ export const CATEGORY_POST = defineQuery(`*[
   "slug": slug.current,
   language,
   publishedAt,
+  timeZone,
+  city,
+  happenedAtPrecision,
   excerpt,
   "categories": categories[]->slug.current,
   author->{
@@ -77,6 +84,9 @@ export const POST_PAGE_QUERY =
   language,
   "languages": *[_type == "post" && slug.current == ^.slug.current].language,
   publishedAt,
+  timeZone,
+  city,
+  happenedAtPrecision,
   title,
   mainImage,
   excerpt,
@@ -102,6 +112,7 @@ export const POST_PAGE_QUERY =
     title,
     "slug": slug.current,
     publishedAt,
+    timeZone,
   },
   "next": *[
     _type == "post" && (language == $language || (
@@ -114,6 +125,7 @@ export const POST_PAGE_QUERY =
     title,
     "slug": slug.current,
     publishedAt,
+    timeZone,
   },
   "related": *[
     _type == "post" && (language == $language || (
@@ -126,6 +138,7 @@ export const POST_PAGE_QUERY =
     title,
     "slug": slug.current,
     publishedAt,
+    timeZone,
   },
 }`)
 

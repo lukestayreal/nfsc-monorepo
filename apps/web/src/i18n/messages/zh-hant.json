@@ -61,5 +61,20 @@
     "errorBody": "頁面載入失敗，請重試。",
     "retry": "重試",
     "backHome": "返回時間線"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "紐約時間",
+      "beijing": "北京時間",
+      "taipei": "台灣時間",
+      "hongKong": "香港時間"
+    },
+    "city": {
+      "newYork": "紐約",
+      "washington": "華盛頓",
+      "beijing": "北京",
+      "taipei": "台北",
+      "hongKong": "香港"
+    }
   }
 }

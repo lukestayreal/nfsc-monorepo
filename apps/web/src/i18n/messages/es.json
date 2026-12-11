@@ -61,5 +61,20 @@
     "errorBody": "No se pudo cargar esta página. Inténtalo de nuevo.",
     "retry": "Reintentar",
     "backHome": "Volver a la cronología"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "hora de Nueva York",
+      "beijing": "hora de Pekín",
+      "taipei": "hora de Taiwán",
+      "hongKong": "hora de Hong Kong"
+    },
+    "city": {
+      "newYork": "Nueva York",
+      "washington": "Washington",
+      "beijing": "Pekín",
+      "taipei": "Taipéi",
+      "hongKong": "Hong Kong"
+    }
   }
 }
