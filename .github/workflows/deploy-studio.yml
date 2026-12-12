@@ -1,0 +1,67 @@
+name: Deploy Studio
+
+# Keep the hosted Studio (https://whoismilesguo.sanity.studio) and its deployed
+# schema in step with main. Deploying by hand from a feature branch overwrites
+# whatever main last deployed, so fields can silently disappear.
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'apps/studio/**'
+      - 'packages/content/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-studio.yml'
+  workflow_dispatch:
+
+# One deploy at a time; a newer push to main replaces a queued one.
+concurrency:
+  group: deploy-studio
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Studio
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    env:
+      # A Sanity robot token with the "Deploy Studio" role, stored as a
+      # repository secret. Without it the job is skipped with a notice.
+      SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+      SANITY_STUDIO_PROJECT_ID: qspqk0tl
+      SANITY_STUDIO_DATASET: production
+
+    steps:
+      - name: Check for deploy token
+        id: token
+        run: |
+          if [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "::notice::SANITY_AUTH_TOKEN is not set; skipping the Studio deploy."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out code
+        if: steps.token.outputs.present == 'true'
+        uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        if: steps.token.outputs.present == 'true'
+
+      - name: Setup Node.js environment
+        if: steps.token.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        if: steps.token.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Deploy Studio and schema
+        if: steps.token.outputs.present == 'true'
+        working-directory: apps/studio
+        # --schema-required: fail the job if the schema deploy fails
+        # (by default deploy reports it and still exits 0).
+        run: pnpm exec sanity deploy --yes --schema-required
