@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { groupPostsByYear } from './timeline'
 
-const post = (slug: string, publishedAt: string | null) => ({
-  slug,
-  publishedAt,
-})
+const post = (
+  slug: string,
+  publishedAt: string | null,
+  timeZone?: string | null,
+) => ({ slug, publishedAt, timeZone })
 
 const shape = <T extends { slug: string }>(
   groups: { year: number; posts: T[] }[],
@@ -55,6 +56,27 @@ describe('groupPostsByYear', () => {
       [2020, ['eve']],
       [2021, ['new-year']],
     ])
+  })
+
+  it("uses the year in the event's own time zone", () => {
+    // 01:00 on 1 Jan in Beijing, still 31 Dec in UTC.
+    const beijing = post('beijing', '2020-12-31T17:00:00Z', 'beijing')
+    expect(shape(groupPostsByYear([beijing], 'asc'))).toEqual([
+      [2021, ['beijing']],
+    ])
+    // 22:00 on 31 Dec in New York, already 1 Jan in UTC.
+    const newYork = post('new-york', '2021-01-01T03:00:00Z', 'newYork')
+    expect(shape(groupPostsByYear([newYork], 'asc'))).toEqual([
+      [2020, ['new-york']],
+    ])
+  })
+
+  it('falls back to UTC for an unknown time zone', () => {
+    expect(
+      shape(
+        groupPostsByYear([post('x', '2020-12-31T17:00:00Z', 'mars')], 'asc'),
+      ),
+    ).toEqual([[2020, ['x']]])
   })
 
   it('treats a date-only value as that UTC day', () => {

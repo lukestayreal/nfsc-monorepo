@@ -7,7 +7,7 @@ import type {
   CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
 import { fallbackLocale, type LocaleEnum } from '@nfsc/content'
-import { displayMonthDay, stripLeadingDate } from '@/lib/date'
+import { stripLeadingDate } from '@/lib/date'
 import { groupPostsByYear } from '@/lib/timeline'
 import { repeatsTitle } from '@/lib/redundant'
 import {
@@ -18,11 +18,15 @@ import {
 } from '@/lib/locale'
 import Container from './container'
 import { CategoryBar } from './category-bar'
+import { EventWhen } from './event-when'
 
 function Appearance({
   title,
   description,
   date,
+  timeZone,
+  city,
+  precision,
   locale,
   slug,
   highlighted,
@@ -32,6 +36,9 @@ function Appearance({
   title: string
   description: string
   date: string | null
+  timeZone: string | null
+  city: string | null
+  precision: string | null
   locale: LocaleEnum
   slug: string
   highlighted: boolean
@@ -44,7 +51,7 @@ function Appearance({
   // Many excerpts just repeat the title; show them only when they add something.
   const showDescription = !repeatsTitle(title, description)
   // The year heading and the date above the title already say when.
-  const shownTitle = stripLeadingDate(title, date)
+  const shownTitle = stripLeadingDate(title, date, timeZone)
 
   return (
     <article
@@ -73,13 +80,14 @@ function Appearance({
         </Link>
       </h3>
       <div className="relative z-10 order-first mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
-        <time
-          dateTime={date ?? undefined}
+        <EventWhen
+          locale={locale}
+          date={date}
+          timeZone={timeZone}
+          city={city}
+          precision={precision}
           lang={contentLang && langTag(locale)}
-          className="tabular-nums"
-        >
-          {displayMonthDay(locale, date)}
-        </time>
+        />
         {tags.map((tag) => (
           <span
             key={tag}
@@ -329,6 +337,9 @@ export default function Timeline({
                         title={post.title ?? ''}
                         description={post.excerpt ?? ''}
                         date={post.publishedAt}
+                        timeZone={post.timeZone}
+                        city={post.city}
+                        precision={post.happenedAtPrecision}
                         locale={locale}
                         highlighted={!!post.slug && post.slug === highlight}
                         language={post.language}

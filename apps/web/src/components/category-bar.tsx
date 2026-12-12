@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownNarrowWide, ArrowDownWideNarrow } from 'lucide-react'
+import { ArrowDownNarrowWide, ArrowDownWideNarrow, X } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import type { CATEGORIES_QUERY_RESULT } from '@nfsc/content'
 
@@ -13,8 +13,9 @@ const chipIdle =
 const chipActive = 'bg-sheen text-white shadow-flag'
 
 /**
- * Timeline filters: "All" + one chip per category (scrolls sideways on
- * phones), and an order toggle. Sticky below the header; slides up to the
+ * Timeline filters: one chip per category (scrolls sideways on phones);
+ * none selected shows every post, tapping the selected one clears it. Plus
+ * an order toggle. Sticky below the header; slides up to the
  * top when the header auto-hides.
  */
 export function CategoryBar({
@@ -82,21 +83,6 @@ export function CategoryBar({
           // scrolls sideways.
           className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_var(--fade-start),black_calc(100%-var(--fade-end)),transparent)] py-1 pr-4 pl-4 [--fade-end:0px] [--fade-start:0px] data-more-end:[--fade-end:3rem] data-more-start:[--fade-start:3rem] sm:pl-0 [&::-webkit-scrollbar]:hidden"
         >
-          <Link
-            from="/$locale/"
-            to="."
-            // `order` is kept by the route's retainSearchParams middleware.
-            search={{ category: undefined }}
-            // Without this the router also marks "All" current when a
-            // category is selected (its search is a subset of the URL's).
-            activeOptions={{ explicitUndefined: true }}
-            aria-current={active ? undefined : 'page'}
-            className={chipLink}
-          >
-            <span className={`${chip} ${active ? chipIdle : chipActive}`}>
-              {t('all')}
-            </span>
-          </Link>
           {categories.map((category) => {
             if (!category.slug) return null
             const slug = category.slug
@@ -106,12 +92,23 @@ export function CategoryBar({
                 from="/$locale/"
                 key={slug}
                 to="."
-                search={{ category: slug }}
+                // Tapping the selected chip clears the filter (all posts).
+                // `order` is kept by the route's retainSearchParams middleware.
+                search={{ category: isActive ? undefined : slug }}
+                // Without this the router marks a chip linking to the
+                // unfiltered timeline current on every filtered page.
+                activeOptions={{ explicitUndefined: true }}
                 aria-current={isActive ? 'page' : undefined}
+                title={isActive ? t('clearFilter') : undefined}
                 className={chipLink}
               >
-                <span className={`${chip} ${isActive ? chipActive : chipIdle}`}>
+                <span
+                  className={`${chip} ${isActive ? `${chipActive} pr-2.5` : chipIdle}`}
+                >
                   {category.title}
+                  {isActive && (
+                    <X className="ml-1.5 size-3.5 opacity-80" aria-hidden="true" />
+                  )}
                 </span>
               </Link>
             )

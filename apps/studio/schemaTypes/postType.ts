@@ -97,6 +97,36 @@ export const postType = defineType({
       type: 'datetime',
     }),
     defineField({
+      name: 'timeZone',
+      title: 'Time zone',
+      description:
+        'Local time the event is told in. Sets the shown date; with precision "Time" the hour:minute is shown too.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'New York 纽约时间', value: 'newYork' },
+          { title: 'Beijing 北京时间', value: 'beijing' },
+          { title: 'Taiwan 台湾时间', value: 'taipei' },
+          { title: 'Hong Kong 香港时间', value: 'hongKong' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'city',
+      title: 'City',
+      description: 'Where the event happened. Independent of the time zone.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'New York 纽约', value: 'newYork' },
+          { title: 'Washington 华盛顿', value: 'washington' },
+          { title: 'Beijing 北京', value: 'beijing' },
+          { title: 'Taipei 台北', value: 'taipei' },
+          { title: 'Hong Kong 香港', value: 'hongKong' },
+        ],
+      },
+    }),
+    defineField({
       name: 'body',
       title: 'Body',
       type: 'markdown',

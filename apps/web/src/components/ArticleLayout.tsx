@@ -2,7 +2,7 @@ import { Link, useCanGoBack, useRouter } from '@tanstack/react-router'
 import { useTranslations } from 'use-intl'
 import type { LocaleEnum } from '@nfsc/content'
 import Container from '@/components/container'
-import { displayDate } from '@/lib/date'
+import { EventWhen } from '@/components/event-when'
 import { fallbackLanguage, langTag, languageName } from '@/lib/locale'
 import { exactPage } from '@/lib/link'
 
@@ -28,6 +28,9 @@ export function ArticleLayout({
   post: {
     language?: string | null
     publishedAt: string | null
+    timeZone?: string | null
+    city?: string | null
+    happenedAtPrecision?: string | null
     title: string | null
   }
   locale: LocaleEnum
@@ -76,16 +79,21 @@ export function ArticleLayout({
               <h1 className="mt-3 font-serif text-[1.625rem]/[1.4] font-bold tracking-tight text-tone-950 sm:text-4xl/tight lg:text-5xl/tight">
                 {post.title}
               </h1>
-              <time
-                dateTime={post.publishedAt ?? ''}
+              <p
                 lang={contentLang && langTag(locale)}
                 className="order-first flex items-center text-sm text-zinc-500 sm:text-base"
               >
-                <span className="size-1.5 rounded-full bg-tone-400" />
-                <span className="ml-3">
-                  {displayDate(locale, post.publishedAt)}
-                </span>
-              </time>
+                <span className="size-1.5 flex-none rounded-full bg-tone-400" />
+                <EventWhen
+                  full
+                  locale={locale}
+                  date={post.publishedAt}
+                  timeZone={post.timeZone}
+                  city={post.city}
+                  precision={post.happenedAtPrecision}
+                  className="ml-3"
+                />
+              </p>
             </header>
             {contentLang && (
               <p

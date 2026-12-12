@@ -15,6 +15,14 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+function YouTubeIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  )
+}
+
 const linkClass =
   'inline-flex h-11 items-center px-2 text-sm text-tone-100/75 transition hover:text-white'
 
@@ -30,7 +38,10 @@ export default function Footer() {
         <span className="inline-flex items-center gap-2 text-base font-bold tracking-tight">
           WiMG
         </span>
-        <nav className="flex items-center gap-2" aria-label="Footer">
+        <nav
+          className="flex flex-wrap items-center justify-center gap-2"
+          aria-label="Footer"
+        >
           {NAV_LINKS.map((item) => (
             <Link
               key={item.to}
@@ -48,6 +59,13 @@ export default function Footer() {
           >
             <GitHubIcon aria-hidden="true" className="mr-1.5 size-5" />
             GitHub
+          </a>
+          <a
+            href="https://www.youtube.com/@whoismilesguo"
+            className={linkClass}
+          >
+            <YouTubeIcon aria-hidden="true" className="mr-1.5 size-5" />
+            YouTube
           </a>
         </nav>
         <p className="text-center text-sm text-tone-200/70">
