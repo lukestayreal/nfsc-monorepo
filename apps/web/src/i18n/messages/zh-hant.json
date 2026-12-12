@@ -6,7 +6,6 @@
     "eyebrow": "獨立整理 · 公開資料",
     "intro": "按時間整理的公開事件記錄。",
     "statEntries": "條記錄",
-    "statSpan": "時間跨度",
     "statTopics": "個主題"
   },
   "metadata": {
@@ -21,7 +20,6 @@
     "switchLanguage": "切換語言"
   },
   "category": {
-    "allCategories": "全部分類",
     "noPosts": "暫無文章",
     "noPostsDescription": "這個分類下還沒有文章。"
   },
@@ -47,13 +45,13 @@
     "backHome": "返回時間線"
   },
   "timeline": {
-    "all": "全部",
     "oldestFirst": "最早在前",
     "newestFirst": "最新在前",
     "filter": "按分類篩選",
     "fallbackNotice": "許多事件暫無繁體中文版本，以{language}顯示。",
     "yearCount": "{count} 條",
-    "jumpToYear": "跳轉到年份"
+    "jumpToYear": "跳轉到年份",
+    "clearFilter": "取消篩選"
   },
   "about": {
     "viewTimeline": "查看完整時間線",
@@ -72,5 +70,20 @@
     "errorBody": "頁面載入失敗，請重試。",
     "retry": "重試",
     "backHome": "返回時間線"
+  },
+  "event": {
+    "timeZone": {
+      "newYork": "紐約時間",
+      "beijing": "北京時間",
+      "taipei": "台灣時間",
+      "hongKong": "香港時間"
+    },
+    "city": {
+      "newYork": "紐約",
+      "washington": "華盛頓",
+      "beijing": "北京",
+      "taipei": "台北",
+      "hongKong": "香港"
+    }
   }
 }
