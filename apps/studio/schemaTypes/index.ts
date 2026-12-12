@@ -5,6 +5,7 @@ import { categoryType } from './categoryType'
 import { postType } from './postType'
 import { authorType } from './authorType'
 import { commentType } from './commentType'
+import { relatedSiteType } from './relatedSiteType'
 import { DatetimePrecisionType } from './datetimePrecisionTyp'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -14,6 +15,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     postType,
     authorType,
     commentType,
+    relatedSiteType,
     DatetimePrecisionType,
   ],
 }

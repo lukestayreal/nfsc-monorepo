@@ -5,6 +5,7 @@ import { ButtonLink } from '@/components/button'
 import Container from '@/components/container'
 import FeaturedPosts from '@/components/featuredPosts'
 import { PostList } from '@/components/post-list'
+import { RelatedSites } from '@/components/related-sites'
 import { getAboutMilesData } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
 import { aboutTitle, pageLinks, siteHead } from '@/lib/seo'
@@ -30,7 +31,7 @@ export const Route = createFileRoute('/$locale/about-miles')({
 function AboutMilesPage() {
   const { locale } = Route.useParams()
   const t = useTranslations('about')
-  const { featuredPosts, posts } = Route.useLoaderData()
+  const { featuredPosts, posts, relatedSites } = Route.useLoaderData()
 
   return (
     <div className="overflow-hidden bg-wash bg-no-repeat">
@@ -47,6 +48,7 @@ function AboutMilesPage() {
           >
             {t('viewTimeline')}
           </ButtonLink>
+          <RelatedSites sites={relatedSites} />
         </div>
       </Container>
     </div>
