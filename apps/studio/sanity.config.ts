@@ -5,6 +5,7 @@ import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { internationalizedArray } from 'sanity-plugin-internationalized-array'
 import { markdownSchema } from 'sanity-plugin-markdown'
+import { SyncEventFieldsAction } from './actions/syncEventFields'
 
 import { apiVersion, dataset, projectId } from './env'
 import { schema } from './schemaTypes'
@@ -14,6 +15,10 @@ export default defineConfig({
   projectId,
   dataset,
   schema,
+  document: {
+    actions: (prev, context) =>
+      context.schemaType === 'post' ? [...prev, SyncEventFieldsAction] : prev,
+  },
   plugins: [
     structureTool({ structure }),
     visionTool({ defaultApiVersion: apiVersion }),

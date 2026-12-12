@@ -25,3 +25,29 @@ export const isEventTimeZone = (key: unknown): key is EventTimeZone =>
 
 export const isEventCity = (key: unknown): key is EventCity =>
   typeof key === 'string' && (EVENT_CITIES as readonly string[]).includes(key)
+
+/**
+ * When and where an event happened is the same in every language, so Studio
+ * copies these fields from one translation to the others in one step.
+ */
+export const EVENT_SYNC_FIELDS = [
+  'publishedAt',
+  'happenedAtPrecision',
+  'timeZone',
+  'city',
+] as const
+
+/** The patch that gives another translation this document's time and place. */
+export function eventSyncPatch(doc: Record<string, unknown>): {
+  set: Record<string, unknown>
+  unset: string[]
+} {
+  const set: Record<string, unknown> = {}
+  const unset: string[] = []
+  for (const field of EVENT_SYNC_FIELDS) {
+    const value = doc[field]
+    if (value === undefined || value === null || value === '') unset.push(field)
+    else set[field] = value
+  }
+  return { set, unset }
+}
