@@ -17,6 +17,33 @@ export declare const internalGroqTypeReferenceTo: unique symbol;
 // Source: schema.json
 export type DatetimePrecision = "year" | "month" | "date" | "time";
 
+export type RelatedSite = {
+  _id: string;
+  _type: "relatedSite";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  url?: string;
+  kind?: "organization" | "person" | "news";
+  topics?: Array<string>;
+  people?: Array<{
+    name?: string;
+    role?: InternationalizedArrayString;
+    _type: "relatedPerson";
+    _key: string;
+  }>;
+  description?: InternationalizedArrayString;
+  order?: number;
+  editorNote?: string;
+};
+
+export type InternationalizedArrayString = Array<
+  {
+    _key: string;
+  } & InternationalizedArrayStringValue
+>;
+
 export type PostReference = {
   _ref: string;
   _type: "reference";
@@ -84,12 +111,6 @@ export type Slug = {
   current?: string;
   source?: string;
 };
-
-export type InternationalizedArrayString = Array<
-  {
-    _key: string;
-  } & InternationalizedArrayStringValue
->;
 
 export type BlockContent = Array<
   | {
@@ -201,6 +222,13 @@ export type CategoryReference = {
   [internalGroqTypeReferenceTo]?: "category";
 };
 
+export type RelatedSiteReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "relatedSite";
+};
+
 export type Post = {
   _id: string;
   _type: "post";
@@ -230,6 +258,11 @@ export type Post = {
   timeZone?: "newYork" | "beijing" | "taipei" | "hongKong";
   city?: "newYork" | "washington" | "beijing" | "taipei" | "hongKong";
   body?: Markdown;
+  supportingSources?: Array<
+    {
+      _key: string;
+    } & RelatedSiteReference
+  >;
   isFeatured?: boolean;
   excerpt?: string;
 };
@@ -370,6 +403,8 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | DatetimePrecision
+  | RelatedSite
+  | InternationalizedArrayString
   | PostReference
   | SanityImageAssetReference
   | Comment
@@ -377,7 +412,6 @@ export type AllSanitySchemaTypes =
   | SanityImageHotspot
   | Category
   | Slug
-  | InternationalizedArrayString
   | BlockContent
   | SanityReleaseMetadata
   | SystemRelease
@@ -387,6 +421,7 @@ export type AllSanitySchemaTypes =
   | InternationalizedArrayReferenceValue
   | AuthorReference
   | CategoryReference
+  | RelatedSiteReference
   | Post
   | Markdown
   | Author
@@ -409,13 +444,14 @@ export type CATEGORIES_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: FEATURED_POSTS_QUERY
-// Query: *[_type=='post' && isFeatured==true && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))] | order(publishedAt desc)[0...$quantity]{    title,    'slug':slug.current,    language,    publishedAt,    timeZone,    mainImage,    excerpt,    author->{        name, image    }}
+// Query: *[_type=='post' && isFeatured==true && (language == $language || (    language == $fallback    && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)  ))] | order(publishedAt desc)[0...$quantity]{    title,    'slug':slug.current,    language,    publishedAt,    timeZone,    happenedAtPrecision,    mainImage,    excerpt,    author->{        name, image    }}
 export type FEATURED_POSTS_QUERY_RESULT = Array<{
   title: string | null;
   slug: string | null;
   language: string | null;
   publishedAt: string | null;
   timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
+  happenedAtPrecision: DatetimePrecision | null;
   mainImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -499,7 +535,7 @@ export type FEED_POSTS_QUERY_RESULT = Array<{
 
 // Source: src/queries/post.queries.ts
 // Variable: POST_PAGE_QUERY
-// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  timeZone,  city,  happenedAtPrecision,  title,  mainImage,  excerpt,  body,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  },  "relatedCategory": (categories[]->slug.current)[defined(@)][0],  "previous": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) < dateTime(^.publishedAt)      || (publishedAt == ^.publishedAt && _id < ^._id))  ]|order(publishedAt desc, _id desc)[0]{    title,    "slug": slug.current,    publishedAt,    timeZone,  },  "next": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) > dateTime(^.publishedAt)      || (publishedAt == ^.publishedAt && _id > ^._id))  ]|order(publishedAt asc, _id asc)[0]{    title,    "slug": slug.current,    publishedAt,    timeZone,  },  "related": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && slug.current != $slug    && (^.categories[]->slug.current)[defined(@)][0] in categories[]->slug.current  ]|order(publishedAt desc)[0...5]{    title,    "slug": slug.current,    publishedAt,    timeZone,  },}
+// Query: *[_type=='post' && slug.current == $slug && language in [$language, $fallback]] | order(select(language == $language => 0, 1))[0]{  language,  "languages": *[_type == "post" && slug.current == ^.slug.current].language,  publishedAt,  timeZone,  city,  happenedAtPrecision,  title,  mainImage,  excerpt,  body,  _id,  author->{    name,    image,  },  categories[]->{    "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),    "slug": slug.current,  },  "supportingSources": supportingSources[]->{    _id,    name,    url,    kind,    topics,    "description": coalesce(description[language == $language][0].value, description[language == $fallback][0].value),    "people": people[]{      name,      "role": coalesce(role[language == $language][0].value, role[language == $fallback][0].value)    }  },  "relatedCategory": (categories[]->slug.current)[defined(@)][0],  "previous": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) < dateTime(^.publishedAt)      || (publishedAt == ^.publishedAt && _id < ^._id))  ]|order(publishedAt desc, _id desc)[0]{    title,    "slug": slug.current,    publishedAt,    timeZone,    happenedAtPrecision,  },  "next": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && (dateTime(publishedAt) > dateTime(^.publishedAt)      || (publishedAt == ^.publishedAt && _id > ^._id))  ]|order(publishedAt asc, _id asc)[0]{    title,    "slug": slug.current,    publishedAt,    timeZone,    happenedAtPrecision,  },  "related": *[    _type == "post" && (language == $language || (      language == $fallback      && !(_id in *[_type == "translation.metadata" && count(translations[language == $language && defined(value->_id)]) > 0].translations[].value._ref)    )) && defined(slug.current)    && slug.current != $slug    && (^.categories[]->slug.current)[defined(@)][0] in categories[]->slug.current  ]|order(publishedAt desc)[0...5]{    title,    "slug": slug.current,    publishedAt,    timeZone,    happenedAtPrecision,  },}
 export type POST_PAGE_QUERY_RESULT = {
   language: string | null;
   languages: Array<string | null>;
@@ -533,24 +569,39 @@ export type POST_PAGE_QUERY_RESULT = {
     title: string | null;
     slug: string | null;
   }> | null;
+  supportingSources: Array<{
+    _id: string;
+    name: string | null;
+    url: string | null;
+    kind: "news" | "organization" | "person" | null;
+    topics: Array<string> | null;
+    description: string | null;
+    people: Array<{
+      name: string | null;
+      role: string | null;
+    }> | null;
+  }> | null;
   relatedCategory: string | null;
   previous: {
     title: string | null;
     slug: string;
     publishedAt: string | null;
     timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
+    happenedAtPrecision: DatetimePrecision | null;
   } | null;
   next: {
     title: string | null;
     slug: string;
     publishedAt: string | null;
     timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
+    happenedAtPrecision: DatetimePrecision | null;
   } | null;
   related: Array<{
     title: string | null;
     slug: string;
     publishedAt: string | null;
     timeZone: "beijing" | "hongKong" | "newYork" | "taipei" | null;
+    happenedAtPrecision: DatetimePrecision | null;
   }>;
 } | null;
 
@@ -561,4 +612,20 @@ export type SITEMAP_POSTS_QUERY_RESULT = Array<{
   slug: string;
   language: string;
   _updatedAt: string;
+}>;
+
+// Source: src/queries/relatedSite.queries.ts
+// Variable: RELATED_SITES_QUERY
+// Query: *[_type=='relatedSite' && defined(url)]|order(order asc, name asc){    _id,    name,    url,    kind,    topics,    "description": coalesce(description[language == $language][0].value, description[language == $fallback][0].value),    "people": people[]{      name,      "role": coalesce(role[language == $language][0].value, role[language == $fallback][0].value)    }  }
+export type RELATED_SITES_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  url: string;
+  kind: "news" | "organization" | "person" | null;
+  topics: Array<string> | null;
+  description: string | null;
+  people: Array<{
+    name: string | null;
+    role: string | null;
+  }> | null;
 }>;

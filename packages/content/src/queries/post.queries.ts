@@ -10,6 +10,7 @@ export const FEATURED_POSTS_QUERY =
     language,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
     mainImage,
     excerpt,
     author->{
@@ -100,6 +101,18 @@ export const POST_PAGE_QUERY =
     "title": coalesce(title[language == $language][0].value, title[language == $fallback][0].value),
     "slug": slug.current,
   },
+  "supportingSources": supportingSources[]->{
+    _id,
+    name,
+    url,
+    kind,
+    topics,
+    "description": coalesce(description[language == $language][0].value, description[language == $fallback][0].value),
+    "people": people[]{
+      name,
+      "role": coalesce(role[language == $language][0].value, role[language == $fallback][0].value)
+    }
+  },
   "relatedCategory": (categories[]->slug.current)[defined(@)][0],
   "previous": *[
     _type == "post" && (language == $language || (
@@ -113,6 +126,7 @@ export const POST_PAGE_QUERY =
     "slug": slug.current,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
   },
   "next": *[
     _type == "post" && (language == $language || (
@@ -126,6 +140,7 @@ export const POST_PAGE_QUERY =
     "slug": slug.current,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
   },
   "related": *[
     _type == "post" && (language == $language || (
@@ -139,6 +154,7 @@ export const POST_PAGE_QUERY =
     "slug": slug.current,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
   },
 }`)
 

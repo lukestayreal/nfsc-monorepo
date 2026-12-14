@@ -27,16 +27,26 @@ export const eventDate = (
     ? siteDate(date).tz(EVENT_TIME_ZONES[timeZone])
     : siteDate(date)
 
-const DATE_FORMAT: Record<
-  LocaleEnum,
-  { dayjs: string; format: string; monthDay: string; missing: string }
-> = {
-  [LocaleEnum.en]: { dayjs: 'en', format: 'MMMM D, YYYY', monthDay: 'MMM D', missing: 'Invalid date' },
-  [LocaleEnum.zh]: { dayjs: 'zh-cn', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '没有日期' },
-  [LocaleEnum.zhHant]: { dayjs: 'zh-tw', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '沒有日期' },
-  [LocaleEnum.ja]: { dayjs: 'ja', format: 'YYYY年M月D日', monthDay: 'M月D日', missing: '日付なし' },
-  [LocaleEnum.ko]: { dayjs: 'ko', format: 'YYYY년 M월 D일', monthDay: 'M월 D일', missing: '날짜 없음' },
-  [LocaleEnum.es]: { dayjs: 'es', format: 'D [de] MMMM [de] YYYY', monthDay: 'D MMM', missing: 'Sin fecha' },
+type DateFormat = {
+  dayjs: string
+  format: string
+  monthDay: string
+  /** For events known only to the year or month. */
+  year: string
+  month: string
+  yearMonth: string
+  missing: string
+}
+
+const CJK = { year: 'YYYY年', month: 'M月', yearMonth: 'YYYY年M月' }
+
+const DATE_FORMAT: Record<LocaleEnum, DateFormat> = {
+  [LocaleEnum.en]: { dayjs: 'en', format: 'MMMM D, YYYY', monthDay: 'MMM D', year: 'YYYY', month: 'MMMM', yearMonth: 'MMMM YYYY', missing: 'Invalid date' },
+  [LocaleEnum.zh]: { dayjs: 'zh-cn', format: 'YYYY年M月D日', monthDay: 'M月D日', ...CJK, missing: '没有日期' },
+  [LocaleEnum.zhHant]: { dayjs: 'zh-tw', format: 'YYYY年M月D日', monthDay: 'M月D日', ...CJK, missing: '沒有日期' },
+  [LocaleEnum.ja]: { dayjs: 'ja', format: 'YYYY年M月D日', monthDay: 'M月D日', ...CJK, missing: '日付なし' },
+  [LocaleEnum.ko]: { dayjs: 'ko', format: 'YYYY년 M월 D일', monthDay: 'M월 D일', year: 'YYYY년', month: 'M월', yearMonth: 'YYYY년 M월', missing: '날짜 없음' },
+  [LocaleEnum.es]: { dayjs: 'es', format: 'D [de] MMMM [de] YYYY', monthDay: 'D MMM', year: 'YYYY', month: 'MMMM', yearMonth: 'MMMM [de] YYYY', missing: 'Sin fecha' },
 }
 
 export const displayDate = (
@@ -103,4 +113,40 @@ export const stripLeadingDate = (
   const rest = title.slice(match[0].length).trim()
   if (!rest) return title
   return rest.charAt(0).toUpperCase() + rest.slice(1)
+}
+
+/** How precisely an event's date is known; unset or unknown means the day. */
+export type Precision = 'year' | 'month' | 'date' | 'time'
+
+export const precisionOf = (precision?: string | null): Precision =>
+  precision === 'year' || precision === 'month' || precision === 'time'
+    ? precision
+    : 'date'
+
+/**
+ * An event's date, only as precise as it is known. `full` includes the year
+ * (article header, neighbours); without it (timeline cards, under a year
+ * heading) a year-precise event shows nothing and a month-precise one the
+ * month alone.
+ */
+export const displayEventDate = (
+  locale: LocaleEnum,
+  date: string | null,
+  timeZone: string | null | undefined,
+  precision: string | null | undefined,
+  full = false,
+) => {
+  const f = DATE_FORMAT[locale]
+  if (!date) return f.missing
+
+  const p = precisionOf(precision)
+  const pattern =
+    p === 'year'
+      ? full ? f.year : ''
+      : p === 'month'
+        ? full ? f.yearMonth : f.month
+        : full ? f.format : f.monthDay
+  return pattern
+    ? eventDate(date, timeZone).locale(f.dayjs).format(pattern)
+    : ''
 }

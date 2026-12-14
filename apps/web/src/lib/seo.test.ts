@@ -112,6 +112,7 @@ const basePost = {
     { title: 'A', slug: 'a' },
     { title: 'B', slug: 'b' },
   ],
+  supportingSources: null,
 }
 
 describe('page titles', () => {
