@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArticleLayout } from '@/components/ArticleLayout'
 import Markdown from '@/components/markdown'
 import { PostNavigation } from '@/components/post-navigation'
+import { NewsCoverage } from '@/components/news-coverage'
 import { SupportingSources } from '@/components/related-sites'
 import { getPostPage } from '@/lib/content.functions'
 import { pageHeaders } from '@/lib/cache'
@@ -82,6 +83,7 @@ function PostPage() {
         />
       )}
       {showBody && <Markdown>{post.body ?? undefined}</Markdown>}
+      <NewsCoverage news={post.newsCoverage} locale={locale} />
       <SupportingSources sites={post.supportingSources} />
       <PostNavigation
         slug={slug}

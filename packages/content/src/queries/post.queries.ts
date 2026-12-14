@@ -113,6 +113,7 @@ export const POST_PAGE_QUERY =
       "role": coalesce(role[language == $language][0].value, role[language == $fallback][0].value)
     }
   },
+  "newsCoverage": newsCoverage[defined(url)]{_key, outlet, title, url, publishedAt},
   "relatedCategory": (categories[]->slug.current)[defined(@)][0],
   "previous": *[
     _type == "post" && (language == $language || (

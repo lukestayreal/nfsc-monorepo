@@ -34,7 +34,9 @@
     "seeAll": "모두 보기",
     "eventNavigation": "사건 내비게이션",
     "fallbackNotice": "이 사건은 아직 한국어로 제공되지 않아 {language} 버전을 표시합니다.",
-    "supportingSources": "관련 근거"
+    "supportingSources": "관련 근거",
+    "newsCoverage": "언론 보도",
+    "newsCoverageNote": "외부 언론 보도이며, 관점은 해당 언론사의 것입니다."
   },
   "footer": {
     "openSource": "whoismilesguo.info는 오픈 소스입니다",

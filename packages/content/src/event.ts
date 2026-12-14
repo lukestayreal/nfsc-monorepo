@@ -35,9 +35,10 @@ export const EVENT_SYNC_FIELDS = [
   'happenedAtPrecision',
   'timeZone',
   'city',
+  'newsCoverage',
 ] as const
 
-/** The patch that gives another translation this document's time and place. */
+/** The patch that gives another translation this document's time, place and news coverage. */
 export function eventSyncPatch(doc: Record<string, unknown>): {
   set: Record<string, unknown>
   unset: string[]
@@ -46,7 +47,13 @@ export function eventSyncPatch(doc: Record<string, unknown>): {
   const unset: string[] = []
   for (const field of EVENT_SYNC_FIELDS) {
     const value = doc[field]
-    if (value === undefined || value === null || value === '') unset.push(field)
+    if (
+      value === undefined ||
+      value === null ||
+      value === '' ||
+      (Array.isArray(value) && value.length === 0)
+    )
+      unset.push(field)
     else set[field] = value
   }
   return { set, unset }

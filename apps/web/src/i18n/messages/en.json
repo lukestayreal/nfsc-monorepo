@@ -34,7 +34,9 @@
     "seeAll": "See all",
     "eventNavigation": "Event navigation",
     "fallbackNotice": "This event isn't available in English yet — showing the {language} version.",
-    "supportingSources": "Supporting sources"
+    "supportingSources": "Supporting sources",
+    "newsCoverage": "News coverage",
+    "newsCoverageNote": "Outside news reports. Their views are the outlets' own."
   },
   "footer": {
     "openSource": "whoismilesguo.info is open source",
