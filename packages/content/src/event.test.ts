@@ -18,16 +18,22 @@ describe('eventSyncPatch', () => {
         happenedAtPrecision: 'time',
         timeZone: 'newYork',
       },
-      unset: ['city'],
+      unset: ['city', 'newsCoverage'],
     })
   })
-  it('covers exactly the time and place fields', () => {
+  it('covers exactly the time, place and news fields', () => {
     expect(EVENT_SYNC_FIELDS).toEqual([
       'publishedAt',
       'happenedAtPrecision',
       'timeZone',
       'city',
+      'newsCoverage',
     ])
+  })
+  it('copies news coverage and unsets an empty list', () => {
+    const news = [{ _key: 'k', outlet: 'NPR', title: 't', url: 'https://npr.org' }]
+    expect(eventSyncPatch({ newsCoverage: news }).set.newsCoverage).toBe(news)
+    expect(eventSyncPatch({ newsCoverage: [] }).unset).toContain('newsCoverage')
   })
   it('unsets everything for a document with none of them', () => {
     expect(eventSyncPatch({})).toEqual({ set: {}, unset: [...EVENT_SYNC_FIELDS] })

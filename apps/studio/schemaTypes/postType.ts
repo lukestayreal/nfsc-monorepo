@@ -151,6 +151,46 @@ export const postType = defineType({
       validation: (rule) => rule.unique(),
     }),
     defineField({
+      name: 'newsCoverage',
+      title: 'News coverage 新闻报道',
+      description:
+        'Outside news reports of this event, cited as evidence. Same list in every language: use "Sync" to copy it.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'newsArticle',
+          fields: [
+            defineField({
+              name: 'outlet',
+              title: 'Outlet 媒体',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'title',
+              title: 'Headline 标题',
+              description: 'As published, in its original language.',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'url',
+              type: 'url',
+              validation: (rule) =>
+                rule.required().uri({ scheme: ['https', 'http'] }),
+            }),
+            defineField({
+              name: 'publishedAt',
+              title: 'Published on 发布日期',
+              type: 'date',
+            }),
+          ],
+          preview: { select: { title: 'title', subtitle: 'outlet' } },
+        }),
+      ],
+    }),
+    defineField({
       name: 'isFeatured',
       title: 'Is Featured',
       type: 'boolean',

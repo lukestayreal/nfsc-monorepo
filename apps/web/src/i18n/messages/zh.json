@@ -34,7 +34,9 @@
     "seeAll": "全部",
     "eventNavigation": "事件导航",
     "fallbackNotice": "此事件暂无简体中文版本，现显示{language}版本。",
-    "supportingSources": "相关佐证"
+    "supportingSources": "相关佐证",
+    "newsCoverage": "新闻报道",
+    "newsCoverageNote": "以下为外部媒体报道，观点归原媒体所有。"
   },
   "footer": {
     "openSource": "whoismilesguo.info 是开源项目",
