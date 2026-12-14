@@ -91,6 +91,14 @@ export const postType = defineType({
     defineField({
       name: 'happenedAtPrecision',
       type: 'datetimePrecision',
+      description:
+        'How precisely the date in "Published at" is known. "Time" shows the hour:minute and needs a time zone.',
+      validation: (rule) =>
+        rule.custom((value, context) =>
+          value === 'time' && !context.document?.timeZone
+            ? 'Pick a time zone: a time without one would show in UTC. 选“时刻”必须同时选时区。'
+            : true,
+        ),
     }),
     defineField({
       name: 'publishedAt',

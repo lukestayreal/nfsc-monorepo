@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { LocaleEnum } from '@nfsc/content'
 import {
   displayDate,
+  displayEventDate,
   displayMonthDay,
   displayTime,
   eventDate,
+  precisionOf,
   siteDate,
   stripLeadingDate,
 } from './date'
@@ -113,5 +115,41 @@ describe('event time zone', () => {
     expect(stripLeadingDate(title, '2017-06-17T01:03:00.000Z', 'newYork')).toBe(
       '郭文贵先生爆料王岐山家族',
     )
+  })
+})
+
+describe('precision', () => {
+  const d = '2020-06-05T01:23:00.000Z'
+  it('defaults to a day', () => {
+    expect(precisionOf(null)).toBe('date')
+    expect(precisionOf('nonsense')).toBe('date')
+    expect(precisionOf('year')).toBe('year')
+    expect(precisionOf('month')).toBe('month')
+    expect(precisionOf('time')).toBe('time')
+  })
+  it('a year-precise event shows only the year, and nothing on a card', () => {
+    expect(displayEventDate(LocaleEnum.zh, d, null, 'year', true)).toBe('2020年')
+    expect(displayEventDate(LocaleEnum.en, d, null, 'year', true)).toBe('2020')
+    expect(displayEventDate(LocaleEnum.ko, d, null, 'year', true)).toBe('2020년')
+    expect(displayEventDate(LocaleEnum.zh, d, null, 'year')).toBe('')
+  })
+  it('a month-precise event shows the month', () => {
+    expect(displayEventDate(LocaleEnum.zh, d, null, 'month', true)).toBe('2020年6月')
+    expect(displayEventDate(LocaleEnum.zh, d, null, 'month')).toBe('6月')
+    expect(displayEventDate(LocaleEnum.en, d, null, 'month', true)).toBe('June 2020')
+    expect(displayEventDate(LocaleEnum.en, d, null, 'month')).toBe('June')
+    expect(displayEventDate(LocaleEnum.es, d, null, 'month', true)).toBe('junio de 2020')
+    expect(displayEventDate(LocaleEnum.ko, d, null, 'month')).toBe('6월')
+  })
+  it('a day- or time-precise event shows the day, in its time zone', () => {
+    expect(displayEventDate(LocaleEnum.zh, d, 'newYork', 'date', true)).toBe('2020年6月4日')
+    expect(displayEventDate(LocaleEnum.zh, d, 'newYork', 'time')).toBe('6月4日')
+    expect(displayEventDate(LocaleEnum.zh, d, null, null)).toBe('6月5日')
+  })
+  it('month and year follow the time zone too', () => {
+    expect(displayEventDate(LocaleEnum.zh, '2021-01-01T02:00:00Z', 'newYork', 'year', true)).toBe('2020年')
+  })
+  it('keeps the missing-date text', () => {
+    expect(displayEventDate(LocaleEnum.zh, null, null, 'year', true)).toBe('没有日期')
   })
 })

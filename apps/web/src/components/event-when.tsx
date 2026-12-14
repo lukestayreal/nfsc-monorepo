@@ -1,12 +1,12 @@
 import clsx from 'clsx'
 import { useTranslations } from 'use-intl'
-import { isEventCity, isEventTimeZone, type LocaleEnum } from '@nfsc/content'
-import { displayDate, displayMonthDay, displayTime } from '@/lib/date'
+import type { LocaleEnum } from '@nfsc/content'
+import { eventWhen } from '@/lib/event-when'
 
 /**
- * When and where an event happened: "6月4日 09:24 纽约时间 · 纽约". The date
- * is the event's local date when it names a time zone; the hour:minute only
- * appears for posts marked precise to the time. Unknown keys are ignored.
+ * When and where an event happened: "6月4日 09:24 纽约时间 · 纽约". Only as
+ * precise as the post says: a year-precise event shows no date on a card,
+ * and a time needs a time zone. See `eventWhen`.
  */
 export function EventWhen({
   locale,
@@ -29,24 +29,25 @@ export function EventWhen({
   className?: string
 }) {
   const t = useTranslations('event')
-  const zone = isEventTimeZone(timeZone) ? timeZone : undefined
-  const place = isEventCity(city) ? city : undefined
-  const time = precision === 'time' ? displayTime(date, zone) : ''
-  const day = (full ? displayDate : displayMonthDay)(locale, date, zone)
+  const when = eventWhen(locale, { date, timeZone, city, precision }, full)
+  const stamp = [when.day, when.time].filter(Boolean).join(' ')
+  if (!stamp && !when.city) return null
 
   return (
     <span
       lang={lang}
       className={clsx('inline-flex flex-wrap items-baseline gap-x-1.5', className)}
     >
-      <time dateTime={date ?? undefined} className="tabular-nums">
-        {time ? `${day} ${time}` : day}
-      </time>
-      {zone && <span>{t(`timeZone.${zone}`)}</span>}
-      {place && (
+      {stamp && (
+        <time dateTime={date ?? undefined} className="tabular-nums">
+          {stamp}
+        </time>
+      )}
+      {when.timeZone && <span>{t(`timeZone.${when.timeZone}`)}</span>}
+      {when.city && (
         <>
-          <span aria-hidden="true">·</span>
-          <span>{t(`city.${place}`)}</span>
+          {stamp && <span aria-hidden="true">·</span>}
+          <span>{t(`city.${when.city}`)}</span>
         </>
       )}
     </span>

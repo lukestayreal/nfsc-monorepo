@@ -7,7 +7,7 @@ import type {
   CATEGORIES_QUERY_RESULT,
 } from '@nfsc/content'
 import { fallbackLocale, type LocaleEnum } from '@nfsc/content'
-import { eventDate, siteDate, stripLeadingDate } from '@/lib/date'
+import { eventDate, precisionOf, siteDate, stripLeadingDate } from '@/lib/date'
 import { repeatsTitle } from '@/lib/redundant'
 import {
   fallbackLanguage,
@@ -50,7 +50,13 @@ function Appearance({
   // Many excerpts just repeat the title; show them only when they add something.
   const showDescription = !repeatsTitle(title, description)
   // The year heading and the date above the title already say when.
-  const shownTitle = stripLeadingDate(title, date, timeZone)
+  // Only when the card shows that day: for a year- or month-precise event the
+  // title's date is information, not repetition.
+  const p = precisionOf(precision)
+  const shownTitle =
+    p === 'date' || p === 'time'
+      ? stripLeadingDate(title, date, timeZone)
+      : title
 
   return (
     <article

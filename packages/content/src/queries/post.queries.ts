@@ -10,6 +10,7 @@ export const FEATURED_POSTS_QUERY =
     language,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
     mainImage,
     excerpt,
     author->{
@@ -125,6 +126,7 @@ export const POST_PAGE_QUERY =
     "slug": slug.current,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
   },
   "next": *[
     _type == "post" && (language == $language || (
@@ -138,6 +140,7 @@ export const POST_PAGE_QUERY =
     "slug": slug.current,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
   },
   "related": *[
     _type == "post" && (language == $language || (
@@ -151,6 +154,7 @@ export const POST_PAGE_QUERY =
     "slug": slug.current,
     publishedAt,
     timeZone,
+    happenedAtPrecision,
   },
 }`)
 
